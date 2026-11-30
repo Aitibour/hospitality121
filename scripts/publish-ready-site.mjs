@@ -20,9 +20,10 @@ if (deploy.state !== 'ready') throw new Error('Preview is not ready')
 const previewVerification = await verifyPreview({ deploy, siteId, api })
 console.log(`Preview verified: ${JSON.stringify(previewVerification)}`)
 const before = await api(`/sites/${siteId}`)
-const receipt = { authorisedBy: 'Owner authorised original articles and deployment without another approval', websiteCommit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), previousDeployId: before.published_deploy.id, deployId: state.id, deployUrl: deploy.deploy_ssl_url, url: 'https://hospitality121.com/', publishedAt: null }
+const receipt = { authorisedBy: process.env.PUBLICATION_AUTHORITY || 'Hospitality121 authorised publication workflow', websiteCommit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), previousDeployId: before.published_deploy.id, deployId: state.id, deployUrl: deploy.deploy_ssl_url, url: 'https://hospitality121.com/', publishedAt: null }
 await fs.mkdir('reports/deployments', { recursive: true })
-const receiptFile = `reports/deployments/${new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-')}-original-articles.json`
+const receiptSuffix = process.env.PUBLICATION_RECEIPT_SUFFIX || 'original-articles'
+const receiptFile = `reports/deployments/${new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-')}-${receiptSuffix}.json`
 receipt.previewVerification = previewVerification
 await fs.writeFile(receiptFile, JSON.stringify(receipt, null, 2))
 // Restoring a preview keeps its deploy-preview context and disables production-only

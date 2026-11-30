@@ -9,7 +9,7 @@ import { selectEditorialModels, isEditorialServiceFailure, validatedEditorialTas
 import { fetchAllArticles, FEEDS } from './lib/rss.mjs'
 import { HERO_FEEDS, canonicalUrl } from './lib/daily-hero.mjs'
 import { isDuplicateTitle } from './lib/content-quality.mjs'
-import { PRIMARY_HOSTS, PRIMARY_EDITORIAL_FEEDS, DAILY_ARTICLE_LIMIT, PUBLICATION_INTERVAL_HOURS, EDITORIAL_DISCOVERY_HOURS, publicationSlot, editorialDay, countDailyCloudArticles, selectCloudCandidates, validateEvidence, validateCloudPost } from './lib/cloud-editorial.mjs'
+import { PRIMARY_HOSTS, PRIMARY_EDITORIAL_FEEDS, DAILY_ARTICLE_LIMIT, PUBLICATION_INTERVAL_HOURS, EDITORIAL_DISCOVERY_HOURS, publicationSlot, editorialDay, countDailyCloudArticles, isPendingRecoveryWithinGrace, selectCloudCandidates, validateEvidence, validateCloudPost } from './lib/cloud-editorial.mjs'
 
 const now = new Date(), stamp = now.toISOString(), date = editorialDay(now)
 const batchMode = process.env.EDITORIAL_BATCH_MODE === 'true'
@@ -24,7 +24,7 @@ for (const dir of ['articles', 'news', 'blog']) for (const file of await fs.read
 async function finish(changed, status) {
   report.status = status
   await fs.writeFile(reportPath, JSON.stringify(report, null, 2))
-  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\npublishedToday=${report.publishedToday ?? 0}\nstatus=${status}\n`)
+  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\npublishedToday=${report.publishedToday ?? 0}\nstatus=${status}\nslug=${report.slug || report.recoverSlug || ''}\n`)
   console.log(`Cloud editorial: ${status}`)
 }
 
@@ -35,8 +35,13 @@ if (pending && !batchMode) {
   const html = await response.text()
   if (!response.ok || !html.includes('<article') || !html.includes(`https://hospitality121.com/content/${pending.slug}`)) {
     report.recoverSlug = pending.slug
-    await finish(true, 'recover_pending_deployment')
-    process.exit(0)
+    const pendingAgeHours = (+now - Date.parse(pending.cloudPublishedAt)) / 3600000
+    if (isPendingRecoveryWithinGrace(pending, now)) {
+      await finish(true, 'recover_pending_deployment')
+      process.exit(0)
+    }
+    report.staleRecovery = `Previous article remains unavailable after ${Math.floor(pendingAgeHours)} hours; continuing discovery so one stale route cannot stop new coverage.`
+    console.warn(report.staleRecovery)
   }
 }
 report.editorialDay = date

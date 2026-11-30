@@ -2,10 +2,11 @@ import { createHash } from 'node:crypto'
 import { canonicalUrl } from './daily-hero.mjs'
 import { isAllowedRegionalArticle, validateNewsPost } from './content-quality.mjs'
 
-export const PRIMARY_HOSTS = ['stories.hilton.com', 'news.hiltonworldwide.com', 'newsroom.hyatt.com', 'news.marriott.com', 'marriott.gcs-web.com', 'www.ihgplc.com', 'corporate.wyndhamhotels.com', 'media.choicehotels.com', 'group.accor.com', 'press.accor.com', 'press.mandarinoriental.com', 'www.mews.com', 'mews.com', 'www.canarytechnologies.com', 'canarytechnologies.com', 'www.shijigroup.com', 'shijigroup.com', 'www.cloudbeds.com', 'cloudbeds.com', 'rhisac.org', 'www.rhisac.org', 'www.cisa.gov', 'www.oracle.com', 'www.sabre.com', 'amadeus.com', 'www.amadeus.com', 'www.assaabloy.com', 'www.vingcard.com', 'antavo.com', 'www.antavo.com', 'www.ahla.com', 'ir.hworld.com', 'www.inn-flow.com', 'www.dailypoint.com', 'www.urvenue.com', 'terrapinn.com', 'www.terrapinn.com', 'hoteltechnologynews.com', 'www.hoteltechnologynews.com', 'hotelmanagement.net', 'www.hotelmanagement.net', 'skift.com', 'www.skift.com', 'www.globenewswire.com']
+export const PRIMARY_HOSTS = ['stories.hilton.com', 'news.hiltonworldwide.com', 'newsroom.hyatt.com', 'news.marriott.com', 'marriott.gcs-web.com', 'www.ihgplc.com', 'corporate.wyndhamhotels.com', 'media.choicehotels.com', 'group.accor.com', 'press.accor.com', 'press.mandarinoriental.com', 'www.mews.com', 'mews.com', 'www.canarytechnologies.com', 'canarytechnologies.com', 'www.shijigroup.com', 'shijigroup.com', 'www.cloudbeds.com', 'cloudbeds.com', 'rhisac.org', 'www.rhisac.org', 'www.cisa.gov', 'www.oracle.com', 'www.sabre.com', 'amadeus.com', 'www.amadeus.com', 'www.assaabloy.com', 'www.vingcard.com', 'antavo.com', 'www.antavo.com', 'www.ahla.com', 'ir.hworld.com', 'www.inn-flow.com', 'www.dailypoint.com', 'www.urvenue.com', 'terrapinn.com', 'www.terrapinn.com', 'hoteltechnologynews.com', 'www.hoteltechnologynews.com', 'hotelmanagement.net', 'www.hotelmanagement.net', 'skift.com', 'www.skift.com', 'www.globenewswire.com', 'www.hospitalityandcateringnews.com']
 
 export const DAILY_ARTICLE_LIMIT = 4
 export const PUBLICATION_INTERVAL_HOURS = 4
+export const PENDING_DEPLOYMENT_GRACE_HOURS = 24
 // Match a story to a real editorial section before drafting. The order gives
 // specific subjects precedence over broad words such as "business" or "trends".
 export const EDITORIAL_CATEGORIES = [
@@ -43,6 +44,7 @@ function dailyRank(value, day) {
   return createHash('sha256').update(`${day}:${value}`).digest('hex')
 }
 export const PRIMARY_EDITORIAL_FEEDS = [
+  { url: 'https://www.hospitalityandcateringnews.com/feed/', source: 'Hospitality & Catering News' },
   { url: 'https://www.cloudbeds.com/feed/', source: 'Cloudbeds' },
   { url: 'https://www.canarytechnologies.com/blog/rss.xml', source: 'Canary Technologies' },
   { url: 'https://www.ahla.com/rss.xml', source: 'American Hotel & Lodging Association' },
@@ -71,6 +73,12 @@ export function countDailyCloudArticles(content, now) {
     const timestamp = Date.parse(item.cloudPublishedAt)
     return item.status === 'published' && Number.isFinite(timestamp) && timestamp <= +now && editorialDay(timestamp) === day
   }).length
+}
+
+export function isPendingRecoveryWithinGrace(pending, now = new Date()) {
+  const publishedAt = Date.parse(pending?.cloudPublishedAt)
+  const age = +now - publishedAt
+  return Number.isFinite(publishedAt) && age >= 0 && age < PENDING_DEPLOYMENT_GRACE_HOURS * 3600000
 }
 
 export function selectCloudCandidates(articles, existing, now = new Date()) {

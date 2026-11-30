@@ -3,7 +3,7 @@ import Groq from 'groq-sdk'
 const VALID_BLOG_CATEGORIES = ['TECHNOLOGY', 'TRENDS', 'OPERATIONS', 'LUXURY', 'SUSTAINABILITY', 'WELLNESS', 'F&B']
 const VALID_NEWS_CATEGORIES = ['INVESTMENT', 'TECHNOLOGY', 'SUSTAINABILITY', 'WORKFORCE', 'BRANDS', 'OPERATIONS', 'DEVELOPMENT', 'LUXURY', 'DISTRIBUTION', 'PARTNERSHIPS']
 
-const EDITORIAL_STYLE = `Prepare an editorial REVIEW DRAFT in the voice of an experienced hospitality technology journalist. The RSS excerpt is incomplete evidence, not a licence to fill gaps. Attribute every reported development to the named publisher. Separate what the excerpt reports from operational analysis and unanswered questions. Never invent quotes, interviews, statistics, product capabilities, research findings, dates, experience or results. Do not claim to have interviewed anyone or inspected the original article. Omit details the excerpt cannot support; say what needs confirmation. Match depth to evidence, without padding or a minimum word count. Explain a relevant workflow, decision or trade-off in clear English and natural French. Headlines must be specific and complete, at most 90 characters, with no clickbait. Social captions are drafts only. End with one useful reader question; the website supplies the follow CTA separately.`
+const EDITORIAL_STYLE = `Prepare an evidence-limited Hospitality121 article in the voice of an experienced hospitality industry editor. The RSS excerpt is incomplete evidence, not a licence to fill gaps. Attribute every reported development to the named publisher. Separate what the excerpt reports from operational analysis and unanswered questions. Never invent quotes, interviews, statistics, product capabilities, research findings, dates, experience or results. Do not claim to have interviewed anyone or inspected the original article. Omit details the excerpt cannot support; say what needs confirmation. Match depth to evidence, without padding or a minimum word count. Explain a relevant workflow, decision or trade-off in clear English and natural French. Headlines must be specific and complete, at most 90 characters, with no clickbait. Social captions are drafts only. End with one useful reader question; the website supplies the follow CTA separately.`
 
 /**
  * Calls Groq to generate a bilingual EN/FR hospitality article.
@@ -14,7 +14,7 @@ const EDITORIAL_STYLE = `Prepare an editorial REVIEW DRAFT in the voice of an ex
 export async function generatePost(article, context = {}) {
   const client = new Groq({ apiKey: process.env.GROQ_API_KEY })
 
-  const systemPrompt = `You are preparing a hospitality technology editorial draft for Hospitality121. Write for hotel operators and IT leaders. Use clear, natural language. Do not use em dashes. Avoid hype, generic transitions and keyword stuffing. Respond with valid JSON only.`
+  const systemPrompt = `You are preparing a Hospitality121 hospitality article for hotel operators, owners and industry leaders. Cover the supplied topic lane faithfully; do not force every story into technology. Use clear, natural language. Do not use em dashes. Avoid hype, generic transitions and keyword stuffing. Respond with valid JSON only.`
 
   const userPrompt = `Source article:
 Title: ${article.title}
@@ -33,7 +33,10 @@ ${context.targetFormat || 'articles-and-editorials'}
 
 Write an original hospitality article inspired by this source. It must target a primary hospitality keyword and use related terms naturally. Make the angle distinct from existing coverage. Do not copy the source. Do not repeat existing title patterns, introductions, image concepts, CTAs, or article structures.
 
-Choose a source-supported angle about hotel technology, AI, cybersecurity or technology in hotel operations. Never manufacture an interview or podcast from an RSS excerpt.
+Choose a source-supported angle that fits the topic lane below. Topics can include hotel operations, leadership, recruitment, guest experience, luxury hospitality, sustainability, travel and market trends, AI, PMS/POS, cybersecurity, smart hotels, and other hospitality technology. Do not force a technology angle onto a source about another subject. Include one natural internal link to the supplied Hospitality121 section in the English and French article body. Never manufacture an interview or podcast from an RSS excerpt.
+
+Topic lane: ${context.topic?.label || 'Hospitality Trends'}
+Related menu section: https://hospitality121.com${context.topic?.path || '/hospitality-trends'}
 
 Return ONLY a JSON object with exactly these keys:
 {
@@ -82,6 +85,27 @@ Return ONLY a JSON object with exactly these keys:
   }
 
   return parsed
+}
+
+/** A second pass checks that the article's reported facts stay within RSS evidence. */
+export async function reviewBlogSourceSupport(article, post) {
+  const client = new Groq({ apiKey: process.env.GROQ_API_KEY })
+  const response = await client.chat.completions.create({
+    model: 'llama-3.3-70b-versatile',
+    messages: [
+      { role: 'system', content: 'You are a strict source-alignment reviewer. Treat the supplied RSS title and excerpt as the only evidence for reported facts. Hospitality121 analysis and clearly framed operator questions may add reasoning, but must not assert new facts. Reject unsupported dates, numbers, quotes, named product capabilities, outcomes, or claims attributed to the source. Return valid JSON only.' },
+      { role: 'user', content: `RSS evidence:\nTitle: ${article.title}\nPublisher: ${article.source}\nExcerpt: ${article.excerpt}\n\nProposed English article:\n${post.bodyEn}\n\nProposed French article:\n${post.bodyFr}\n\nReturn exactly {"approved": boolean, "issues": ["specific unsupported or misleading statement"]}. Approve only when both language versions remain within the evidence and clearly distinguish analysis.` },
+    ],
+    response_format: { type: 'json_object' },
+    temperature: 0,
+    max_tokens: 1200,
+  })
+  const review = JSON.parse(response.choices[0].message.content)
+  if (review.approved !== true || !Array.isArray(review.issues)) {
+    throw new Error('automated source-alignment review did not approve the article')
+  }
+  if (review.issues.length) throw new Error(`automated source-alignment review failed: ${review.issues.join('; ')}`)
+  return review
 }
 
 /**

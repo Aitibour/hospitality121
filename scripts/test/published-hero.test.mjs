@@ -11,6 +11,12 @@ test('hero excludes generated images and photographs without recorded reuse prov
   assert.deepEqual(result.map(row => row.slug), ['verified'])
 })
 
+test('hero accepts original, attributed editorial illustrations for newly covered topics', () => {
+  const illustration = { ...item('openings'), title: 'Three Aegean Hotel Openings', category: 'OPENINGS', imageType: 'editorial-illustration', imageLicense: 'Original Hospitality121 artwork' }
+  const result = selectPublishedHeroItems([illustration], now)
+  assert.deepEqual(result.map(row => row.slug), ['openings'])
+})
+
 test('published hero replaces upstream destinations with actual internal slugs', () => {
   const result = selectPublishedHeroItems([item('information'), item('pilot'), { ...item('future'), date: '2099-01-01' }, item('../escape')], now)
   assert.deepEqual(result.map(row => row.href), ['/content/information', '/content/pilot'])

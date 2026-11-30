@@ -10,6 +10,10 @@ export const HERO_FEEDS = [
   { url: 'https://rhisac.org/feed/', source: 'Retail & Hospitality ISAC' },
 ]
 const TOPICS = [
+  ['HOTEL OPENINGS', /\b(opening\w*|opens|reopen\w*|debut\w*|new hotel|new resort|hotel development|hotel expansion)\b/i],
+  ['HOTEL LEADERSHIP', /\b(appoint\w*|named (?:as )?(?:ceo|chief|general manager)|leadership|promot\w*|chief executive)\b/i],
+  ['HOSPITALITY SUSTAINABILITY', /\b(sustainab\w*|decarbon\w*|energy efficiency|carbon footprint|renewable)\b/i],
+  ['GUEST EXPERIENCE', /\b(guest experience|guest journey|loyalty|wellness|personalization|personalisation)\b/i],
   ['CYBERSECURITY', /\b(cyber\w*|ransomware|phishing|data breach|data privacy|data protection|ciso|pci dss|zero trust|certificate|revocation|compromise|vulnerabilit\w*|malware)\b/i],
   ['AI', /\b(ai|artificial intelligence|machine learning|agentic|chatbot\w*|robot\w*)\b/i],
   ['HOTEL OPERATIONS', /\b(pms|pos|property management system|cloudbeds|mews|check.in|guest messaging|housekeeping|front desk|payment\w*|phone dock|guest tablet|smart hotel)\b/i],

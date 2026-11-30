@@ -1,7 +1,7 @@
 // Use historical DST fixtures: BC stopped falling back in 2026; older ICU data varies.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { publicationSlot, countDailyCloudArticles, classifyEditorialCategory, selectCloudCandidates, validateEvidence, validateCloudPost } from '../lib/cloud-editorial.mjs'
+import { publicationSlot, countDailyCloudArticles, classifyEditorialCategory, selectCloudCandidates, validateEvidence, validateCloudPost, isPendingRecoveryWithinGrace, PRIMARY_EDITORIAL_FEEDS } from '../lib/cloud-editorial.mjs'
 import { isPublishedProduction } from '../../netlify/lib/production.mjs'
 
 test('cloud discovery rejects old, duplicate and future RSS entries', () => {
@@ -12,6 +12,17 @@ test('cloud discovery rejects old, duplicate and future RSS entries', () => {
   assert.equal(selectCloudCandidates([olderItem], [{ title: item.title, sourceUrl: 'https://www.mews.com/another-release' }], now).length, 1)
   assert.equal(selectCloudCandidates([item], [{ title: 'Different', sourceUrl: item.url+'?utm_source=rss' }], now).length, 0)
   assert.equal(selectCloudCandidates([{ ...item, pubDate: '2026-10-26T12:00:00Z' }, { ...item, pubDate: '2026-11-02T12:00:00Z' }], [], now).length, 0)
+})
+
+test('a failed deployment retries for one day without blocking later coverage forever', () => {
+  const now = new Date('2026-11-30T12:00:00Z')
+  assert.equal(isPendingRecoveryWithinGrace({ cloudPublishedAt: '2026-11-29T13:00:00Z' }, now), true)
+  assert.equal(isPendingRecoveryWithinGrace({ cloudPublishedAt: '2026-11-28T11:59:00Z' }, now), false)
+  assert.equal(isPendingRecoveryWithinGrace({ cloudPublishedAt: '2026-12-01T11:00:00Z' }, now), false)
+})
+
+test('fresh Hospitality & Catering News stories enter primary-source discovery', () => {
+  assert.ok(PRIMARY_EDITORIAL_FEEDS.some(feed => feed.url === 'https://www.hospitalityandcateringnews.com/feed/'))
 })
 
 test('scheduled discovery rotates across source-supported hospitality sections', () => {

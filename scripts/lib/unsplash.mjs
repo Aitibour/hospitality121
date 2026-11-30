@@ -8,7 +8,7 @@ export function imageFingerprint(buffer) {
 }
 
 /** Download a relevant, unused photograph. Never substitute a copied brand banner. */
-export async function fetchImage(keywords, slug) {
+export async function fetchImage(keywords, slug, { withAttribution = false } = {}) {
   if (!process.env.UNSPLASH_ACCESS_KEY) throw new Error('A unique topical image is required: configure UNSPLASH_ACCESS_KEY before publishing generated articles.')
   const filename = `auto-${slug}.jpg`
   const imageDir = path.join(process.cwd(), 'public', 'images', 'content')
@@ -39,7 +39,14 @@ export async function fetchImage(keywords, slug) {
       }
       fs.renameSync(candidatePath, destPath)
       console.log(`[image] Unique topical photograph saved: ${filename}`)
-      return filename
+      if (!withAttribution) return filename
+      return {
+        filename,
+        imageAlt: String(photo.alt_description || photo.description || keywords[0] || 'Hospitality editorial photograph').slice(0, 180),
+        imageCredit: `${photo.user?.name || 'Unsplash contributor'} via Unsplash`,
+        imageSource: photo.links?.html || `https://unsplash.com/photos/${photo.id}`,
+        imageLicense: 'Unsplash License; editorial image downloaded via the Unsplash API',
+      }
     } catch (error) {
       lastError = error
       if (fs.existsSync(candidatePath)) fs.unlinkSync(candidatePath)

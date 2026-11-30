@@ -1,3 +1,5 @@
+import { EDITORIAL_TOPICS } from './editorial-topics.mjs'
+
 const PILLARS = {
   home: { label: 'Hospitality121 Core Hub', url: 'https://hospitality121.com' },
   blog: { label: 'Hospitality Blog', url: 'https://hospitality121.com/blog' },
@@ -83,10 +85,14 @@ const CLUSTERS = [
   },
 ]
 
-export function buildSeoLinks({ contentType, title, category, keywords = [] }) {
+export function buildSeoLinks({ contentType, title, category, keywords = [], topicPath = '' }) {
   const pillar = PILLARS[contentType] ?? PILLARS.blog
   const haystack = [title, category, ...keywords].join(' ').toUpperCase()
-  const cluster = CLUSTERS.find(item => item.terms.some(term => haystack.includes(term))) ?? {
+  const topic = EDITORIAL_TOPICS.find(item => item.path === topicPath)
+  const cluster = topic
+    ? { label: topic.label, url: `https://hospitality121.com${topic.path}` }
+    : (topicPath ? CLUSTERS.find(item => item.url.endsWith(topicPath)) : null)
+      ?? CLUSTERS.find(item => item.terms.some(term => haystack.includes(term))) ?? {
     label: 'Hospitality Technology',
     url: 'https://hospitality121.com/technology',
   }

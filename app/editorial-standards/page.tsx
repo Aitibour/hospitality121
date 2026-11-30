@@ -86,13 +86,13 @@ Editorial staff are not permitted to hold financial interests in companies they 
   {
     id: 'ai',
     heading: 'AI-Assisted Content',
-    body: `Hospitality121 may use AI writing tools to assist with drafting, research organisation, or editing. Where AI assistance is used:
+    body: `Hospitality121 may use AI writing tools to prepare and publish articles. Where AI assistance is used:
 
-- All AI-assisted content is reviewed, edited, and approved by a named human author or editor before publication
-- Factual claims in AI-assisted drafts are verified against primary sources before publication
-- The final published article reflects the editorial judgement and responsibility of the named author
+- Automated checks review source alignment, content quality, attribution, image information, and publication metadata before release
+- Reported claims are limited to source material available to the publishing workflow; automated checks do not constitute independent human reporting or confirmation
+- Articles identify their publisher and link to the source used
 
-AI tools are not used as primary sources. We do not publish AI-generated content without substantive human review and editorial ownership.`,
+AI tools are not treated as primary sources. Readers can contact the editorial team to report an error or request a correction.`,
   },
   {
     id: 'contact',

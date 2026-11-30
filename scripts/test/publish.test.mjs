@@ -15,12 +15,12 @@ test('auto publisher verifies generated content before committing', () => {
   assert.match(source, /run\('npm', \['run', 'build'\]\)/)
 })
 
-test('generated content is isolated on review branches without indexing or social posts', () => {
+test('blog articles publish to main only after checks, while generated news stays on review branches', () => {
   const source = fs.readFileSync('scripts/lib/publish.mjs', 'utf8')
-  assert.match(source, /codex\/review-/)
-  assert.doesNotMatch(source, /HEAD:main/)
-  for (const file of ['scripts/auto-blog.mjs', 'scripts/auto-news.mjs']) {
-    const pipeline = fs.readFileSync(file, 'utf8')
-    assert.doesNotMatch(pipeline, /publishToLinkedIn|pingIndexNow/)
-  }
+  assert.match(source, /run\('git', \['push', 'origin', 'HEAD:main'\]\)/)
+  assert.match(source, /if \(scope === 'news'\) run\('git', \['switch', '-c', reviewBranch\]\)/)
+  assert.match(source, /run\('git', \['push', '-u', 'origin', reviewBranch\]\)/)
+  const pipeline = fs.readFileSync('scripts/auto-blog.mjs', 'utf8')
+  assert.match(pipeline, /reviewBlogSourceSupport\(candidate, post\)/)
+  assert.match(pipeline, /autoApprove: true/)
 })

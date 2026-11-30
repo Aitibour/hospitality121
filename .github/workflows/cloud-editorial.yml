@@ -44,6 +44,7 @@ jobs:
           if [[ "$batch_limit" -gt 1 ]]; then batch_mode=true; fi
           published_today=0
           editorial_status=checking
+          article_slug=''
           for ((attempt = 1; attempt <= batch_limit; attempt++)); do
             attempt_output="$(mktemp)"
             if ! GITHUB_OUTPUT="$attempt_output" EDITORIAL_BATCH_MODE="$batch_mode" node scripts/cloud-editorial.mjs; then
@@ -55,6 +56,7 @@ jobs:
             fi
             published_today="$(grep '^publishedToday=' "$attempt_output" | tail -1 | cut -d= -f2)"
             editorial_status="$(grep '^status=' "$attempt_output" | tail -1 | cut -d= -f2)"
+            article_slug="$(grep '^slug=' "$attempt_output" | tail -1 | cut -d= -f2)"
             if grep -q '^changed=true$' "$attempt_output"; then
               changed=true
             else
@@ -64,6 +66,7 @@ jobs:
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
           echo "publishedToday=$published_today" >> "$GITHUB_OUTPUT"
           echo "status=$editorial_status" >> "$GITHUB_OUTPUT"
+          echo "slug=$article_slug" >> "$GITHUB_OUTPUT"
       - name: Validate complete publication
         if: steps.editorial.outputs.changed == 'true'
         run: npm run verify
@@ -87,7 +90,7 @@ jobs:
         run: |
           node scripts/deploy-static-site.mjs
           node scripts/publish-ready-site.mjs
-          node scripts/verify-cloud-live.mjs
+          node scripts/verify-cloud-live.mjs "${{ steps.editorial.outputs.slug }}"
       - name: Save check and deployment receipts
         if: always()
         uses: actions/upload-artifact@v4

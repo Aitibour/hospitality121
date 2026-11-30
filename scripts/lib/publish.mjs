@@ -11,7 +11,8 @@ export function verifyGeneratedContent() {
 }
 
 /**
- * Save generated drafts on a review branch. Never push generated work to main.
+ * Commit a generated article. Blog articles use the verified publication path;
+ * news drafts remain isolated for editorial review.
  * Uses execFileSync with argument arrays, no shell interpolation.
  * @param {{ slug: string, imageFile: string, contentType?: 'blog' | 'news' }} params
  */
@@ -21,7 +22,7 @@ export function commitAndPush({ slug, imageFile, contentType = 'blog' }) {
   verifyGeneratedContent()
 
   const reviewBranch = `codex/review-${scope}-${slug}`
-  run('git', ['switch', '-c', reviewBranch])
+  if (scope === 'news') run('git', ['switch', '-c', reviewBranch])
 
   run('git', ['config', '--local', 'user.email', 'action@github.com'])
   run('git', ['config', '--local', 'user.name', 'H1H Auto Publisher'])
@@ -31,9 +32,13 @@ export function commitAndPush({ slug, imageFile, contentType = 'blog' }) {
     'scripts/seen-articles.json',
   ])
   run('git', ['commit', '-m', `draft(${scope}): editorial review ${slug}`])
-  run('git', ['push', '-u', 'origin', reviewBranch])
-
-  console.log(`Draft saved for review: ${reviewBranch}`)
+  if (scope === 'blog') {
+    run('git', ['push', 'origin', 'HEAD:main'])
+    console.log(`Verified blog article committed to main: ${slug}`)
+  } else {
+    run('git', ['push', '-u', 'origin', reviewBranch])
+    console.log(`Draft saved for review: ${reviewBranch}`)
+  }
 }
 
 /**

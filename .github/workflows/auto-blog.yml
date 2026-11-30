@@ -1,4 +1,4 @@
-name: Auto Blog Post
+name: Auto Blog Publish
 on:
   schedule:
     - cron: '0 7 * * *'
@@ -10,9 +10,14 @@ concurrency:
 
 jobs:
   auto-blog:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: write
+    outputs:
+      published: ${{ steps.generate.outputs.published }}
+      slug: ${{ steps.generate.outputs.slug }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,14 +25,40 @@ jobs:
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: node scripts/auto-blog.mjs
+      - id: generate
+        run: node scripts/auto-blog.mjs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           SITE_URL: https://hospitality121.com
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_ORG_URN: ${{ secrets.LINKEDIN_ORG_URN }}
+      - name: Install Netlify CLI
+        if: steps.generate.outputs.published == 'true'
+        run: |
+          npm install --global netlify-cli@26.0.2
+          echo "NETLIFY_CLI_ROOT=$(npm root --global)/netlify-cli" >> "$GITHUB_ENV"
+      - name: Deploy, verify preview and publish production
+        if: steps.generate.outputs.published == 'true'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          PUBLICATION_AUTHORITY: Automated blog quality, source, build and image checks passed
+          PUBLICATION_RECEIPT_SUFFIX: auto-blog
+        run: |
+          node scripts/deploy-static-site.mjs
+          node scripts/publish-ready-site.mjs
+          node scripts/verify-blog-live.mjs "${{ steps.generate.outputs.slug }}"
+      - name: Save deployment receipt
+        if: always() && steps.generate.outputs.published == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-blog-publication-receipts
+          path: reports/deployments/*auto-blog.json
+          retention-days: 14

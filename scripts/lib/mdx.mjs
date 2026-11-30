@@ -29,7 +29,7 @@ export function calcReadTime(text) {
  * @param {{ titleEn, titleFr, excerptEn, excerptFr, category, date, readTime, imageFile, sourceDomain, sourceUrl, bodyEn, bodyFr, seoLinks, primaryKeyword?, keywords?, imageConcept?, editorialFormat?, linkedinCaption?, facebookCaption?, xCaption?, newsletterTeaser? }} params
  * @returns {string}
  */
-export function renderMdx({ titleEn, titleFr, excerptEn, excerptFr, category, date, readTime, imageFile, sourceDomain, sourceUrl, sourceExcerpt = '', sourcePublishedAt = '', bodyEn, bodyFr, seoLinks = '', primaryKeyword = '', keywords = [], imageConcept = '', editorialFormat = '', linkedinCaption = '', facebookCaption = '', xCaption = '', newsletterTeaser = '' }) {
+export function renderMdx({ titleEn, titleFr, excerptEn, excerptFr, category, date, readTime, imageFile, sourceDomain, sourceUrl, sourceExcerpt = '', sourcePublishedAt = '', bodyEn, bodyFr, seoLinks = '', primaryKeyword = '', keywords = [], imageConcept = '', editorialFormat = '', linkedinCaption = '', facebookCaption = '', xCaption = '', newsletterTeaser = '', imageAlt = '', imageCredit = '', imageSource = '', imageLicense = '', approvedAt = new Date().toISOString(), autoApprove = false }) {
   const esc = s => JSON.stringify(String(s ?? '')).slice(1, -1)
   const keywordLine = Array.isArray(keywords) ? keywords.join(', ') : String(keywords || '')
   return `---
@@ -45,9 +45,20 @@ readTime: "${esc(readTime)}"
 image: "/images/content/${esc(imageFile)}"
 featured: false
 type: "blog"
-status: "review"
+status: "${autoApprove ? 'published' : 'review'}"
 aiGenerated: true
-editorialReview: null
+description: "${esc(excerptEn)}"
+imageAlt: "${esc(imageAlt)}"
+imageCredit: "${esc(imageCredit)}"
+imageSource: "${esc(imageSource)}"
+imageLicense: "${esc(imageLicense)}"
+${autoApprove ? `editorialReview:
+  reviewType: "automated-content-and-source-checks"
+  reviewedBy: "Hospitality121 automated editorial pipeline"
+  reviewedAt: "${esc(approvedAt)}"
+  factCheck: "approved"
+  imageRights: "approved"
+  seo: "approved"` : 'editorialReview: null'}
 source: "${esc(sourceDomain)}"
 sourceUrl: "${esc(sourceUrl)}"
 sourceExcerpt: "${esc(sourceExcerpt)}"

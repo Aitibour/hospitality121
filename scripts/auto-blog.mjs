@@ -2,13 +2,16 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fetchAllArticles } from './lib/rss.mjs'
-import { generatePost } from './lib/groq.mjs'
+import matter from 'gray-matter'
+import { publicContentSlug } from '../lib/content-routing.mjs'
+import { generatePost, reviewBlogSourceSupport } from './lib/groq.mjs'
 import { fetchImage } from './lib/unsplash.mjs'
 import { calcReadTime, generateSlug, renderMdx } from './lib/mdx.mjs'
 import { commitAndPush } from './lib/publish.mjs'
 import { buildSeoLinks } from './lib/seo-links.mjs'
 import { collectExistingKeywordSets, collectExistingSourceUrls, collectExistingTitles, countGeneratedToday, loadSeen, saveSeen, todayIso } from './lib/content-history.mjs'
 import { isHospitalitySource, validateHumanizedPost } from './lib/content-quality.mjs'
+import { classifyEditorialTopic } from './lib/editorial-topics.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const TRACKER_PATH = path.join(__dirname, 'seen-articles.json')
@@ -30,6 +33,15 @@ const EDITORIAL_FORMATS = [
 
 async function main() {
   console.log('Auto-blog pipeline starting...')
+
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    const pending = await findUndeployedGeneratedBlog()
+    if (pending) {
+      console.log(`Recovering production deployment for existing article: ${pending.slug}`)
+      writeWorkflowOutput(pending.slug)
+      return
+    }
+  }
 
   if (countGeneratedToday('blog') >= DAILY_BLOG_LIMIT) {
     console.log(`Blog daily quota reached (${DAILY_BLOG_LIMIT} posts). Exiting cleanly.`)
@@ -61,14 +73,17 @@ async function main() {
   const shuffled = unseen.sort(() => Math.random() - 0.5)
   for (const candidate of shuffled.slice(0, 8)) {
     console.log(`Evaluating: "${candidate.title}" from ${candidate.source}`)
+    const topic = classifyEditorialTopic(candidate)
+    console.log(`Topic lane: ${topic.label} (${topic.path})`)
 
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        post = await generatePost(candidate, { existingTitles, existingKeywordSets, targetFormat })
+        post = await generatePost(candidate, { existingTitles, existingKeywordSets, targetFormat, topic })
         const issues = validateHumanizedPost(post, existingTitles, existingKeywordSets)
         if (issues.length > 0) {
           throw new Error(`quality gate failed: ${issues.join('; ')}`)
         }
+        await reviewBlogSourceSupport(candidate, post)
         article = candidate
         console.log(`Groq generated: "${post.titleEn}"`)
         break
@@ -100,7 +115,11 @@ async function main() {
   }
 
   // 5. Download hero image.
-  const imageFile = await fetchImage([post.imageConcept, post.primaryKeyword, ...post.keywords], slug)
+  const image = await fetchImage([post.imageConcept, post.primaryKeyword, ...post.keywords], slug, { withAttribution: true })
+
+  if (process.env.GITHUB_ACTIONS === 'true' && (!process.env.NETLIFY_AUTH_TOKEN || !process.env.NETLIFY_SITE_ID)) {
+    throw new Error('NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID are required before publishing the generated article to main.')
+  }
 
   // 6. Render and write MDX file.
   const mdxContent = renderMdx({
@@ -111,7 +130,7 @@ async function main() {
     category: post.category,
     date: todayIso(),
     readTime: calcReadTime(post.bodyEn),
-    imageFile,
+    imageFile: image.filename,
     sourceDomain: article.source,
     sourceUrl: article.url,
     sourceExcerpt: article.excerpt,
@@ -126,11 +145,18 @@ async function main() {
     facebookCaption: post.facebookCaption,
     xCaption: post.xCaption,
     newsletterTeaser: post.newsletterTeaser,
+    autoApprove: true,
+    imageAlt: image.imageAlt,
+    imageCredit: image.imageCredit,
+    imageSource: image.imageSource,
+    imageLicense: image.imageLicense,
+    approvedAt: new Date().toISOString(),
     seoLinks: buildSeoLinks({
       contentType: 'blog',
       title: post.titleEn,
       category: post.category,
       keywords: post.keywords,
+      topicPath: topic.path,
     }),
   })
 
@@ -144,10 +170,42 @@ async function main() {
   seen.push(article.url)
   saveSeen(TRACKER_PATH, seen)
 
-  // Save to an isolated review branch; no indexing or social publication of drafts.
-  commitAndPush({ slug, imageFile, contentType: 'blog' })
+  // Publish through the verified main-branch workflow. The generated content is
+  // marked published only after the quality, source, build, and image checks pass.
+  commitAndPush({ slug, imageFile: image.filename, contentType: 'blog' })
 
-  console.log(`Draft ready for editorial review: content/blog/${slug}.mdx`)
+  writeWorkflowOutput(slug)
+
+  console.log(`Automated article published and submitted for production deployment: content/blog/${slug}.mdx`)
+}
+
+function writeWorkflowOutput(slug) {
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `published=true\nslug=${slug}\n`)
+}
+
+async function findUndeployedGeneratedBlog() {
+  const generated = fs.readdirSync(path.join(process.cwd(), 'content', 'blog'))
+    .filter(name => name.endsWith('.mdx'))
+    .map(name => ({ slug: name.slice(0, -4), data: matter(fs.readFileSync(path.join(process.cwd(), 'content', 'blog', name), 'utf8')).data }))
+    .filter(item => item.data.status === 'published' && item.data.editorialReview?.reviewType === 'automated-content-and-source-checks')
+    .sort((a, b) => String(b.data.editorialReview.reviewedAt).localeCompare(String(a.data.editorialReview.reviewedAt)))
+
+  const recent = generated[0]
+  if (!recent) return null
+  const siteUrl = (process.env.SITE_URL || 'https://hospitality121.com').replace(/\/$/, '')
+  const publicSlug = publicContentSlug('blog', recent.slug)
+  const response = await fetch(`${siteUrl}/content/${publicSlug}`, { signal: AbortSignal.timeout(20000) })
+  if (response.ok) {
+    const html = await response.text()
+    const title = String(recent.data.title || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;')
+    if ((html.includes(recent.data.title) || html.includes(title)) && recent.data.image) {
+      const imageResponse = await fetch(new URL(recent.data.image, siteUrl), { method: 'HEAD', signal: AbortSignal.timeout(15000) })
+      if (imageResponse.ok) return null
+    }
+  } else if (response.status !== 404) {
+    throw new Error(`Could not determine whether the last generated article is live (HTTP ${response.status}). Refusing to create another article.`)
+  }
+  return recent
 }
 
 main().catch(err => {
