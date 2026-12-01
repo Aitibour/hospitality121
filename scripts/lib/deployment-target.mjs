@@ -1,4 +1,5 @@
-const CURRENT_SITE_ID = 'bb6c21e7-de00-4c8e-b2ce-28a3ea1af4b7'
+// Keep this aligned with the linked Netlify project in .netlify/state.json.
+const CURRENT_SITE_ID = '7b971775-1cad-43b5-9172-701405749ba8'
 
 export function deploymentSiteId(env = process.env) {
   const siteId = (env.NETLIFY_SITE_ID || CURRENT_SITE_ID).trim()

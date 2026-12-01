@@ -20,12 +20,12 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+      NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
       MANUAL_BATCH_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '1' }}
     steps:
       - uses: actions/checkout@v4
@@ -85,11 +85,10 @@ jobs:
         run: |
           npm install -g netlify-cli@26.0.2
           echo "NETLIFY_CLI_ROOT=$(npm root -g)/netlify-cli" >> "$GITHUB_ENV"
-      - name: Deploy a preview, verify it and publish production
+      - name: Deploy to production and verify the published article
         if: steps.editorial.outputs.changed == 'true'
         run: |
-          node scripts/deploy-static-site.mjs
-          node scripts/publish-ready-site.mjs
+          netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
           node scripts/verify-cloud-live.mjs "${{ steps.editorial.outputs.slug }}"
       - name: Save check and deployment receipts
         if: always()

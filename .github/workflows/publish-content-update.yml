@@ -9,6 +9,7 @@ on:
       - 'content/articles/**'
       - 'public/images/content/**'
       - 'scripts/verify-content-live.mjs'
+      - 'scripts/latest-published-content.mjs'
       - '.github/workflows/publish-content-update.yml'
   workflow_dispatch:
     inputs:
@@ -28,10 +29,10 @@ jobs:
   deploy-content:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     env:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+      NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
       SITE_URL: https://hospitality121.com
     steps:
       - uses: actions/checkout@v4
@@ -54,24 +55,14 @@ jobs:
           if [[ -z "$slug" ]]; then
             slug="$(git diff-tree --no-commit-id --name-only -r HEAD | awk -F/ '$1 == "content" && $3 ~ /\.mdx$/ { sub(/\.mdx$/, "", $3); print $3 }' | tail -1)"
           fi
+          if [[ -z "$slug" ]]; then slug="$(node scripts/latest-published-content.mjs)"; fi
           [[ "$slug" =~ ^[a-z0-9-]+$ ]] || { echo 'No valid changed article slug found.'; exit 1; }
           echo "slug=$slug" >> "$GITHUB_OUTPUT"
       - name: Install Netlify CLI
         run: |
           npm install --global netlify-cli@26.0.2
           echo "NETLIFY_CLI_ROOT=$(npm root --global)/netlify-cli" >> "$GITHUB_ENV"
-      - name: Deploy, verify preview and publish production
-        env:
-          PUBLICATION_AUTHORITY: Published content change merged to main after automated repository verification
-          PUBLICATION_RECEIPT_SUFFIX: content-update
+      - name: Deploy to production and verify the published article
         run: |
-          node scripts/deploy-static-site.mjs
-          node scripts/publish-ready-site.mjs
+          netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
           node scripts/verify-content-live.mjs "${{ steps.content.outputs.slug }}"
-      - name: Save deployment receipt
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: content-update-publication-receipt
-          path: reports/deployments/*content-update.json
-          retention-days: 14

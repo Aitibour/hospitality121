@@ -29,8 +29,14 @@ const escapedTitle = String(data.title).replaceAll('&', '&amp;').replaceAll('<',
 if (!html.includes('<article') || (!html.includes(data.title) && !html.includes(escapedTitle))) {
   throw new Error('Live article page does not contain the expected title.')
 }
+const homepageResponse = await fetch(`${siteUrl}/`, { signal: AbortSignal.timeout(30000) })
+if (!homepageResponse.ok) throw new Error(`Live homepage returned HTTP ${homepageResponse.status}: ${siteUrl}/`)
+const homepage = await homepageResponse.text()
+if (!homepage.includes(data.title) && !homepage.includes(escapedTitle)) {
+  throw new Error('Live homepage does not include the newly published article.')
+}
 if (data.image) {
   const image = await fetch(new URL(data.image, siteUrl), { method: 'HEAD', signal: AbortSignal.timeout(20000) })
   if (!image.ok) throw new Error(`Live article image returned HTTP ${image.status}`)
 }
-console.log(`Verified published content: ${file} → ${articleUrl}`)
+console.log(`Verified article and homepage listing: ${file} → ${articleUrl}`)

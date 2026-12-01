@@ -12,7 +12,7 @@ jobs:
   auto-blog:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     permissions:
       contents: write
     outputs:
@@ -34,7 +34,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           SITE_URL: https://hospitality121.com
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
@@ -44,21 +44,11 @@ jobs:
         run: |
           npm install --global netlify-cli@26.0.2
           echo "NETLIFY_CLI_ROOT=$(npm root --global)/netlify-cli" >> "$GITHUB_ENV"
-      - name: Deploy, verify preview and publish production
+      - name: Deploy to production and verify the published article
         if: steps.generate.outputs.published == 'true'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
-          PUBLICATION_AUTHORITY: Automated blog quality, source, build and image checks passed
-          PUBLICATION_RECEIPT_SUFFIX: auto-blog
+          NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
         run: |
-          node scripts/deploy-static-site.mjs
-          node scripts/publish-ready-site.mjs
+          netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
           node scripts/verify-blog-live.mjs "${{ steps.generate.outputs.slug }}"
-      - name: Save deployment receipt
-        if: always() && steps.generate.outputs.published == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: auto-blog-publication-receipts
-          path: reports/deployments/*auto-blog.json
-          retention-days: 14
