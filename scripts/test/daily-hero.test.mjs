@@ -27,7 +27,7 @@ test('tracking URLs and syndicated headlines do not repeat', () => {
   assert.equal(selected.length, 1)
 })
 
-test('available AI, cybersecurity, operations and technology get representation', () => {
+test('available AI, cybersecurity, revenue, operations and technology get representation', () => {
   const articles = [
     ...Array.from({ length: 12 }, (_, i) => article(`Hotel AI ${['concierge', 'pricing', 'analytics', 'marketing', 'chatbot', 'robots', 'forecasting', 'search', 'booking', 'agents', 'strategy', 'training'][i]}`, i + 1)),
     article('Hotel ransomware response and cyber resilience', 48),
@@ -35,7 +35,7 @@ test('available AI, cybersecurity, operations and technology get representation'
   ]
   const selected = selectHeroArticles(articles, now)
   assert.equal(selected.length, 8)
-  assert.equal(new Set(selected.map(item => item.topic)).size, 4)
+  assert.equal(new Set(selected.map(item => item.topic)).size, 5)
   assert.equal(selected[0].title, 'Hotel AI concierge')
 })
 
@@ -56,6 +56,16 @@ test('all curated topic photos are distinct by their actual bytes', () => {
 
 test('topics match whole AI words and daily cache expires at UTC midnight', () => {
   assert.equal(classifyHeroTopic('Airlines gain market share'), null)
+  assert.deepEqual([
+    classifyHeroTopic('Hotel key card creates a guest experience'),
+    classifyHeroTopic('Hotel fintech startup acquired'),
+    classifyHeroTopic('Hotel cancel-and-rebook revenue changes'),
+    classifyHeroTopic('Hotel loyalty program update'),
+    classifyHeroTopic('Hotel guest reviews and awards'),
+    classifyHeroTopic('Hotel AI measurement'),
+    classifyHeroTopic('Hotel operational design'),
+    classifyHeroTopic('Hotel opening this month'),
+  ], ['GUEST EXPERIENCE', 'HOTEL FINANCE & DEALS', 'HOTEL REVENUE', 'GUEST LOYALTY', 'GUEST REPUTATION', 'AI', 'HOTEL OPERATIONS', 'HOTEL OPENINGS'])
   assert.equal(secondsUntilTomorrow(now), 43200)
   assert.equal(secondsUntilTomorrow(new Date('2026-10-26T23:59:59Z')), 1)
 })

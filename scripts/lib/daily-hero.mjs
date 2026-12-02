@@ -11,10 +11,14 @@ const TOPICS = [
   ['HOTEL OPENINGS', /\b(opening\w*|opens|reopen\w*|debut\w*|new hotel|new resort|hotel development|hotel expansion|renovation\w*)\b/i],
   ['HOTEL LEADERSHIP', /\b(appoint\w*|named (?:as )?(?:ceo|chief|general manager)|leadership|promot\w*|chief executive|executive change)\b/i],
   ['HOSPITALITY SUSTAINABILITY', /\b(sustainab\w*|decarbon\w*|energy efficiency|carbon footprint|renewable|emissions|climate)\b/i],
-  ['GUEST EXPERIENCE', /\b(guest experience|guest journey|loyalty|wellness|personalization|personalisation|service quality)\b/i],
+  ['HOTEL FINANCE & DEALS', /\b(fintech|acquir\w*|acquisition|funding|investment|investor|capital|merger|deal)\b/i],
+  ['HOTEL REVENUE', /\b(revenue|rate strategy|pricing|cancel.and.rebook|booking\w*|distribution|profitability|profit)\b/i],
+  ['GUEST LOYALTY', /\b(loyalty|loyalist|advisor program|rewards program)\b/i],
+  ['GUEST REPUTATION', /\b(review\w*|reputation|guest feedback|guest satisfaction|award\w*)\b/i],
+  ['GUEST EXPERIENCE', /\b(guest experience|guest journey|wellness|personalization|personalisation|service quality|key card)\b/i],
   ['CYBERSECURITY', /\b(cyber\w*|ransomware|phishing|data breach|data privacy|data protection|ciso|pci dss|zero trust|certificate|revocation|compromise|vulnerabilit\w*|malware)\b/i],
   ['AI', /\b(ai|artificial intelligence|machine learning|agentic|chatbot\w*|robot\w*)\b/i],
-  ['HOTEL OPERATIONS', /\b(pms|pos|property management system|cloudbeds|mews|check.in|guest messaging|housekeeping|front desk|payment\w*|phone dock|guest tablet|smart hotel|revenue management|distribution|booking)\b/i],
+  ['HOTEL OPERATIONS', /\b(operational design|operations|workflow\w*|pms|pos|property management system|cloudbeds|mews|check.in|guest messaging|housekeeping|front desk|payment\w*|phone dock|guest tablet|smart hotel)\b/i],
   ['HOSPITALITY TECHNOLOGY', /\b(technolog\w*|hotel tech|software|digital|automation|integration\w*|iot|mobile key|connectivity|platform)\b/i],
 ]
 
@@ -24,6 +28,14 @@ export const TOPIC_IMAGES = {
   AI: ['hero-ai-orchestration', 'auto-ai-powered-front-desk', 'ai-in-guest-experience'],
   'HOTEL OPERATIONS': ['hero-hotel-operations', 'contactless-checkin-standard', 'smart-room-technology-2026'],
   'HOSPITALITY TECHNOLOGY': ['hospitality-tech-funding-2026', 'hotel-tech-investment-2026'],
+  'HOTEL FINANCE & DEALS': ['auto-apac-hotel-deals', 'canadian-hotel-investment-2026', 'tokenized-hotel-investment-2026'],
+  'HOTEL REVENUE': ['ai-revenue-management-2026', 'revenue-management-strategies', 'auto-revenue-management-shift'],
+  'GUEST LOYALTY': ['future-of-hotel-loyalty', 'hotel-loyalty-evolution', 'auto-marriott-loyalty-income'],
+  'GUEST REPUTATION': ['auto-european-hotel-awards', 'auto-hotel-content-accuracy'],
+  'GUEST EXPERIENCE': ['architecture-guest-experience', 'auto-boutique-hotel-experience', 'hotel-photography-conversion'],
+  'HOTEL OPENINGS': ['middle-east-hotel-pipeline-2026', 'auto-choice-hotels-expansion', 'auto-portugal-hotel-expansion'],
+  'HOTEL LEADERSHIP': ['morning-briefing-hotel-gm', 'auto-luxury-hotel-leadership', 'andre-merritt-hotel-brands'],
+  'HOSPITALITY SUSTAINABILITY': ['sustainable-hotels-2026', 'net-zero-hotels-2026', 'green-hotel-certification-demand'],
 }
 
 export function classifyHeroTopic(text) {
