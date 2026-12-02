@@ -32,8 +32,9 @@ export function selectPublishedHeroItems(content, now = new Date()) {
   const categories = new Set()
   for (const item of candidates) {
     if (categories.has(item.category)) continue
-    categories.add(item.category)
+    const count = selected.length
     add(item)
+    if (selected.length > count) categories.add(item.category)
   }
   for (const item of candidates) add(item)
   return selected

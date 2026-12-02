@@ -51,18 +51,27 @@ function mergeHeroItems(primary: HeroItem[], fallback: HeroItem[]) {
   const categories = new Set<string>()
   const slugs = new Set<string>()
   const images = new Set<string>()
+  const headlines: string[] = []
   const add = (item: HeroItem) => {
-    if (selected.length >= 8 || slugs.has(item.slug) || images.has(item.image)) return
+    if (selected.length >= 8 || slugs.has(item.slug) || images.has(item.image) || headlines.some(title => similarHeadline(title, item.title))) return false
     selected.push(item)
     slugs.add(item.slug)
     images.add(item.image)
+    headlines.push(item.title)
+    return true
   }
   for (const item of candidates) {
     const category = String(item.category || 'HOSPITALITY').trim().toUpperCase()
     if (categories.has(category)) continue
-    categories.add(category)
-    add(item)
+    if (add(item)) categories.add(category)
   }
   for (const item of candidates) add(item)
   return selected
+}
+
+function similarHeadline(left: string, right: string) {
+  const words = (value: string) => new Set(value.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(word => word.length > 3))
+  const a = words(left), b = words(right)
+  const overlap = [...a].filter(word => b.has(word)).length
+  return overlap / Math.max(1, Math.min(a.size, b.size)) >= 0.8
 }

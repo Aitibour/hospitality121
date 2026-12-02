@@ -132,8 +132,9 @@ export function combineHeroItems(rssItems, publishedItems, limit = 8) {
   }
   for (const item of candidates) {
     if (categories.has(item.category)) continue
-    categories.add(item.category)
+    const count = selected.length
     add(item)
+    if (selected.length > count) categories.add(item.category)
   }
   for (const item of candidates) add(item)
   return selected
