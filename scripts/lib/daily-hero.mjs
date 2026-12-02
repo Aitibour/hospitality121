@@ -1,23 +1,21 @@
 import { createHash } from 'node:crypto'
 import { isPublicHttpsUrl } from '../../lib/editorial-policy.mjs'
-import { fetchAllArticles } from './rss.mjs'
+import { FEEDS, fetchAllArticles } from './rss.mjs'
 import { isAllowedRegionalArticle } from './content-quality.mjs'
 
 const DAY = 86400000
-export const HERO_FEEDS = [
-  { url: 'https://www.hospitalitynet.org/rss/news.xml', source: 'Hospitality Net' },
-  { url: 'https://www.hoteltechnologynews.com/feed/', source: 'Hotel Technology News' },
-  { url: 'https://rhisac.org/feed/', source: 'Retail & Hospitality ISAC' },
-]
+// Use the industry, travel-business and official hotel-brand feeds so the hero
+// can surface current reporting across more than just hotel technology.
+export const HERO_FEEDS = FEEDS
 const TOPICS = [
-  ['HOTEL OPENINGS', /\b(opening\w*|opens|reopen\w*|debut\w*|new hotel|new resort|hotel development|hotel expansion)\b/i],
-  ['HOTEL LEADERSHIP', /\b(appoint\w*|named (?:as )?(?:ceo|chief|general manager)|leadership|promot\w*|chief executive)\b/i],
-  ['HOSPITALITY SUSTAINABILITY', /\b(sustainab\w*|decarbon\w*|energy efficiency|carbon footprint|renewable)\b/i],
-  ['GUEST EXPERIENCE', /\b(guest experience|guest journey|loyalty|wellness|personalization|personalisation)\b/i],
+  ['HOTEL OPENINGS', /\b(opening\w*|opens|reopen\w*|debut\w*|new hotel|new resort|hotel development|hotel expansion|renovation\w*)\b/i],
+  ['HOTEL LEADERSHIP', /\b(appoint\w*|named (?:as )?(?:ceo|chief|general manager)|leadership|promot\w*|chief executive|executive change)\b/i],
+  ['HOSPITALITY SUSTAINABILITY', /\b(sustainab\w*|decarbon\w*|energy efficiency|carbon footprint|renewable|emissions|climate)\b/i],
+  ['GUEST EXPERIENCE', /\b(guest experience|guest journey|loyalty|wellness|personalization|personalisation|service quality)\b/i],
   ['CYBERSECURITY', /\b(cyber\w*|ransomware|phishing|data breach|data privacy|data protection|ciso|pci dss|zero trust|certificate|revocation|compromise|vulnerabilit\w*|malware)\b/i],
   ['AI', /\b(ai|artificial intelligence|machine learning|agentic|chatbot\w*|robot\w*)\b/i],
-  ['HOTEL OPERATIONS', /\b(pms|pos|property management system|cloudbeds|mews|check.in|guest messaging|housekeeping|front desk|payment\w*|phone dock|guest tablet|smart hotel)\b/i],
-  ['HOSPITALITY TECHNOLOGY', /\b(technolog\w*|hotel tech|software|digital|automation|integration\w*|iot|mobile key|connectivity)\b/i],
+  ['HOTEL OPERATIONS', /\b(pms|pos|property management system|cloudbeds|mews|check.in|guest messaging|housekeeping|front desk|payment\w*|phone dock|guest tablet|smart hotel|revenue management|distribution|booking)\b/i],
+  ['HOSPITALITY TECHNOLOGY', /\b(technolog\w*|hotel tech|software|digital|automation|integration\w*|iot|mobile key|connectivity|platform)\b/i],
 ]
 
 // Topic-specific editorial photographs, never random branding banners.
@@ -62,7 +60,7 @@ export function selectHeroArticles(articles, now = new Date()) {
   for (const article of [...articles].sort((a, b) => +new Date(b.pubDate) - +new Date(a.pubDate))) {
     const date = +new Date(article.pubDate)
     const url = canonicalUrl(article.url)
-    const topic = article.source === 'Retail & Hospitality ISAC' ? 'CYBERSECURITY' : classifyHeroTopic(`${article.title} ${article.excerpt || ''}`)
+    const topic = article.source === 'Retail & Hospitality ISAC' ? 'CYBERSECURITY' : classifyHeroTopic(`${article.title} ${article.excerpt || ''} ${article.category || ''}`)
     if (!isAllowedRegionalArticle(article)) continue
     // Multi-story roundups obscure the technology subject in a one-line headline.
     if (article.title.length > 130) continue
@@ -104,8 +102,42 @@ export function toHeroItems(articles) {
 }
 
 export async function loadDailyHero(now = new Date()) {
-  const articles = await fetchAllArticles({ maxAgeHours: 168, feeds: HERO_FEEDS })
+  const articles = await fetchAllArticles({ maxAgeHours: 168, feeds: HERO_FEEDS, timeoutMs: 7000 })
   return { updatedAt: now.toISOString(), items: toHeroItems(selectHeroArticles(articles, now)) }
+}
+
+/** Prefer current RSS coverage, then fill category gaps from published local stories. */
+export function combineHeroItems(rssItems, publishedItems, limit = 8) {
+  const normalize = item => {
+    const topic = classifyHeroTopic(`${item.title || ''} ${item.category || ''} ${item.description || ''}`)
+    const category = topic || String(item.category || 'HOSPITALITY').trim().toUpperCase()
+    const local = item.rss !== true
+    return {
+      ...item,
+      category,
+      href: local ? `/content/${item.slug}` : canonicalUrl(item.href || item.url),
+      rss: !local,
+      heroCategory: category,
+    }
+  }
+  const candidates = [...rssItems.map(normalize), ...publishedItems.map(normalize)]
+    .filter(item => item.href && item.title && item.slug && item.image)
+    .sort((a, b) => Date.parse(b.date || b.pubDate) - Date.parse(a.date || a.pubDate) || Number(b.rss) - Number(a.rss))
+  const selected = [], categories = new Set(), slugs = new Set(), images = new Set(), titles = []
+  const add = item => {
+    if (selected.length >= limit || slugs.has(item.slug) || images.has(item.image) || titles.some(title => similarStory(title, item.title))) return
+    selected.push(item)
+    slugs.add(item.slug)
+    images.add(item.image)
+    titles.push(item.title)
+  }
+  for (const item of candidates) {
+    if (categories.has(item.heroCategory)) continue
+    categories.add(item.heroCategory)
+    add(item)
+  }
+  for (const item of candidates) add(item)
+  return selected.map(({ heroCategory, ...item }) => item)
 }
 
 export function secondsUntilTomorrow(now = new Date()) {

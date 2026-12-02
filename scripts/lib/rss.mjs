@@ -72,9 +72,9 @@ export const FEEDS = [...INDUSTRY_FEEDS, ...HOTEL_BRAND_FEEDS]
  * Defaults to articles published in the last 24 hours.
  * @returns {Promise<Array<{title, url, excerpt, pubDate, source}>>}
  */
-export async function fetchAllArticles({ maxAgeHours = 24, feeds = FEEDS } = {}) {
+export async function fetchAllArticles({ maxAgeHours = 24, feeds = FEEDS, timeoutMs = 10000 } = {}) {
   const results = await Promise.allSettled(
-    feeds.map(({ url, source }) => fetchFeed(url, source, maxAgeHours))
+    feeds.map(({ url, source }) => fetchFeed(url, source, maxAgeHours, timeoutMs))
   )
 
   const succeeded = results.filter(r => r.status === 'fulfilled')
@@ -88,8 +88,8 @@ export async function fetchAllArticles({ maxAgeHours = 24, feeds = FEEDS } = {})
     .sort((a, b) => b.pubDate - a.pubDate)
 }
 
-async function fetchFeed(feedUrl, source, maxAgeHours) {
-  const res = await fetch(feedUrl, { signal: AbortSignal.timeout(10000) })
+async function fetchFeed(feedUrl, source, maxAgeHours, timeoutMs) {
+  const res = await fetch(feedUrl, { signal: AbortSignal.timeout(timeoutMs) })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   return parseFeed(await res.text(), source, maxAgeHours)
 }
@@ -102,20 +102,30 @@ async function fetchFeed(feedUrl, source, maxAgeHours) {
  * @returns {Array<{title, url, excerpt, pubDate, source}>}
  */
 export function parseFeed(xml, source, maxAgeHours = 24) {
-  const items = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1])
+  const rssItems = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => ({ xml: match[1], atom: false }))
+  const items = rssItems.length ? rssItems : [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(match => ({ xml: match[1], atom: true }))
   const cutoff = new Date(Date.now() - maxAgeHours * 60 * 60 * 1000)
 
   return items
-    .map(item => ({
+    .map(({ xml: item, atom }) => ({
       title: decodeXml(readTag(item, 'title')).trim(),
-      url: decodeXml(readTag(item, 'link') || readTag(item, 'guid')).trim(),
-      excerpt: stripHtml(decodeXml(readTag(item, 'description'))).slice(0, 400),
-      pubDate: new Date(readTag(item, 'pubDate') || readTag(item, 'dc:date') || 0),
+      url: decodeXml(readTag(item, 'link') || atomLink(item) || readTag(item, 'guid') || readTag(item, 'id')).trim(),
+      excerpt: stripHtml(decodeXml(readTag(item, 'description') || readTag(item, 'summary') || readTag(item, 'content:encoded') || readTag(item, 'content'))).slice(0, 400),
+      category: stripHtml(decodeXml(readTag(item, 'category') || readTag(item, 'dc:subject') || atomCategory(item))).slice(0, 80),
+      pubDate: new Date(readTag(item, 'pubDate') || readTag(item, 'dc:date') || readTag(item, 'published') || readTag(item, 'updated') || 0),
       source,
       image: decodeXml(item.match(/<(?:media:content|media:thumbnail)\b[^>]*\burl=["']([^"']+)["']/i)?.[1]
         || decodeXml(`${readTag(item, 'description')} ${readTag(item, 'content:encoded')}`).match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1] || ''),
     }))
     .filter(a => a.title && isPublicHttpsUrl(a.url) && a.pubDate > cutoff && +a.pubDate <= Date.now())
+}
+
+function atomLink(xml) {
+  return xml.match(/<link\b(?=[^>]*\brel=["'](?:alternate|self)["'])?[^>]*\bhref=["']([^"']+)["'][^>]*\/?\s*>/i)?.[1] || ''
+}
+
+function atomCategory(xml) {
+  return xml.match(/<category\b[^>]*\bterm=["']([^"']+)["'][^>]*\/?\s*>/i)?.[1] || ''
 }
 
 function readTag(xml, tagName) {
