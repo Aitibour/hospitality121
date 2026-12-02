@@ -12,7 +12,7 @@ const TOPICS = [
   ['HOTEL LEADERSHIP', /\b(appoint\w*|named (?:as )?(?:ceo|chief|general manager)|leadership|promot\w*|chief executive|executive change)\b/i],
   ['HOSPITALITY SUSTAINABILITY', /\b(sustainab\w*|decarbon\w*|energy efficiency|carbon footprint|renewable|emissions|climate)\b/i],
   ['HOTEL FINANCE & DEALS', /\b(fintech|acquir\w*|acquisition|funding|investment|investor|capital|merger|deal)\b/i],
-  ['HOTEL REVENUE', /\b(revenue|rate strategy|pricing|cancel.and.rebook|booking\w*|distribution|profitability|profit)\b/i],
+  ['HOTEL REVENUE', /\b(revenue|rate strategy|pricing|cancel.and.rebook|profitability|profit)\b/i],
   ['GUEST LOYALTY', /\b(loyalty|loyalist|advisor program|rewards program)\b/i],
   ['GUEST REPUTATION', /\b(review\w*|reputation|guest feedback|guest satisfaction|award\w*)\b/i],
   ['GUEST EXPERIENCE', /\b(guest experience|guest journey|wellness|personalization|personalisation|service quality|key card)\b/i],

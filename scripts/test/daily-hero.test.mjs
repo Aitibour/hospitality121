@@ -57,7 +57,7 @@ test('all curated topic photos are distinct by their actual bytes', () => {
 test('topics match whole AI words and daily cache expires at UTC midnight', () => {
   assert.equal(classifyHeroTopic('Airlines gain market share'), null)
   assert.deepEqual([
-    classifyHeroTopic('Hotel key card creates a guest experience'),
+    classifyHeroTopic('The Unexpected Begins with a Small Twist on the Wooden Key Card. Inspired by Booking.com’s 2027 Plot Twist Trip trend.'),
     classifyHeroTopic('Hotel fintech startup acquired'),
     classifyHeroTopic('Hotel cancel-and-rebook revenue changes'),
     classifyHeroTopic('Hotel loyalty program update'),
