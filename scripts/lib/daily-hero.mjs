@@ -117,7 +117,6 @@ export function combineHeroItems(rssItems, publishedItems, limit = 8) {
       category,
       href: local ? `/content/${item.slug}` : canonicalUrl(item.href || item.url),
       rss: !local,
-      heroCategory: category,
     }
   }
   const candidates = [...rssItems.map(normalize), ...publishedItems.map(normalize)]
@@ -132,12 +131,12 @@ export function combineHeroItems(rssItems, publishedItems, limit = 8) {
     titles.push(item.title)
   }
   for (const item of candidates) {
-    if (categories.has(item.heroCategory)) continue
-    categories.add(item.heroCategory)
+    if (categories.has(item.category)) continue
+    categories.add(item.category)
     add(item)
   }
   for (const item of candidates) add(item)
-  return selected.map(({ heroCategory, ...item }) => item)
+  return selected
 }
 
 export function secondsUntilTomorrow(now = new Date()) {

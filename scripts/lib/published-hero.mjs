@@ -14,7 +14,7 @@ export function selectPublishedHeroItems(content, now = new Date()) {
     slugs.add(item.slug)
     images.add(item.image)
     const category = topic || String(item.category || 'HOSPITALITY').trim().toUpperCase()
-    candidates.push({ ...item, category, href: `/content/${item.slug}`, rss: false, heroCategory: category })
+    candidates.push({ ...item, category, href: `/content/${item.slug}`, rss: false })
   }
 
   // Keep one recent story from each category before using a second story from
@@ -31,10 +31,10 @@ export function selectPublishedHeroItems(content, now = new Date()) {
   }
   const categories = new Set()
   for (const item of candidates) {
-    if (categories.has(item.heroCategory)) continue
-    categories.add(item.heroCategory)
+    if (categories.has(item.category)) continue
+    categories.add(item.category)
     add(item)
   }
   for (const item of candidates) add(item)
-  return selected.map(({ heroCategory, ...item }) => item)
+  return selected
 }

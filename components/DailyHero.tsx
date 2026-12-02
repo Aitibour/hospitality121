@@ -36,7 +36,7 @@ export default function DailyHero({ initialFeed, fallbackItems }: { initialFeed:
     }
     void refresh()
     return () => { controller.abort(); clearTimeout(refreshTimer) }
-  }, [])
+  }, [fallbackItems])
 
   // Keep a full category-diverse archive selection available when RSS is sparse or down.
   const items = mergeHeroItems(feed.items, fallbackItems)

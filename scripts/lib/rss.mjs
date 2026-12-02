@@ -102,12 +102,12 @@ async function fetchFeed(feedUrl, source, maxAgeHours, timeoutMs) {
  * @returns {Array<{title, url, excerpt, pubDate, source}>}
  */
 export function parseFeed(xml, source, maxAgeHours = 24) {
-  const rssItems = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => ({ xml: match[1], atom: false }))
-  const items = rssItems.length ? rssItems : [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(match => ({ xml: match[1], atom: true }))
+  const rssItems = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1])
+  const items = rssItems.length ? rssItems : [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(match => match[1])
   const cutoff = new Date(Date.now() - maxAgeHours * 60 * 60 * 1000)
 
   return items
-    .map(({ xml: item, atom }) => ({
+    .map(item => ({
       title: decodeXml(readTag(item, 'title')).trim(),
       url: decodeXml(readTag(item, 'link') || atomLink(item) || readTag(item, 'guid') || readTag(item, 'id')).trim(),
       excerpt: stripHtml(decodeXml(readTag(item, 'description') || readTag(item, 'summary') || readTag(item, 'content:encoded') || readTag(item, 'content'))).slice(0, 400),
