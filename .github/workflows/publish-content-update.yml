@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 20
     env:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
+      NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
       SITE_URL: https://hospitality121.com
     steps:
       - uses: actions/checkout@v4

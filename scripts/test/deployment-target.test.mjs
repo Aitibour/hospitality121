@@ -13,5 +13,5 @@ test('an invalid migration target fails instead of falling back to the old proje
 })
 
 test('cloud publication defaults to the linked Hospitality121 project', () => {
-  assert.equal(deploymentSiteId({}), '7b971775-1cad-43b5-9172-701405749ba8')
+  assert.equal(deploymentSiteId({}), 'e1191728-f1f5-4bde-815d-565f0ec02d59')
 })

@@ -34,7 +34,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
+          NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           SITE_URL: https://hospitality121.com
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
@@ -48,7 +48,7 @@ jobs:
         if: steps.generate.outputs.published == 'true'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: 7b971775-1cad-43b5-9172-701405749ba8
+          NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
         run: |
           netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
           node scripts/verify-blog-live.mjs "${{ steps.generate.outputs.slug }}"
