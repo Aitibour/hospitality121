@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-05T00:56:49.475Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "6 upselling trends hotels can’t ignore",
+      "url": "https://www.cloudbeds.com/articles/hotel-upselling-trends",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Hyatt Regency Zhuhai Airport Officially Opens, Offering A New Gateway to The Greater Bay Area, China",
+      "url": "https://newsroom.hyatt.com/Hyatt_Regency_Zhuhai_Airport_Officially_Opens_Offering_A_New_Gateway_To_The_Greater_Bay_Area_China",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt Appoints Owen Xing as President, Greater China",
+      "url": "https://newsroom.hyatt.com/20261202-Hyatt-Appoints-Owen-Xing-as-President-Greater-China",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What your hotel booking performance can tell you about demand patterns",
+      "url": "https://www.cloudbeds.com/articles/hotel-demand-patterns",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "RateHawk Owner Sources Far More Thai Rooms Direct, but Hotels Carry the Rate Risk",
+      "url": "https://skift.com/2026/12/04/ratehawk-owner-sources-far-more-thai-rooms-direct-but-hotels-carry-the-rate-risk",
+      "status": "skipped",
+      "reason": "Invalid article metadata"
+    },
+    {
+      "title": "Paris Hilton’s Hotel Group Plans 12 Properties and an HQ Staff Under 10: Exclusive",
+      "url": "https://skift.com/2026/12/03/paris-hiltons-hotel-group-plans-12-properties-and-an-hq-staff-under-10-exclusive",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-03",
+        "facts": [
+          {
+            "claim": "Human In Kind aims to launch 12 hotels by 2030.",
+            "sourceUrl": "https://skift.com/2026/12/03/paris-hiltons-hotel-group-plans-12-properties-and-an-hq-staff-under-10-exclusive",
+            "evidence": "plans to open 12 properties"
+          },
+          {
+            "claim": "The group will run back‑office functions with fewer than ten staff using AI.",
+            "sourceUrl": "https://skift.com/2026/12/03/paris-hiltons-hotel-group-plans-12-properties-and-an-hq-staff-under-10-exclusive",
+            "evidence": "fewer than 10 people"
+          },
+          {
+            "claim": "Its first brand, The Paris, is slated to open in 2028.",
+            "sourceUrl": "https://skift.com/2026/12/03/paris-hiltons-hotel-group-plans-12-properties-and-an-hq-staff-under-10-exclusive",
+            "evidence": "first The Paris hotel in 2028"
+          }
+        ],
+        "reason": "The article dated Dec 3 2026 announces a new AI‑driven hotel group, meeting the recency requirement and supporting the TECHNOLOGY category with explicit claims."
+      },
+      "sources": [
+        {
+          "url": "https://skift.com/2026/12/03/paris-hiltons-hotel-group-plans-12-properties-and-an-hq-staff-under-10-exclusive",
+          "sha256": "3fb217fe6e534dfbac867e8c224de8bdeb99cb7933deb7eb79a4711877c33131"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/a-woman-in-red-blazer-7820375/",
+        "photographer": "Mikhail Nilov",
+        "sha256": "0834f8cabb840bf101cfbdd784e7e51ddf75721a6a21f8c1928054abcd595ea3",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A woman in a red blazer and face mask stands in a hotel lobby holding a folder and phone, with a reception desk and 'RECEPTION' sign in the background.",
+          "reason": "The image is a real photograph showing a hotel reception area, which matches the generic setting of a hotel lobby. It depicts a guest with luggage and documents, fitting the context of a hotel stay, though it does not explicitly show the 'minimal staff and digital interfaces' mentioned in the requested setting, it is still relevant to the general topic of hotel operations."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    }
+  ],
+  "recoverSlug": "wyndham-aegean-openings-year-round",
+  "staleRecovery": "Previous article remains unavailable after 106 hours; continuing discovery so one stale route cannot stop new coverage.",
+  "editorialDay": "2026-12-04",
+  "publishedToday": 0,
+  "dailyTarget": 4,
+  "publicationSlot": 16,
+  "rssCount": 21,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "human-in-kind-ai-hotel-group-2028"
+}
