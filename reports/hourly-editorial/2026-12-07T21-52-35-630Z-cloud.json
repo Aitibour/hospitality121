@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-07T21:52:35.630Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "Amadeus Nears Billion-Dollar Deal to Buy Hotel Revenue Management Leader Ideas: Scoop",
+      "url": "https://skift.com/2026/12/07/amadeus-nears-billion-dollar-deal-to-buy-hotel-revenue-management-leader-ideas",
+      "status": "skipped",
+      "reason": "Invalid article metadata"
+    },
+    {
+      "title": "Accor Brings ALL Accor to Muse, from Meta, Making Hotel Discovery and Booking as Natural as a Conversation",
+      "url": "https://press.accor.com/accor-brings-all-accor-to-muse-from-meta-making-hotel-discovery-and-booking-as-natural-as-a-conversation",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-07",
+        "facts": [
+          {
+            "claim": "ALL Accor now connects to Muse, Meta’s AI product, letting travelers discover and book Accor hotels through conversation.",
+            "sourceUrl": "https://press.accor.com/accor-brings-all-accor-to-muse-from-meta-making-hotel-discovery-and-booking-as-natural-as-a-conversation/?lang=eng",
+            "evidence": "ALL Accor now available in Muse"
+          },
+          {
+            "claim": "The integration includes over 45 Accor hotel brands worldwide.",
+            "sourceUrl": "https://press.accor.com/accor-brings-all-accor-to-muse-from-meta-making-hotel-discovery-and-booking-as-natural-as-a-conversation/?lang=eng",
+            "evidence": "more than 45 hotel brands"
+          },
+          {
+            "claim": "Accor says the launch lets guests move from inspiration to a confirmed stay in a natural conversation.",
+            "sourceUrl": "https://press.accor.com/accor-brings-all-accor-to-muse-from-meta-making-hotel-discovery-and-booking-as-natural-as-a-conversation/?lang=eng",
+            "evidence": "move from a spark"
+          }
+        ],
+        "reason": "Primary press release dated 7 Dec 2026 announces a new AI integration, meeting criteria for a recent hospitality development."
+      },
+      "sources": [
+        {
+          "url": "https://press.accor.com/accor-brings-all-accor-to-muse-from-meta-making-hotel-discovery-and-booking-as-natural-as-a-conversation/?lang=eng",
+          "sha256": "658d5d7fe2fadfd0a01a4f9a4c677587e5c80763600210a8b93c39a8020d93d7"
+        },
+        {
+          "url": "https://press.accor.com/en/?lang=eng",
+          "sha256": "844899dc4f19ffb3423d32f1286115390198f8d2065fd03119db41bb6aef6b85"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/a-man-talking-to-woman-7820355/",
+        "photographer": "Mikhail Nilov",
+        "sha256": "e118d03a57d5c6a5bc0c3c7a8f2f689eac765adb6d256de61ba97053dec11198",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A man wearing a hat and face mask stands at a hotel reception desk holding a smartphone, talking to a masked staff member behind the counter.",
+          "reason": "The image is a real photograph showing a hotel lobby setting with a guest at the reception desk holding a smartphone, which aligns with the requested setting of a guest using a smartphone in a hotel context."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    }
+  ],
+  "recoverSlug": "human-in-kind-ai-hotel-group-2028",
+  "staleRecovery": "Previous article remains unavailable after 68 hours; continuing discovery so one stale route cannot stop new coverage.",
+  "editorialDay": "2026-12-07",
+  "publishedToday": 0,
+  "dailyTarget": 4,
+  "publicationSlot": 12,
+  "rssCount": 20,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "accor-muse-ai-integration"
+}
