@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-12-11T20:51:54.475Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "Guest Satisfaction Management in Hotels | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-guest-satisfaction-management",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Measuring the Impact of Third-Party Media on AI Hotel Recommendations",
+      "url": "https://skift.com/2026/12/11/third-party-media-ai-hotel-recommendations",
+      "status": "skipped",
+      "reason": "Insufficient verified source facts"
+    },
+    {
+      "title": "Integrating hotel spa software to increase guest satisfaction and revenue",
+      "url": "https://www.cloudbeds.com/articles/hotel-spa-software",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Forecasting for the hospitality industry",
+      "url": "https://www.cloudbeds.com/articles/hotel-forecasting",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "What is yield management? +9 strategies to boost your revenue",
+      "url": "https://www.cloudbeds.com/articles/yield-management",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Amex Wants a Say in Your Hotel Choice Before the Card Comes Out",
+      "url": "https://skift.com/2026/12/10/amex-wants-a-say-in-your-hotel-choice-before-the-card-comes-out",
+      "status": "skipped",
+      "reason": "Insufficient verified source facts"
+    },
+    {
+      "title": "Skift Global Forum East 2026: The Gulf’s Next Growth Cycle Is Taking Shape",
+      "url": "https://skift.com/2026/12/10/skift-global-forum-east-2026-the-gulfs-next-growth-cycle-is-taking-shape",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-10",
+        "facts": [
+          {
+            "claim": "The Skift Global Forum East 2026 took place, focusing on the Gulf’s next growth cycle.",
+            "sourceUrl": "https://skift.com/2026/12/10/skift-global-forum-east-2026-the-gulfs-next-growth-cycle-is-taking-shape",
+            "evidence": "Skift Global Forum East"
+          },
+          {
+            "claim": "Gulf tourism leaders expressed an optimistic outlook on recovery and growth.",
+            "sourceUrl": "https://skift.com/2026/12/10/skift-global-forum-east-2026-the-gulfs-next-growth-cycle-is-taking-shape",
+            "evidence": "optimistic outlook on recovery"
+          },
+          {
+            "claim": "Executives at the forum gave a largely optimistic assessment of the region’s recovery.",
+            "sourceUrl": "https://skift.com/2026/12/10/skift-global-forum-east-2026-the-gulfs-next-growth-cycle-is-taking-shape",
+            "evidence": "largely optimistic assessment"
+          }
+        ],
+        "reason": "The article, dated Dec 10 2026, reports a recent conference (Skift Global Forum East) with explicit date and hospitality‑related insights, meeting the criteria for a current development."
+      },
+      "sources": [
+        {
+          "url": "https://skift.com/2026/12/10/skift-global-forum-east-2026-the-gulfs-next-growth-cycle-is-taking-shape",
+          "sha256": "eca81c6ab669586d324adf801891c32005301ffcb976f9a5ce2250ec3935b62f"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/modern-trade-show-exhibition-with-busy-attendees-35138560/",
+        "photographer": "Tahir Xəlfəquliyev",
+        "sha256": "79fe59da61f7e285ee8dcab53fadb9ee7f97f06fe211d8fd5e3dcb0d079ad646",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A high-angle view of a modern exhibition hall featuring a glass roof, large circular light fixtures, and numerous booth partitions where people are networking and meeting.",
+          "reason": "The image is a real photograph showing a modern exhibition or conference hall with people networking at booths, which matches the requested setting of hospitality industry professionals networking."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    }
+  ],
+  "recoverSlug": "accor-muse-ai-integration",
+  "staleRecovery": "Previous article remains unavailable after 94 hours; continuing discovery so one stale route cannot stop new coverage.",
+  "editorialDay": "2026-12-11",
+  "publishedToday": 0,
+  "dailyTarget": 4,
+  "publicationSlot": 12,
+  "rssCount": 41,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "skift-gulf-optimism-2026"
+}
