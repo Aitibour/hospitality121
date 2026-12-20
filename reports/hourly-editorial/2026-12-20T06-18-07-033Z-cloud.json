@@ -1,0 +1,193 @@
+{
+  "checkedAt": "2026-12-20T06:18:07.033Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "Accor Expands Its Luxury Portfolio in Brazil with the Signing of Fairmont Mamucabo",
+      "url": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo",
+      "status": "skipped",
+      "reason": "Invalid article metadata"
+    },
+    {
+      "title": "The 2027 Travel Megatrends: AI, Affordability and What’s Next",
+      "url": "https://skift.com/2026/12/18/the-2027-travel-megatrends-ai-affordability-and-whats-next",
+      "status": "skipped",
+      "reason": "413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01jcdva081e608p5jxj8zjxsys` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8479, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+    },
+    {
+      "title": "AHLA Assumes Rights to LODGING Magazine & Digital Properties",
+      "url": "https://www.ahla.com/news/ahla-assumes-rights-lodging-magazine-digital-properties",
+      "status": "skipped",
+      "reason": "Insufficient verified source facts"
+    },
+    {
+      "title": "Kappo Atona and Aza Open in Kyoto’s Gion Shirakawa District",
+      "url": "https://newsroom.hyatt.com/2026_12_16_Kappo_Atona_and_Aza_Open_In_Kyoto",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "MGallery Collection et LIKA Group AG annoncent la création d’un complexe hôtelier et résidentiel emblématique dans les Alpes, à Davos",
+      "url": "https://press.accor.com/mgallery-collection-et-lika-group-ag-annoncent-la-creation-dun-complexe-hotelier-et-residentiel-emblematique-dans-les-alpes-a-davos",
+      "status": "skipped",
+      "reason": "Insufficient verified source facts"
+    },
+    {
+      "title": "Grand Hyatt Debuts in Los Cabos with a Landmark Luxury All-Inclusive Resort",
+      "url": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel, Motel & Restaurant Supply Show of the Southeast",
+      "url": "https://www.ahla.com/events/hotel-motel-restaurant-supply-show-southeast",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Dazzler Select by Wyndham Expands into Canada,  Targets 20+ Hotels Across North America by Year-End",
+      "url": "https://corporate.wyndhamhotels.com/news-releases/dazzler-select-by-wyndham-expands-into-canada-targets-20-hotels-across-north-america-by-year-end",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Hotel housekeeping technology: How software, apps and AI are changing room turnover",
+      "url": "https://www.cloudbeds.com/articles/housekeeping-technology",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "EBITDAR explained: Driving financial health for hotels",
+      "url": "https://www.cloudbeds.com/articles/ebitdar",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "15 hotel audit reports to keep your finances and operations in check",
+      "url": "https://www.cloudbeds.com/articles/6-reports-your-hotel-should-run-every-night",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Brazil Set to Welcome First Hyatt Luxury Hotel with Pulso Hotel Faria Lima as Part of The Unbound Collection by Hyatt",
+      "url": "https://newsroom.hyatt.com/PulsoHotelFariaLima-JoinsTheUnboundCollectionbyHyatt",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt Vivid Hotels and Resorts to Become First All-Inclusive Brand to Become an AFNA™ Certified Establishment, Celebrating the Craft of Alcohol-Free Beverages",
+      "url": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Top Hospitality and Hotel Technology Trends 2027",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-technology-trends-2025",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "A Guide to Boutique Hotel Management Software | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/best-boutique-hotel-management-software",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "MGallery Collection and LIKA Group AG Announce Landmark Alpine Resort and Residences in Davos",
+      "url": "https://press.accor.com/mgallery-collection-and-lika-group-ag-announce-landmark-alpine-resort-and-residences-in-davos",
+      "status": "skipped",
+      "reason": "Insufficient verified source facts"
+    },
+    {
+      "title": "Hyatt House Kumamoto Ozu to Mark Brand’s Debut in Kyushu, Japan",
+      "url": "https://newsroom.hyatt.com/Hyatt_House_Kumamoto_Ozu_to_Mark_Brands_Debut_in_Kyushu_Japan",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "6 Ways Hotel Housekeeping Departments Can Reduce Costs",
+      "url": "https://webflow.canarytechnologies.com/post/how-housekeeping-departments-can-reduce-costs",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The world awaits: Accor unveils some of its most notable 2027 hotel openings",
+      "url": "https://press.accor.com/the-world-awaits-accor-unveils-some-of-its-most-notable-2027-hotel-openings",
+      "status": "skipped",
+      "reason": "413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01jcdva081e608p5jxj8zjxsys` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 10519, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+    },
+    {
+      "title": "Sofitel Legend and Maison Boissier unveil a collector’s coffret of five confectionery boxes, each a sensory tribute to a legendary destination.",
+      "url": "https://press.accor.com/sofitel-legend-and-maison-boissier-unveil-a-collectors-coffret-of-five-confectionery-boxes-each-a-sensory-tribute-to-a-legendary-destination",
+      "status": "skipped",
+      "reason": "Invalid article metadata"
+    },
+    {
+      "title": "Emblems Collection signs in first hotel in the Cyclades with\nMyconian Ambassador Hotel in Mykonos",
+      "url": "https://press.accor.com/emblems-collection-signs-in-first-hotel-in-the-cyclades-with-myconian-ambassador-hotel-in-mykonos",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-16",
+        "facts": [
+          {
+            "claim": "Accor announced the signing of Myconian Ambassador Hotel into Emblems Collection, the brand's first hotel in the Cyclades",
+            "sourceUrl": "https://press.accor.com/emblems-collection-signs-in-first-hotel-in-the-cyclades-with-myconian-ambassador-hotel-in-mykonos/?lang=eng",
+            "evidence": "signing of Myconian Ambassador Hotel"
+          },
+          {
+            "claim": "The hotel will reopen under the Emblems Collection banner in spring 2027 after extensive renovation",
+            "sourceUrl": "https://press.accor.com/emblems-collection-signs-in-first-hotel-in-the-cyclades-with-myconian-ambassador-hotel-in-mykonos/?lang=eng",
+            "evidence": "reopen under the Emblems Collection"
+          },
+          {
+            "claim": "The partnership is with the Daktylides family, long‑standing Mykonos hospitality owners",
+            "sourceUrl": "https://press.accor.com/emblems-collection-signs-in-first-hotel-in-the-cyclades-with-myconian-ambassador-hotel-in-mykonos/?lang=eng",
+            "evidence": "partnership with the Daktylides family"
+          }
+        ],
+        "reason": "The press release dated 16 Dec 2026 provides a clear, recent partnership announcement fitting the proposed PARTNERSHIPS category."
+      },
+      "sources": [
+        {
+          "url": "https://press.accor.com/emblems-collection-signs-in-first-hotel-in-the-cyclades-with-myconian-ambassador-hotel-in-mykonos/?lang=eng",
+          "sha256": "22da603413f311e0d846dafce315cadaa9a5663b2819ad0ef1ba7b3c71af7db7"
+        },
+        {
+          "url": "https://press.accor.com/en/?lang=eng",
+          "sha256": "844899dc4f19ffb3423d32f1286115390198f8d2065fd03119db41bb6aef6b85"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/scenic-greek-island-hotel-by-the-sea-at-sunset-34762311/",
+        "photographer": "Robin Heidrich",
+        "sha256": "d4e69944d231053ae81e6c5581d90aa09e085ab9c2deaac312c40cf37e2c11b7",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A multi-story coastal hotel with terraces and balconies overlooking a large body of water and a distant island at dusk.",
+          "reason": "The image is a real photograph showing a luxury hotel exterior on a coastline, consistent with the requested setting of a Greek island at sunset. It matches the article's context without relying on specific brand identification."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    }
+  ],
+  "recoverSlug": "skift-gulf-optimism-2026",
+  "staleRecovery": "Previous article remains unavailable after 201 hours; continuing discovery so one stale route cannot stop new coverage.",
+  "editorialDay": "2026-12-19",
+  "publishedToday": 0,
+  "dailyTarget": 4,
+  "publicationSlot": 20,
+  "rssCount": 40,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "accor-emblems-mykonos-partnership"
+}
