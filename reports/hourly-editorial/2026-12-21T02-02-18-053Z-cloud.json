@@ -1,0 +1,94 @@
+{
+  "checkedAt": "2026-12-21T02:02:18.053Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "AHLA Assumes Rights to LODGING Magazine & Digital Properties",
+      "url": "https://www.ahla.com/news/ahla-assumes-rights-lodging-magazine-digital-properties",
+      "status": "skipped",
+      "reason": "Insufficient verified source facts"
+    },
+    {
+      "title": "Dazzler Select by Wyndham Expands into Canada,  Targets 20+ Hotels Across North America by Year-End",
+      "url": "https://corporate.wyndhamhotels.com/news-releases/dazzler-select-by-wyndham-expands-into-canada-targets-20-hotels-across-north-america-by-year-end",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Grand Hyatt Debuts in Los Cabos with a Landmark Luxury All-Inclusive Resort",
+      "url": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Accor Expands Its Luxury Portfolio in Brazil with the Signing of Fairmont Mamucabo",
+      "url": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-18",
+        "facts": [
+          {
+            "claim": "Accor and Fairmont said they have signed the Fairmont Mamucabo resort‑residential project in Bahia.",
+            "sourceUrl": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo/?lang=eng",
+            "evidence": "announced the signing of Fairmont Mamucabo"
+          },
+          {
+            "claim": "The development will feature a 300‑key resort plus 110 branded residences, slated to open in 2031.",
+            "sourceUrl": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo/?lang=eng",
+            "evidence": "300-key resort will be complemented"
+          },
+          {
+            "claim": "The project is being undertaken with luxury real‑estate and hospitality developer Grupo Prima.",
+            "sourceUrl": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo/?lang=eng",
+            "evidence": "luxury real estate and hospitality"
+          },
+          {
+            "claim": "Sustainability will guide every stage to meet high ESG standards.",
+            "sourceUrl": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo/?lang=eng",
+            "evidence": "Sustainability will guide every stage"
+          }
+        ],
+        "reason": "The press release dated Dec 18 2026 provides a primary, recent announcement of a new Fairmont resort‑residential development in Brazil, with clear evidence for each claim."
+      },
+      "sources": [
+        {
+          "url": "https://press.accor.com/accor-expands-its-luxury-portfolio-in-brazil-with-the-signing-of-fairmont-mamucabo/?lang=eng",
+          "sha256": "2ed9d30690fad4bce97f26f3b4e66269177f327fa6c91dccda32cfaaf8f87b5b"
+        },
+        {
+          "url": "https://press.accor.com/en/?lang=eng",
+          "sha256": "844899dc4f19ffb3423d32f1286115390198f8d2065fd03119db41bb6aef6b85"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/modern-coastal-skyscrapers-at-daytime-31374676/",
+        "photographer": "Johnny Song",
+        "sha256": "a7496f75482107998b196bc61a7d65a194939a7b5324b1e8d930b965476bbc02",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "Aerial view of a coastal development featuring multiple modern high-rise towers and low-rise residential structures situated on a peninsula surrounded by water under a clear blue sky.",
+          "reason": "The image is a real photograph that accurately depicts the requested setting of a luxury beachfront resort with residential towers and garden landscaping. It shows a modern coastal development with high-rise buildings and waterfront access, matching the generic description without identifying specific brands."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    }
+  ],
+  "editorialDay": "2026-12-20",
+  "publishedToday": 0,
+  "dailyTarget": 4,
+  "publicationSlot": 16,
+  "rssCount": 36,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "fairmont-mamucabo-bahia-partnership"
+}
