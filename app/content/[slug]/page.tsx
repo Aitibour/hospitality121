@@ -252,7 +252,7 @@ export default async function ContentDetailPage({ params }: { params: Promise<{ 
 
         {/* Author row */}
         <div className="flex items-center gap-3 mb-8 text-sm text-muted">
-          {meta.avatar && (
+          {meta.avatar && AUTHORS_BY_NAME[meta.byline] && (
             <Image
               src={meta.avatar}
               alt={meta.byline}
@@ -262,7 +262,7 @@ export default async function ContentDetailPage({ params }: { params: Promise<{ 
             />
           )}
           <div>
-            {(item.type === 'article' || item.type === 'news' || item.type === 'blog') ? (
+            {(item.type === 'article' || item.type === 'news' || item.type === 'blog') && AUTHORS_BY_NAME[meta.byline] ? (
               <Link href={`/author/${nameToSlug(meta.byline)}`} className="font-semibold text-gray-800 hover:text-gold transition-colors">
                 {meta.byline}
               </Link>
