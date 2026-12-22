@@ -4,6 +4,7 @@ import { CATEGORIES } from '@/lib/categories'
 import { TECH_TOPICS } from '@/lib/technology-topics'
 import { SUSTAINABILITY_TOPICS } from '@/lib/sustainability-topics'
 import { DIAMOND_PILLARS, GEO_AUTHORITY_PAGES } from '@/lib/diamond-seo'
+import { getAllAuthors } from '@/lib/authors'
 
 export const dynamic = 'force-static'
 
@@ -55,18 +56,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(item.date),
   }))
 
-  const authorSlugs = [...new Set(
+  const publishedAuthorNames = new Set(
     all
       .filter(i => i.type === 'article' || i.type === 'news' || i.type === 'blog')
       .map(i => ('author' in i ? i.author : ''))
       .filter(Boolean)
-  )].map(name => name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''))
+  )
 
-  const authorRoutes: MetadataRoute.Sitemap = authorSlugs.map(slug => ({
-    url: `${BASE}/author/${slug}`,
-    changeFrequency: 'monthly',
-    priority: 0.5,
-  }))
+  // Only include author URLs backed by a real author profile. Unknown bylines
+  // remain valid on their article pages, but must not create sitemap 404s.
+  const authorRoutes: MetadataRoute.Sitemap = getAllAuthors()
+    .filter(author => publishedAuthorNames.has(author.name))
+    .map(author => ({
+      url: `${BASE}/author/${author.slug}`,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    }))
 
   const techTopicRoutes: MetadataRoute.Sitemap = TECH_TOPICS.map(t => ({
     url: `${BASE}/technology/${t.slug}`,
