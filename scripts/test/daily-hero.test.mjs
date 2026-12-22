@@ -2,7 +2,7 @@ import { test, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
-import { classifyHeroTopic, selectHeroArticles, toHeroItems, secondsUntilTomorrow, TOPIC_IMAGES } from '../lib/daily-hero.mjs'
+import { classifyHeroTopic, selectHeroArticles, toHeroItems, combineHeroItems, secondsUntilTomorrow, TOPIC_IMAGES } from '../lib/daily-hero.mjs'
 import handler from '../../netlify/functions/daily-hero.mjs'
 import { fetchAllArticles } from '../lib/rss.mjs'
 
@@ -25,6 +25,15 @@ test('tracking URLs and syndicated headlines do not repeat', () => {
     article('Different headline hotel AI service', 3, 'https://example.com/story'),
   ], now)
   assert.equal(selected.length, 1)
+})
+
+test('published article wins over matching external RSS headline', () => {
+  const published = { slug: 'unscripted-hyatt-japan-tokyo-osaka', title: 'Unscripted by Hyatt to Debut in Japan with Hotels in Tokyo and Osaka', category: 'OPENINGS', date: '2026-12-22', image: '/images/content/hotel-keihan-tsukiji-grande.jpg', type: 'news', rss: false }
+  const rss = { ...published, slug: '1234567890abcdef', title: 'Unscripted by Hyatt Brand to Debut in Japan with Hotels in Tokyo and Osaka', image: '/images/content/hero-hotel-openings.jpg', href: 'https://newsroom.hyatt.com/Unscripted_by_Hyatt_Brand_to_Debut_in_Japan_with_Hotels_in_Tokyo_and_Osaka', rss: true }
+  const selected = combineHeroItems([rss], [published], 8)
+  assert.equal(selected.length, 1)
+  assert.equal(selected[0].href, '/content/unscripted-hyatt-japan-tokyo-osaka')
+  assert.equal(selected[0].rss, false)
 })
 
 test('available AI, cybersecurity, revenue, operations and technology get representation', () => {

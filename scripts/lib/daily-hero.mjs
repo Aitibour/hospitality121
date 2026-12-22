@@ -131,7 +131,10 @@ export function combineHeroItems(rssItems, publishedItems, limit = 8) {
       rss: !local,
     }
   }
-  const candidates = [...rssItems.map(normalize), ...publishedItems.map(normalize)]
+  // A full Hospitality121 article is the preferred destination when a current
+  // RSS headline covers the same story; keep RSS-only stories as local briefs.
+  const unmatchedRssItems = rssItems.filter(rss => !publishedItems.some(item => similarStory(item.title || '', rss.title || '')))
+  const candidates = [...unmatchedRssItems.map(normalize), ...publishedItems.map(normalize)]
     .filter(item => item.href && item.title && item.slug && item.image)
     .sort((a, b) => Date.parse(b.date || b.pubDate) - Date.parse(a.date || a.pubDate) || Number(b.rss) - Number(a.rss))
   const selected = [], categories = new Set(), slugs = new Set(), images = new Set(), titles = []
