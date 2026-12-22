@@ -10,7 +10,7 @@ export async function saveBrief(item, open = openBriefs) {
     if (!item.excerpt?.trim() || !/^[a-f0-9]{16}$/.test(item.slug)) return null
     const { title, excerpt, date, category, image, imageAlt, imageCaption } = item
     await open().setJSON(item.slug, { title, excerpt, date, category, image, imageAlt, imageCaption })
-    return { ...item, href: '/content/' + item.slug, readTime: '2 min read', rss: false }
+    return { ...item, href: '/news-brief/' + item.slug, readTime: '2 min read', rss: false }
   } catch {
     return null
   }
