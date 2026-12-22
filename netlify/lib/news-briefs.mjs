@@ -8,11 +8,10 @@ export async function saveBrief(item, open = openBriefs) {
     const host = new URL(item.href).hostname
     if (host !== 'hospitalitynet.org' && !host.endsWith('.hospitalitynet.org')) return item
     if (!item.excerpt?.trim() || !/^[a-f0-9]{16}$/.test(item.slug)) return null
-    const { title, excerpt, date, category } = item
-    await open().setJSON(item.slug, { title, excerpt, date, category })
-    return { ...item, href: '/briefs/' + item.slug, readTime: 'News brief' }
+    const { title, excerpt, date, category, image, imageAlt, imageCaption } = item
+    await open().setJSON(item.slug, { title, excerpt, date, category, image, imageAlt, imageCaption })
+    return { ...item, href: '/content/' + item.slug, readTime: '2 min read', rss: false }
   } catch {
-    // Never advertise a page we could not persist.
     return null
   }
 }

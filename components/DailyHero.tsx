@@ -18,7 +18,7 @@ export default function DailyHero({ initialFeed, fallbackItems }: { initialFeed:
         if (Array.isArray(next.items) && next.items.length > 0 && Number.isFinite(Date.parse(next.updatedAt))) {
           const valid = next.items.filter(item => {
             if (item.rss === true) {
-              if (/^[a-f0-9]{16}$/.test(item.slug) && item.href === '/briefs/' + item.slug) return true
+              if (/^[a-f0-9]{16}$/.test(item.slug) && item.href === '/content/' + item.slug) return true
               try {
                 const url = new URL(item.href || '')
                 return url.protocol === 'https:' && !/(^|[.])hospitalitynet[.]org$/i.test(url.hostname)
