@@ -36,8 +36,7 @@ export default function HeroCarousel({ items }: Props) {
   if (items.length === 0) return null
 
   const item = items[current]
-  const itemHref = item.href || `/content/${item.slug}`
-  const externalItem = item.rss === true && !itemHref.startsWith('/content/') && item.rss === true
+  const itemHref = `/content/${item.slug}`
   const name = item.type === 'article' || item.type === 'news' || item.type === 'blog' ? item.author
     : item.type === 'podcast' ? item.guest
       : item.organizer
@@ -73,7 +72,7 @@ export default function HeroCarousel({ items }: Props) {
       }}
       className="relative w-full h-[72svh] min-h-[420px] max-h-[760px] overflow-hidden md:h-[calc(100vh-64px)] md:min-h-[520px]"
     >
-      <a href={itemHref} target={externalItem ? '_blank' : undefined} rel={externalItem ? 'noopener noreferrer' : undefined} aria-label={`Read ${item.title}`} className="absolute inset-0 z-0">
+      <a href={itemHref} aria-label={`Read ${item.title}`} className="absolute inset-0 z-0">
       <Image
         key={item.slug}
         src={item.image}
@@ -106,13 +105,13 @@ export default function HeroCarousel({ items }: Props) {
             </span>
           )}
         </div>
-        <a href={itemHref} target={externalItem ? '_blank' : undefined} rel={externalItem ? 'noopener noreferrer' : undefined} className="pointer-events-auto group/title block w-full min-w-0" title={item.title}>
+        <a href={itemHref} className="pointer-events-auto group/title block w-full min-w-0" title={item.title}>
           <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-bold text-gray-50 leading-tight mb-3 break-words group-hover/title:text-gold transition-colors">
             {item.title}
           </h2>
         </a>
-          <a href={itemHref} target={externalItem ? '_blank' : undefined} rel={externalItem ? 'noopener noreferrer' : undefined} className="pointer-events-auto mb-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-950 shadow-sm hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-            {itemHref.startsWith('/news-brief/') ? 'Read news brief' : 'Read full article'}
+          <a href={itemHref} className="pointer-events-auto mb-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-950 shadow-sm hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Read full article
             <span aria-hidden="true">-&gt;</span>
           </a>
         {item.excerpt && <p className="mb-3 mt-3 max-w-2xl text-sm leading-relaxed text-gray-200 line-clamp-2">{item.excerpt}</p>}

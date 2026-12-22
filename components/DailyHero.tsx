@@ -16,17 +16,7 @@ export default function DailyHero({ initialFeed, fallbackItems }: { initialFeed:
         if (!response.ok) throw new Error('Feed unavailable')
         const next: Feed = await response.json()
         if (Array.isArray(next.items) && next.items.length > 0 && Number.isFinite(Date.parse(next.updatedAt))) {
-          const valid = next.items.filter(item => {
-            if (item.rss === true) {
-              if (/^[a-f0-9]{16}$/.test(item.slug) && item.href === '/content/' + item.slug) return true
-              try {
-                const url = new URL(item.href || '')
-                return url.protocol === 'https:' && !/(^|[.])hospitalitynet[.]org$/i.test(url.hostname)
-              } catch { return false }
-            }
-            if (/^[a-f0-9]{16}$/.test(item.slug) && item.href === `/news-brief/${item.slug}`) return true
-            return /^[a-z0-9-]+$/.test(item.slug) && item.href === `/content/${item.slug}`
-          }).slice(0, 8)
+          const valid = next.items.filter(isPublishedArticle).slice(0, 8)
           if (valid.length) setFeed({ ...next, items: mergeHeroItems(valid, fallbackItems) })
         }
       } catch {
@@ -43,15 +33,20 @@ export default function DailyHero({ initialFeed, fallbackItems }: { initialFeed:
     return () => { controller.abort(); clearTimeout(refreshTimer) }
   }, [fallbackItems])
 
-  // Keep a full category-diverse archive selection available when RSS is sparse or down.
+  // Keep a full category-diverse archive selection available when the feed is unavailable.
   const items = mergeHeroItems(feed.items, fallbackItems)
   return <HeroCarousel key={items.map(item => item.slug).join(',')} items={items} />
 }
 
+function isPublishedArticle(item: HeroItem) {
+  return item && !item.rss && typeof item.slug === 'string' &&
+    /^[a-z0-9-]+$/.test(item.slug) && item.href === `/content/${item.slug}`
+}
+
 function mergeHeroItems(primary: HeroItem[], fallback: HeroItem[]) {
   const candidates = [...primary, ...fallback]
-    .filter(item => item && item.slug && item.title && item.image)
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || Number(b.rss === true) - Number(a.rss === true))
+    .filter(item => isPublishedArticle(item) && item.title && item.image)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
   const selected: HeroItem[] = []
   const categories = new Set<string>()
   const slugs = new Set<string>()

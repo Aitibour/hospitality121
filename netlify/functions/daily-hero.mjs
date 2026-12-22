@@ -1,6 +1,3 @@
-import { saveBrief } from '../lib/news-briefs.mjs'
-import { combineHeroItems, loadDailyHero } from '../../scripts/lib/daily-hero.mjs'
-
 let refreshInFlight
 
 export default async function handler(request) {
@@ -19,21 +16,18 @@ export default async function handler(request) {
 }
 
 async function refreshFeed(origin) {
-  const publishedPromise = fetch(`${origin}/hero-feed.json`, { signal: AbortSignal.timeout(10000) })
-    .then(response => response.ok ? response.json() : { items: [] })
-    .catch(() => ({ items: [] }))
-  const rssPromise = loadDailyHero().catch(() => ({ updatedAt: new Date().toISOString(), items: [] }))
-  const [published, rss] = await Promise.all([publishedPromise, rssPromise])
-  const localItems = Array.isArray(published.items) ? published.items.filter(item =>
+  // RSS candidates enter through cloud-editorial only after an article is published.
+  const response = await fetch(`${origin}/hero-feed.json`, {
+    signal: AbortSignal.timeout(10000),
+    redirect: 'error',
+  })
+  if (!response.ok) throw new Error('Published feed unavailable')
+  const published = await response.json()
+  const items = published.items.filter(item =>
+    item && !item.rss && typeof item.slug === 'string' &&
     /^[a-z0-9-]+$/.test(item.slug) && item.href === `/content/${item.slug}`
-  ) : []
-  const rssItems = Array.isArray(rss.items) ? rss.items.filter(item => {
-    try { return item.rss === true && new URL(item.href || '').protocol === 'https:' } catch { return false }
-  }) : []
-  return {
-    updatedAt: new Date().toISOString(),
-    items: (await Promise.all(combineHeroItems(rssItems, localItems, 8).map(item => saveBrief(item)))).filter(Boolean),
-  }
+  ).slice(0, 8)
+  return { updatedAt: new Date().toISOString(), items }
 }
 
 function json(feed, status) {
