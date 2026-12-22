@@ -24,6 +24,7 @@ export default function DailyHero({ initialFeed, fallbackItems }: { initialFeed:
                 return url.protocol === 'https:' && !/(^|[.])hospitalitynet[.]org$/i.test(url.hostname)
               } catch { return false }
             }
+            if (/^[a-f0-9]{16}$/.test(item.slug) && item.href === `/news-brief/${item.slug}`) return true
             return /^[a-z0-9-]+$/.test(item.slug) && item.href === `/content/${item.slug}`
           }).slice(0, 8)
           if (valid.length) setFeed({ ...next, items: mergeHeroItems(valid, fallbackItems) })
