@@ -9,7 +9,7 @@ import { selectEditorialModels, isEditorialServiceFailure, validatedEditorialTas
 import { fetchAllArticles, FEEDS } from './lib/rss.mjs'
 import { HERO_FEEDS, canonicalUrl } from './lib/daily-hero.mjs'
 import { isDuplicateTitle } from './lib/content-quality.mjs'
-import { PRIMARY_HOSTS, PRIMARY_EDITORIAL_FEEDS, DAILY_ARTICLE_LIMIT, PUBLICATION_INTERVAL_HOURS, EDITORIAL_DISCOVERY_HOURS, publicationSlot, editorialDay, countDailyCloudArticles, isPendingRecoveryWithinGrace, selectCloudCandidates, validateEvidence, validateCloudPost } from './lib/cloud-editorial.mjs'
+import { PRIMARY_HOSTS, PRIMARY_EDITORIAL_FEEDS, EDITORIAL_DISCOVERY_HOURS, editorialDay, countDailyCloudArticles, isPendingRecoveryWithinGrace, selectCloudCandidates, validateEvidence, validateCloudPost } from './lib/cloud-editorial.mjs'
 
 const now = new Date(), stamp = now.toISOString(), date = editorialDay(now)
 const batchMode = process.env.EDITORIAL_BATCH_MODE === 'true'
@@ -23,6 +23,10 @@ for (const dir of ['articles', 'news', 'blog']) for (const file of await fs.read
 }
 async function finish(changed, status) {
   report.status = status
+  if (process.env.GITHUB_ACTIONS) {
+    const reasons = report.candidates.filter(c => c.reason).map(c => c.reason.split('\n')[0].slice(0,100))
+    console.log('::notice::Editorial result ' + status + ' | ' + report.candidates.length + ' checked | ' + [...new Set(reasons)].slice(-5).join(' | '))
+  }
   await fs.writeFile(reportPath, JSON.stringify(report, null, 2))
   if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\npublishedToday=${report.publishedToday ?? 0}\nstatus=${status}\nslug=${report.slug || report.recoverSlug || ''}\n`)
   console.log(`Cloud editorial: ${status}`)
@@ -30,7 +34,7 @@ async function finish(changed, status) {
 
 // Recover a previously committed article whose deployment did not finish.
 const pending = content.filter(item => item.cloudPublishedAt).sort((a, b) => Date.parse(b.cloudPublishedAt) - Date.parse(a.cloudPublishedAt))[0]
-if (pending && !batchMode) {
+if (pending) {
   const response = await fetch(`https://hospitality121.com/content/${pending.slug}`, { signal: AbortSignal.timeout(15000) })
   const html = await response.text()
   if (!response.ok || !html.includes('<article') || !html.includes(`https://hospitality121.com/content/${pending.slug}`)) {
@@ -46,27 +50,12 @@ if (pending && !batchMode) {
 }
 report.editorialDay = date
 report.publishedToday = countDailyCloudArticles(content, now)
-report.dailyTarget = DAILY_ARTICLE_LIMIT
-if (report.publishedToday >= DAILY_ARTICLE_LIMIT) {
-  await finish(false, 'daily_target_reached')
-  process.exit(0)
-}
-
-report.publicationSlot = batchMode ? 'manual_batch' : publicationSlot(now)
-if (!batchMode) {
-  if (report.publicationSlot === null) {
-    await finish(false, 'outside_publication_window')
-    process.exit(0)
-  }
-  if (pending && Date.parse(pending.cloudPublishedAt) > +now - PUBLICATION_INTERVAL_HOURS * 3600000) {
-    await finish(false, 'publication_interval_not_elapsed')
-    process.exit(0)
-  }
-}
-
-// Hospitality Net returns HTTP 403 to the cloud runner for full article pages.
+const limit = Number(process.env.MANUAL_BATCH_LIMIT || 1)
+const deadline = Date.now() + 16 * 60000
+const ready = []
+report.published = ready
 const feeds = [...PRIMARY_EDITORIAL_FEEDS, ...HERO_FEEDS, ...FEEDS].filter((feed, index, all) =>
-  new URL(feed.url).hostname !== 'www.hospitalitynet.org' && all.findIndex(other => other.url === feed.url) === index
+  all.findIndex(other => other.url === feed.url) === index
 )
 const articles = await fetchAllArticles({ feeds, maxAgeHours: EDITORIAL_DISCOVERY_HOURS })
 if (batchMode && process.env.MANUAL_EDITORIAL_SOURCES) {
@@ -127,6 +116,8 @@ const photoUrls = new Set(content.map(item => item.imageSource))
 const photoHashes = new Set()
 for (const file of await fs.readdir('public/images/content')) if (/\.(jpg|jpeg|webp|png)$/i.test(file)) photoHashes.add(createHash('sha256').update(await fs.readFile(path.join('public/images/content', file))).digest('hex'))
 for (const candidate of candidates) {
+  if (Date.now() >= deadline || ready.length >= limit) break
+  if (content.some(i => i.sourceUrl && canonicalUrl(i.sourceUrl) === canonicalUrl(candidate.url))) continue
   const check = { title: candidate.title, url: canonicalUrl(candidate.url) }
   report.candidates.push(check)
   console.log(`Checking candidate: ${candidate.title}`)
@@ -143,7 +134,15 @@ for (const candidate of candidates) {
     if (!primary.length) throw new Error('No readable primary evidence available')
     const evidence = await validatedEditorialTask(data => jsonTask('Extract only a genuinely recent hospitality development from the PRIMARY sources. The proposed editorial category must be supported by the primary text; reject an unrelated or misleading category. An old case study, opinion, or a syndicated old announcement is not a new development. Require an explicit primary event/announcement date within five days; do not infer event timing from an RSS timestamp. Return {publishable:boolean,eventDate:ISO date,facts:[{claim:paraphrased statement of at most 30 words,sourceUrl:exact supplied URL,evidence:exact short anchor of 3 to 6 words}],reason:string}. Use 2 to 4 facts, no more than 24 quoted words total. Supplier outcomes must be attributed as supplier claims. If timing or evidence is uncertain, publishable=false.', data), result => validateEvidence(result, primary, now), { discovered: { title: candidate.title, date: candidate.pubDate, proposedCategory: candidate.category }, primary })
     validateEvidence(evidence, primary, now)
-    const post = await validatedEditorialTask(data => jsonTask('Write original Hospitality121 coverage in the supplied editorial category based ONLY on the verified facts supplied. Return {slug,title,description,body,keywords:[at least 3],photoQuery}. The slug must contain only lowercase ASCII letters, digits and hyphens and be 8 to 70 characters long. Use a headline distinct from existing titles that describes this specific development. Headline max 85 characters, summary max155, body 180 to250 words. Use no quotations. Factual reporting at most130 words, concise paraphrases attributed to source. Label all recommendations with "Hospitality121 analysis:" and distinguish suggestions from reported implementation/results. No invented claims, statistics, experiences, dates or quotations. Analysis must propose operator checks or questions; never assert market demand, commercial intent, confidence or business outcomes that the verified facts do not establish. No em/en dashes or hype. Use useful Markdown headings and clear paragraphs. Do not copy source wording. Do not put links or images in the body; sources are appended by the application. Never manufacture a new launch from an old case study. Photo query must be a generic, relevant real hospitality setting, not a product or company logo.', data), result => validateCloudPost(result, evidence, content.map(i => i.title)), { category: candidate.category, evidence, existingTitles: content.map(i => i.title).slice(0, 100) })
+    function validateDraft(result, evidence, titles) {
+      validateCloudPost(result, evidence, titles)
+      if (result.body.trim().split(/\s+/).length < 300 || (result.body.match(/^## [^#\s]/gm) || []).length < 2)
+        throw new Error('Write at least 300 words with two descriptive H2 sections')
+      if (!result.photoQuery?.trim() || /<[^>]+>|https?:|\]\(/i.test(result.body))
+        throw new Error('Supply a photo query and use plain Markdown without links or HTML')
+      if (content.some(i => i.slug === result.slug)) throw new Error('Choose a unique slug')
+    }
+    const post = await validatedEditorialTask(data => jsonTask('Write original Hospitality121 coverage in the supplied editorial category based ONLY on the verified facts supplied. Return {slug,title,description,body,keywords:[at least 3],photoQuery}. The slug must contain only lowercase ASCII letters, digits and hyphens and be 8 to 70 characters long. Use a headline distinct from existing titles that describes this specific development. Headline max 85 characters, summary max155, body 300 to 450 words with at least two descriptive Markdown ## headings. Use no quotations. Factual reporting at most130 words, concise paraphrases attributed to source. Label all recommendations with "Hospitality121 analysis:" and distinguish suggestions from reported implementation/results. No invented claims, statistics, experiences, dates or quotations. Analysis must propose operator checks or questions; never assert market demand, commercial intent, confidence or business outcomes that the verified facts do not establish. No em/en dashes or hype. Use useful Markdown headings and clear paragraphs. Do not copy source wording. Do not put links or images in the body; sources are appended by the application. Never manufacture a new launch from an old case study. Photo query must be a generic, relevant real hospitality setting, not a product or company logo.', data), result => validateDraft(result, evidence, content.map(i => i.title)), { category: candidate.category, evidence, existingTitles: content.map(i => i.title).slice(0, 100) })
     const existingTitles = content.map(item => item.title)
     if (isDuplicateTitle(post.title, existingTitles)) {
       const matchingTitles = existingTitles.filter(title => isDuplicateTitle(post.title, [title]))
@@ -157,7 +156,7 @@ for (const candidate of candidates) {
       check.sourceComparison = proof
       if (proof.approved && proof.sourceAccurate && proof.analysisClearlyLabelled && !proof.unsupportedClaims?.length) break
       if (reviewAttempt === 2) throw new Error('Independent automated source comparison failed')
-      const revised = await validatedEditorialTask(data => jsonTask('Correct this Hospitality121 article using the independent source review. Return {slug,title,description,body,keywords,photoQuery}. Remove every unsupported assertion. Analysis must propose operator checks or questions, never assert market demand, commercial intent, confidence or business outcomes. Use ONLY the extracted verified facts for reporting. Primary text is for checking those facts, not adding new facts or numbers. Never invent evidence or change event dates to pass checks. Keep recommendations explicitly labelled Hospitality121 analysis:. Slug 8 to 70 lowercase ASCII letters, digits or hyphens; headline at most 85 characters; description at most 155 characters; body 180 to 250 words. No em/en dashes, quotations, links or images. Do not reproduce source wording.', data), result => validateCloudPost(result, evidence, existingTitles), { post, review: proof, evidence, primary, category: candidate.category })
+      const revised = await validatedEditorialTask(data => jsonTask('Correct this Hospitality121 article using the independent source review. Return {slug,title,description,body,keywords,photoQuery}. Remove every unsupported assertion. Analysis must propose operator checks or questions, never assert market demand, commercial intent, confidence or business outcomes. Use ONLY the extracted verified facts for reporting. Primary text is for checking those facts, not adding new facts or numbers. Never invent evidence or change event dates to pass checks. Keep recommendations explicitly labelled Hospitality121 analysis:. Slug 8 to 70 lowercase ASCII letters, digits or hyphens; headline at most 85 characters; description at most 155 characters; body 300 to 450 words with at least two descriptive Markdown ## headings. No em/en dashes, quotations, links or images. Do not reproduce source wording.', data), result => validateDraft(result, evidence, existingTitles), { post, review: proof, evidence, primary, category: candidate.category })
       Object.assign(post, revised)
     }
     const photoResponse = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(post.photoQuery)}&orientation=landscape&per_page=12`, { headers: { Authorization: process.env.PEXELS_API_KEY }, signal: AbortSignal.timeout(15000) })
@@ -188,17 +187,26 @@ for (const candidate of candidates) {
     check.sources = primary.map(s => ({ url: s.url, sha256: createHash('sha256').update(s.text).digest('hex') }))
     check.photograph = { page: photo.url, photographer: photo.photographer, sha256: imageHash, inspection, license: 'https://www.pexels.com/license/' }
     report.slug = post.slug
-    await finish(true, 'ready_to_deploy')
-    process.exit(0)
+    ready.push(post.slug)
+    content.push({ ...meta, slug: post.slug })
+    photoHashes.add(imageHash)
+    photoUrls.add(photo.url)
+    report.publishedToday++
   } catch (error) {
     check.status = 'skipped'; check.reason = error.message
     console.log(`Candidate skipped: ${error.message}`)
     await fs.writeFile(reportPath, JSON.stringify(report, null, 2))
     if (isEditorialServiceFailure(error)) {
+      if (ready.length) break
       await finish(false, 'editorial_service_unavailable')
       throw error
     }
   }
+}
+if (ready.length) {
+  report.slug = ready.join(' ')
+  await finish(true, 'ready_to_deploy')
+  process.exit(0)
 }
 await finish(false, 'no_candidate_passed_checks')
 console.error('No candidate passed mandatory checks; inspect editorial receipts before the next publication slot')

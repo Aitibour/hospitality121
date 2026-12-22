@@ -26,7 +26,7 @@ jobs:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
-      MANUAL_BATCH_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '1' }}
+      MANUAL_BATCH_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '4' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,39 +34,11 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Find and verify one fresh article, or recover an unfinished deployment
+      - name: Find and verify fresh articles, or recover an unfinished deployment
         id: editorial
         shell: bash
         run: |
-          changed=false
-          batch_limit="${MANUAL_BATCH_LIMIT:-1}"
-          batch_mode=false
-          if [[ "$batch_limit" -gt 1 ]]; then batch_mode=true; fi
-          published_today=0
-          editorial_status=checking
-          article_slug=''
-          for ((attempt = 1; attempt <= batch_limit; attempt++)); do
-            attempt_output="$(mktemp)"
-            if ! GITHUB_OUTPUT="$attempt_output" EDITORIAL_BATCH_MODE="$batch_mode" node scripts/cloud-editorial.mjs; then
-              if [[ "$changed" == true ]]; then
-                echo '::warning::A later candidate attempt failed; deploying the articles that already passed mandatory checks.'
-                break
-              fi
-              exit 1
-            fi
-            published_today="$(grep '^publishedToday=' "$attempt_output" | tail -1 | cut -d= -f2)"
-            editorial_status="$(grep '^status=' "$attempt_output" | tail -1 | cut -d= -f2)"
-            article_slug="$(grep '^slug=' "$attempt_output" | tail -1 | cut -d= -f2)"
-            if grep -q '^changed=true$' "$attempt_output"; then
-              changed=true
-            else
-              break
-            fi
-          done
-          echo "changed=$changed" >> "$GITHUB_OUTPUT"
-          echo "publishedToday=$published_today" >> "$GITHUB_OUTPUT"
-          echo "status=$editorial_status" >> "$GITHUB_OUTPUT"
-          echo "slug=$article_slug" >> "$GITHUB_OUTPUT"
+          EDITORIAL_BATCH_MODE="${{ github.event_name == 'workflow_dispatch' }}" node scripts/cloud-editorial.mjs
       - name: Validate complete publication
         if: steps.editorial.outputs.changed == 'true'
         run: npm run verify
@@ -89,7 +61,9 @@ jobs:
         if: steps.editorial.outputs.changed == 'true'
         run: |
           netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
-          node scripts/verify-cloud-live.mjs "${{ steps.editorial.outputs.slug }}"
+          for slug in ${{ steps.editorial.outputs.slug }}; do
+            node scripts/verify-cloud-live.mjs "$slug"
+          done
       - name: Save check and deployment receipts
         if: always()
         uses: actions/upload-artifact@v4

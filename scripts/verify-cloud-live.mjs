@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises'
+import { JSDOM } from 'jsdom'
 import assert from 'node:assert/strict'
 const local = JSON.parse(await fs.readFile('out/hero-feed.json', 'utf8'))
 const response = await fetch('https://hospitality121.com/hero-feed.json')
@@ -24,5 +25,17 @@ if (publishedSlug) {
   const publishedHtml = await published.text()
   assert(publishedHtml.includes('<article'), `Published story route is unavailable: ${publishedSlug}`)
   assert(publishedHtml.includes(`https://hospitality121.com/content/${publishedSlug}`), `Published story canonical is missing: ${publishedSlug}`)
+  const doc = new JSDOM(publishedHtml).window.document
+  const canonical = 'https://hospitality121.com/content/' + publishedSlug
+  assert.equal(published.url, canonical)
+  assert.equal(doc.querySelector('link[rel="canonical"]')?.href, canonical)
+  assert(doc.querySelector('article h1, main h1')?.textContent.trim())
+  assert(doc.querySelector('meta[name="description"]')?.content)
+  assert([...doc.querySelectorAll('script[type="application/ld+json"]')].some(el => el.textContent.includes('NewsArticle')))
+  const hero = doc.querySelector('meta[property="og:image"]')?.content
+  assert(hero && new URL(hero).origin === 'https://hospitality121.com')
+  assert([...doc.images].some(img => decodeURIComponent(img.src).includes(new URL(hero).pathname)))
+  const photo = await fetch(hero)
+  assert(photo.ok && photo.headers.get('content-type')?.startsWith('image/'))
   console.log(`Cloud editorial article route verified: /content/${publishedSlug}`)
 }
