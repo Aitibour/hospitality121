@@ -4,7 +4,6 @@ import { isAllowedRegionalArticle, validateNewsPost } from './content-quality.mj
 
 export const PRIMARY_HOSTS = ['stories.hilton.com', 'news.hiltonworldwide.com', 'newsroom.hyatt.com', 'news.marriott.com', 'marriott.gcs-web.com', 'www.ihgplc.com', 'corporate.wyndhamhotels.com', 'media.choicehotels.com', 'group.accor.com', 'press.accor.com', 'press.mandarinoriental.com', 'www.mews.com', 'mews.com', 'www.canarytechnologies.com', 'canarytechnologies.com', 'www.shijigroup.com', 'shijigroup.com', 'www.cloudbeds.com', 'cloudbeds.com', 'rhisac.org', 'www.rhisac.org', 'www.cisa.gov', 'www.oracle.com', 'www.sabre.com', 'amadeus.com', 'www.amadeus.com', 'www.assaabloy.com', 'www.vingcard.com', 'antavo.com', 'www.antavo.com', 'www.ahla.com', 'ir.hworld.com', 'www.inn-flow.com', 'www.dailypoint.com', 'www.urvenue.com', 'terrapinn.com', 'www.terrapinn.com', 'hoteltechnologynews.com', 'www.hoteltechnologynews.com', 'hotelmanagement.net', 'www.hotelmanagement.net', 'skift.com', 'www.skift.com', 'www.globenewswire.com', 'www.hospitalityandcateringnews.com']
 
-export const DAILY_ARTICLE_LIMIT = 4
 export const PUBLICATION_INTERVAL_HOURS = 4
 export const PENDING_DEPLOYMENT_GRACE_HOURS = 24
 // Match a story to a real editorial section before drafting. The order gives
@@ -98,8 +97,8 @@ export function selectCloudCandidates(articles, existing, now = new Date()) {
       || Date.parse(b.pubDate) - Date.parse(a.pubDate)
       || dailyRank(a.url, day).localeCompare(dailyRank(b.url, day))))
   const result = []
-  while (result.length < 36 && buckets.some(bucket => bucket.length)) for (const bucket of buckets) {
-    if (bucket.length && result.length < 36) result.push(bucket.shift())
+  while (buckets.some(bucket => bucket.length)) for (const bucket of buckets) {
+    if (bucket.length) result.push(bucket.shift())
   }
   return result
 }

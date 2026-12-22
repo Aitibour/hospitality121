@@ -104,7 +104,9 @@ async function readSource(input) {
   const raw = await response.text()
   if (raw.length > 2000000) throw new Error('Source response too large')
   const doc = new JSDOM(raw).window.document
-  const root = doc.querySelector('article') || doc.querySelector('main') || doc.querySelector('.wd_newsfeed_releases-detail') || doc.querySelector('[itemprop="articleBody"]')
+  const root = [...doc.querySelectorAll('article, .wd_newsfeed_releases-detail, [itemprop="articleBody"], .entry-content, .article-body, .release-body, .news-release, .post-content, .press-release, .story-body')]
+    .filter(node => node.textContent.trim().length >= 700)
+    .sort((a, b) => b.textContent.length - a.textContent.length)[0] || doc.querySelector('main, [role="main"], #main-content')
   if (!root) throw new Error('No substantive article found')
   const links = [...root.querySelectorAll('a[href]')].map(a => { try { return new URL(a.getAttribute('href'), url).href } catch { return '' } }).filter(Boolean)
   root.querySelectorAll('script,style,nav,footer,header,aside,form').forEach(el => el.remove())
@@ -135,6 +137,14 @@ for (const candidate of candidates) {
     const evidence = await validatedEditorialTask(data => jsonTask('Extract only a genuinely recent hospitality development from the PRIMARY sources. The proposed editorial category must be supported by the primary text; reject an unrelated or misleading category. An old case study, opinion, or a syndicated old announcement is not a new development. Require an explicit primary event/announcement date within five days; do not infer event timing from an RSS timestamp. Return {publishable:boolean,eventDate:ISO date,facts:[{claim:paraphrased statement of at most 30 words,sourceUrl:exact supplied URL,evidence:exact short anchor of 3 to 6 words}],reason:string}. Use 2 to 4 facts, no more than 24 quoted words total. Supplier outcomes must be attributed as supplier claims. If timing or evidence is uncertain, publishable=false.', data), result => validateEvidence(result, primary, now), { discovered: { title: candidate.title, date: candidate.pubDate, proposedCategory: candidate.category }, primary })
     validateEvidence(evidence, primary, now)
     function validateDraft(result, evidence, titles) {
+      if (!result?.title?.trim() || !result.description?.trim()) throw new Error('Return nonempty title and description strings')
+      result.slug = String(result.slug || result.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 70).replace(/^-+|-+$/g, '')
+      if (result.title.length > 85) throw new Error('Shorten title to 85 characters or fewer, currently ' + result.title.length)
+      if (result.description.length > 155) {
+        const sentence = result.description.slice(0, 155).match(/^.{60,}?[.!?](?=\s|$)/)
+        if (!sentence) throw new Error('Shorten description to 155 characters or fewer, currently ' + result.description.length)
+        result.description = sentence[0]
+      }
       validateCloudPost(result, evidence, titles)
       if (result.body.trim().split(/\s+/).length < 300 || (result.body.match(/^## [^#\s]/gm) || []).length < 2)
         throw new Error('Write at least 300 words with two descriptive H2 sections')
@@ -142,7 +152,7 @@ for (const candidate of candidates) {
         throw new Error('Supply a photo query and use plain Markdown without links or HTML')
       if (content.some(i => i.slug === result.slug)) throw new Error('Choose a unique slug')
     }
-    const post = await validatedEditorialTask(data => jsonTask('Write original Hospitality121 coverage in the supplied editorial category based ONLY on the verified facts supplied. Return {slug,title,description,body,keywords:[at least 3],photoQuery}. The slug must contain only lowercase ASCII letters, digits and hyphens and be 8 to 70 characters long. Use a headline distinct from existing titles that describes this specific development. Headline max 85 characters, summary max155, body 300 to 450 words with at least two descriptive Markdown ## headings. Use no quotations. Factual reporting at most130 words, concise paraphrases attributed to source. Label all recommendations with "Hospitality121 analysis:" and distinguish suggestions from reported implementation/results. No invented claims, statistics, experiences, dates or quotations. Analysis must propose operator checks or questions; never assert market demand, commercial intent, confidence or business outcomes that the verified facts do not establish. No em/en dashes or hype. Use useful Markdown headings and clear paragraphs. Do not copy source wording. Do not put links or images in the body; sources are appended by the application. Never manufacture a new launch from an old case study. Photo query must be a generic, relevant real hospitality setting, not a product or company logo.', data), result => validateDraft(result, evidence, content.map(i => i.title)), { category: candidate.category, evidence, existingTitles: content.map(i => i.title).slice(0, 100) })
+    const post = await validatedEditorialTask(data => jsonTask('Write original Hospitality121 coverage in the supplied editorial category based ONLY on the verified facts supplied. Return {slug,title,description,body,keywords:[at least 3],photoQuery}. The slug must contain only lowercase ASCII letters, digits and hyphens and be 8 to 70 characters long. Use a headline distinct from existing titles that describes this specific development. Target a 55 character headline and a single sentence 110 character description, body 300 to 450 words with at least two descriptive Markdown ## headings. Use no quotations. Factual reporting at most130 words, concise paraphrases attributed to source. Label all recommendations with "Hospitality121 analysis:" and distinguish suggestions from reported implementation/results. No invented claims, statistics, experiences, dates or quotations. Analysis must propose operator checks or questions; never assert market demand, commercial intent, confidence or business outcomes that the verified facts do not establish. No em/en dashes or hype. Use useful Markdown headings and clear paragraphs. Do not copy source wording. Do not put links or images in the body; sources are appended by the application. Never manufacture a new launch from an old case study. Photo query must be a generic, relevant real hospitality setting, not a product or company logo.', data), result => validateDraft(result, evidence, content.map(i => i.title)), { category: candidate.category, evidence, existingTitles: content.map(i => i.title).slice(0, 100) })
     const existingTitles = content.map(item => item.title)
     if (isDuplicateTitle(post.title, existingTitles)) {
       const matchingTitles = existingTitles.filter(title => isDuplicateTitle(post.title, [title]))
