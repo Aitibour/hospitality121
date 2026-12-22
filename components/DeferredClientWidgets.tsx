@@ -11,9 +11,9 @@ export default function DeferredClientWidgets() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const schedule = window.requestIdleCallback ?? ((callback: IdleRequestCallback) => window.setTimeout(callback, 1800))
+    const schedule = window.requestIdleCallback ?? ((callback: IdleRequestCallback) => window.setTimeout(callback, 800))
     const cancel = window.cancelIdleCallback ?? window.clearTimeout
-    const id = schedule(() => setReady(true), { timeout: 3500 })
+    const id = schedule(() => setReady(true), { timeout: 800 })
     return () => cancel(id)
   }, [])
 

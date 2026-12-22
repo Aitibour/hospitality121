@@ -27,7 +27,7 @@ export default function NewsletterPopup() {
     if (!process.env.NEXT_PUBLIC_BEEHIIV_PUBLICATION_ID) return
     if (localStorage.getItem(STORAGE_KEY)) return
     if (window.matchMedia('(max-width: 767px)').matches) return
-    const timer = setTimeout(() => setVisible(true), 12000)
+    const timer = setTimeout(() => setVisible(true), 4000)
     return () => clearTimeout(timer)
   }, [])
 
@@ -114,31 +114,31 @@ export default function NewsletterPopup() {
         aria-modal="true"
         aria-labelledby="newsletter-title"
         aria-describedby="newsletter-description"
-        className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-5xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-gold/25 bg-[#101c2d] text-[#f7f2e8] shadow-2xl md:grid md:grid-cols-[0.95fr_1.05fr]"
+        className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-3xl max-h-[85dvh] overflow-y-auto rounded-2xl border border-gold/25 bg-[#101c2d] text-[#f7f2e8] shadow-2xl md:grid md:grid-cols-[0.9fr_1.1fr]"
       >
-        <div className="relative hidden min-h-[640px] md:block">
+        <div className="relative hidden min-h-[480px] md:block">
           <Image src="/images/content/hotel-design-digital-journey-photo.webp" alt="Warm lighting and a gold-accented hotel reception desk" fill sizes="(min-width: 768px) 48vw, 0px" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#08111f] via-[#08111f]/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-9">
+          <div className="absolute inset-x-0 bottom-0 p-7">
             <p className="text-xs uppercase tracking-[0.22em] text-[#dfbf7d] mb-3">Real leaders. Real conversations.</p>
-            <p className="font-serif text-4xl leading-tight text-white">A closer look at<br />hospitality.</p>
+            <p className="font-serif text-3xl leading-tight text-white">A closer look at<br />hospitality.</p>
             <p className="mt-5 text-xs text-white/70">Photo: Mikhail Nilov / Pexels</p>
           </div>
         </div>
-        <div className="relative px-7 py-12 sm:px-12 md:py-14">
+        <div className="relative px-6 py-8 sm:px-8 md:py-8">
           <button
             ref={closeButtonRef}
             onClick={dismiss}
             aria-label="Close newsletter popup"
-            className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/20 text-[#f7f2e8] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold transition-colors"
+            className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-[#f7f2e8] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
 
-          <div className="mb-8 text-center" aria-label="Hospitality One2One">
-            <p className="font-serif text-3xl tracking-wide text-[#dfbf7d]">Hospitality <span className="text-[#f7f2e8]">One2One</span></p>
+          <div className="mb-6 text-center" aria-label="Hospitality One2One">
+            <p className="font-serif text-2xl tracking-wide text-[#dfbf7d]">Hospitality <span className="text-[#f7f2e8]">One2One</span></p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.28em] text-[#c9c6bf]">The hospitality briefing</p>
           </div>
           {status === 'success' ? (
@@ -153,11 +153,11 @@ export default function NewsletterPopup() {
             </div>
           ) : (
             <>
-              <div className="mb-7 text-center">
+              <div className="mb-5 text-center">
                 <div className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#dfbf7d]">
                   <span className="h-px flex-1 bg-gold/40" />Stay in the know<span className="h-px flex-1 bg-gold/40" />
                 </div>
-                <h2 id="newsletter-title" className="font-serif text-5xl sm:text-6xl leading-[0.95] tracking-tight mt-5 mb-5 text-[#f7f2e8]">
+                <h2 id="newsletter-title" className="font-serif text-3xl sm:text-4xl leading-[0.98] tracking-tight mt-4 mb-4 text-[#f7f2e8]">
                   Hospitality.<br /><span className="text-[#dfbf7d]">One step ahead.</span>
                 </h2>
                 <p id="newsletter-description" className="text-[#c9c6bf] text-base leading-relaxed">
@@ -177,7 +177,7 @@ export default function NewsletterPopup() {
                   autoComplete="given-name"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  className="border border-[#e5d7bc] rounded-lg px-4 py-3.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#dfbf7d] placeholder:text-gray-500 bg-[#f7f2e8]"
+                  className="border border-[#e5d7bc] rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#dfbf7d] placeholder:text-gray-500 bg-[#f7f2e8]"
                 />
                 <input
                   type="email"
@@ -189,12 +189,12 @@ export default function NewsletterPopup() {
                   autoComplete="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  className="border border-[#e5d7bc] rounded-lg px-4 py-3.5 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#dfbf7d] placeholder:text-gray-500 bg-[#f7f2e8]"
+                  className="border border-[#e5d7bc] rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#dfbf7d] placeholder:text-gray-500 bg-[#f7f2e8]"
                 />
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="bg-gradient-to-r from-[#b99554] via-[#e2c589] to-[#b99554] text-[#101c2d] font-bold py-4 rounded-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition disabled:opacity-50 text-sm tracking-wider"
+                  className="bg-gradient-to-r from-[#b99554] via-[#e2c589] to-[#b99554] text-[#101c2d] font-bold py-3 rounded-lg hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition disabled:opacity-50 text-sm tracking-wider"
                 >
                   {status === 'submitting' ? 'Subscribing...' : 'JOIN THE BRIEFING'}
                 </button>
