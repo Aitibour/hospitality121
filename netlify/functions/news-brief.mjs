@@ -7,7 +7,11 @@ export default function handler(request, context) { return serveBrief(request, c
 
 export async function serveBrief(request, { params }, open) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405 })
-  const data = /^[a-f0-9]{16}$/.test(params.slug) ? await open().get(params.slug, { type: 'json' }) : null
+  // This function shares /content/:slug with Next's static article pages.
+  // Only claim the short-lived briefs, whose IDs are always 16 hex chars;
+  // pass regular article slugs through to the static site renderer.
+  if (!/^[a-f0-9]{16}$/.test(params.slug)) return undefined
+  const data = await open().get(params.slug, { type: 'json' })
   if (!data) return new Response('Article not found', { status: 404 })
   const { title, excerpt, category, date, image, imageAlt } = data
   const safeTitle = escape(title), safeDesc = escape(excerpt)
