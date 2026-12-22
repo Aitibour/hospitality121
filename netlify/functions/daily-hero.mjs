@@ -1,3 +1,4 @@
+import { saveBrief } from '../lib/news-briefs.mjs'
 import { combineHeroItems, loadDailyHero } from '../../scripts/lib/daily-hero.mjs'
 
 let refreshInFlight
@@ -31,7 +32,7 @@ async function refreshFeed(origin) {
   }) : []
   return {
     updatedAt: new Date().toISOString(),
-    items: combineHeroItems(rssItems, localItems, 8),
+    items: (await Promise.all(combineHeroItems(rssItems, localItems, 8).map(item => saveBrief(item)))).filter(Boolean),
   }
 }
 

@@ -37,7 +37,7 @@ export default function HeroCarousel({ items }: Props) {
 
   const item = items[current]
   const itemHref = item.href || `/content/${item.slug}`
-  const externalItem = item.rss === true
+  const externalItem = item.rss === true && !itemHref.startsWith('/briefs/')
   const name = item.type === 'article' || item.type === 'news' || item.type === 'blog' ? item.author
     : item.type === 'podcast' ? item.guest
       : item.organizer
@@ -112,7 +112,7 @@ export default function HeroCarousel({ items }: Props) {
           </h2>
         </a>
           <a href={itemHref} target={externalItem ? '_blank' : undefined} rel={externalItem ? 'noopener noreferrer' : undefined} className="pointer-events-auto mb-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-950 shadow-sm hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-            Read full article
+            {itemHref.startsWith('/briefs/') ? 'Read news brief' : 'Read full article'}
             <span aria-hidden="true">-&gt;</span>
           </a>
         {item.excerpt && <p className="mb-3 mt-3 max-w-2xl text-sm leading-relaxed text-gray-200 line-clamp-2">{item.excerpt}</p>}

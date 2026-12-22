@@ -1,0 +1,23 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { saveBrief } from '../../netlify/lib/news-briefs.mjs'
+import { serveBrief } from '../../netlify/functions/news-brief.mjs'
+
+const item = { slug: '1234567890abcdef', rss: true, href: 'https://www.hospitalitynet.org/news/story',
+  title: 'Hotel & Travel', date: '2026-12-20', category: 'News', excerpt: 'Summary <script>unsafe()</script>' }
+
+test('Hospitality Net cards lead to persistent, escaped local briefs', async () => {
+  const data = new Map()
+  const open = () => ({ setJSON: data.set.bind(data), get: data.get.bind(data) })
+  const card = await saveBrief(item, open)
+  assert.equal(card.href, '/briefs/' + item.slug)
+  const req = new Request('https://hospitality121.com' + card.href)
+  const response = await serveBrief(req, { params: { slug: item.slug } }, open)
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  assert.match(html, /Hotel &amp; Travel/)
+  assert.match(html, /Summary &lt;script&gt;/)
+  assert.doesNotMatch(html, /hospitalitynet.org|<script>/)
+  assert.equal((await serveBrief(req, { params: { slug: 'missing' } }, open)).status, 404)
+  assert.equal(await saveBrief(item, () => { throw Error('offline') }), null)
+})

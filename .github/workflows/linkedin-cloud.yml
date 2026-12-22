@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Verify company page and publish only in its Vancouver time slot
@@ -24,7 +24,7 @@ jobs:
         run: node scripts/run-linkedin-cloud.mjs
       - name: Preserve publication check receipt
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: linkedin-buffer-receipt
           path: reports/deployments/linkedin-cloud-run.json
