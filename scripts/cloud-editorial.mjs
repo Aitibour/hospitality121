@@ -146,6 +146,8 @@ async function readSource(input) {
   const raw = await response.text()
   if (raw.length > 2000000) throw new Error('Source response too large')
   const doc = new JSDOM(raw).window.document
+  const published = doc.querySelector('meta[property="article:published_time"]')?.content ||
+    doc.querySelector('time[datetime]')?.getAttribute('datetime') || doc.querySelector('time.entry-time')?.textContent
   const root = doc.querySelector(".wd_news_body, [itemprop=articleBody]") || [...doc.querySelectorAll('article, .wd_newsfeed_releases-detail, [itemprop="articleBody"], .entry-content, .article-body, .release-body, .news-release, .post-content, .press-release, .story-body')]
     .filter(node => node.textContent.trim().length >= 700)
     .sort((a, b) => b.textContent.length - a.textContent.length)[0] || doc.querySelector('main, [role="main"], #main-content')
@@ -155,7 +157,8 @@ async function readSource(input) {
   for (const el of root.querySelectorAll('p,li,h1,h2,h3,br')) el.after(' ')
   const text = root.textContent.replace(/\s+/g, ' ').trim().slice(0, 22000)
   if (text.length < 700) throw new Error('Source article is incomplete')
-  return { url: canonicalUrl(url.href), text, links }
+  const publishedAt = Number.isFinite(Date.parse(published)) ? new Date(published).toISOString() : undefined
+  return { url: canonicalUrl(url.href), text, links, publishedAt }
 }
 const photoUrls = new Set(content.map(item => item.imageSource))
 const photoHashes = new Set()
@@ -167,7 +170,16 @@ for (const candidate of candidates) {
   report.candidates.push(check)
   console.log(`Checking candidate: ${candidate.title}`)
   try {
-    const original = await readSource(candidate.url)
+    const original = await readSource(candidate.url).catch(error => {
+      const host = new URL(candidate.url).hostname
+      const brandFeed = HERO_FEEDS.find(f => f.source === candidate.source && new URL(f.url).hostname === host)
+      const dateline = candidate.excerpt?.match(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, \d{4}\b/i)?.[0]
+      if (!brandFeed || !PRIMARY_HOSTS.includes(host) || !/^(newsroom\.hyatt\.com|corporate\.wyndhamhotels\.com|media\.choicehotels\.com|press\.accor\.com|www\.ihgplc\.com|marriott\.gcs-web\.com|news\.hiltonworldwide\.com|press\.mandarinoriental\.com)$/.test(host) ||
+          !dateline || Math.abs(Date.parse(dateline) - Date.parse(candidate.pubDate)) > 86400000 ||
+          candidate.excerpt.length < 140 || !/announc|open|debut|launch|sign|unveil/i.test(candidate.excerpt)) throw error
+      check.officialFeed = brandFeed.url
+      return { url:check.url, text:candidate.title + ' ' + candidate.excerpt, links:[], publishedAt:dateline, sourceKind:'Official brand announcement via RSS. Use complete facts only. Never infer missing details.' }
+    })
     const primary = []
     if (PRIMARY_HOSTS.includes(new URL(original.url).hostname)) primary.push(original)
     for (const link of primary.length ? [] : new Set(original.links)) {
@@ -178,7 +190,10 @@ for (const candidate of candidates) {
     }
     if (!primary.length) throw new Error('No readable primary evidence available')
     for (const source of primary) delete source.links
-    const evidence = await validatedEditorialTask(data => jsonTask('Extract only a genuinely recent hospitality development from the PRIMARY sources. The proposed editorial category must be supported by the primary text; reject an unrelated or misleading category. An old case study, opinion, or a syndicated old announcement is not a new development. Require an explicit primary event/announcement date between ' + new Date(+now - EDITORIAL_DISCOVERY_HOURS * 3600000).toISOString() + ' and ' + stamp + '. Use the announcement dateline for announced future plans, not the future opening date; do not infer event timing from an RSS timestamp. Return {publishable:boolean,eventDate:ISO date,facts:[{claim:paraphrased statement of at most 30 words,sourceUrl:exact supplied URL,evidence:exact short anchor of 3 to 6 words}],reason:string}. Use 2 to 4 facts, no more than 24 quoted words total. Supplier outcomes must be attributed as supplier claims. If timing or evidence is uncertain, publishable=false.', data), result => validateEvidence(result, primary, now), { discovered: { title: candidate.title, date: candidate.pubDate, proposedCategory: candidate.category }, primary })
+    const evidence = await validatedEditorialTask(data => jsonTask('Extract only a genuinely recent hospitality development from the PRIMARY sources. The proposed editorial category must be supported by the primary text; reject an unrelated or misleading category. An old case study, opinion, or a syndicated old announcement is not a new development. Require an explicit primary event/announcement date between ' + new Date(+now - EDITORIAL_DISCOVERY_HOURS * 3600000).toISOString() + ' and ' + stamp + '. When a dated news report explicitly announces new plans, use its publishedAt or dateline as announcement date. Do not use page dates to redate old events. Use the announcement dateline for announced future plans, not the future opening date; do not infer event timing from an RSS timestamp. Return {publishable:boolean,eventDate:ISO date,facts:[{claim:paraphrased statement of at most 30 words,sourceUrl:exact supplied URL,evidence:exact short anchor of 3 to 6 words}],reason:string}. Use 2 to 4 facts, no more than 24 quoted words total. Supplier outcomes must be attributed as supplier claims. If timing or evidence is uncertain, publishable=false.', data), result => {
+      if (result.publishable === false) throw new Error('Rejected evidence: ' + String(result.reason).slice(0,80))
+      validateEvidence(result, primary, now)
+    }, { discovered: { title: candidate.title, date: candidate.pubDate, proposedCategory: candidate.category }, primary })
     validateEvidence(evidence, primary, now)
     async function writeDraft(input) {
       const d = await jsonTask('Write original Hospitality121 news using only supplied verified evidence. Return JSON with title (50 characters), description (100 characters), keywords (array of 4 strings including hotel), photoQuery (generic hotel setting), lead and context (two attributed factual paragraphs, 50 words each), sections (array of 3 objects each with heading and paragraphs, exactly two 50-word paragraphs per section). Sections are practical operator analysis. Give concrete questions and conditional checks specific to this development. No predictions, quotes, unsupported claims, extra numbers, hype, em or en dashes, HTML, links or Markdown. If review feedback is present correct the draft using only verified facts.',input)
@@ -241,7 +256,7 @@ for (const candidate of candidates) {
     const target = `content/news/${post.slug}.mdx`, image = `/images/content/${post.slug}-photo.webp`
     try { await fs.access(target); throw new Error('Article slug already exists') } catch (error) { if (error.code !== 'ENOENT') throw error }
     const meta = { title: post.title, description: post.description, category: candidate.category, author: 'H1H Editorial', authorAvatar: '/images/Logo.png', date, type: 'news', featured: true, readTime: `${Math.ceil(post.body.split(/\s+/).length / 220)} min read`, status: 'published', aiGenerated: true, editorialFormat: 'rss-original-analysis', source: candidate.source, sourceUrl: canonicalUrl(candidate.url), sourcePublishedAt: new Date(candidate.pubDate).toISOString(), cloudPublishedAt: stamp, image, imageType: 'photograph', imageAlt: `${inspection.alt} Reference photograph, not an identified deployment.`, imageCredit: `${photo.photographer} via Pexels`, imageSource: photo.url, imageLicense: 'Pexels License; free website use with photographer and Pexels attribution', imageCaption: 'Reference photograph; not an identified property, product or incident.', editorialReview: { reviewType: 'automated-source-check', reviewedBy: 'Hospitality121 cloud automated source checks', reviewedAt: new Date().toISOString(), factCheck: 'approved', imageRights: 'approved', seo: 'approved' } }
-    const sources = primary.map(s => `[${new URL(s.url).hostname}](${s.url})`).join(', ')
+    const sources = (check.officialFeed ? 'Official RSS announcement from ' : '') + primary.map(s => `[${new URL(s.url).hostname}](${s.url})`).join(', ')
     const body = `${post.body}\n\nReporting basis: ${sources}. Original Hospitality121 coverage prepared with AI assistance and automated source comparison. Operational recommendations are analysis.\n\nReference photograph: [${photo.photographer} on Pexels](${photo.url}); not an identified property or deployment. [Photo licence](https://www.pexels.com/license/).\n\nExplore more [hospitality news](/news) and [insights](/insights).\n`
     await fs.writeFile('public'+image, imageBytes)
     await fs.writeFile(target, matter.stringify(body, meta))
@@ -256,7 +271,7 @@ for (const candidate of candidates) {
     photoUrls.add(photo.url)
     report.publishedToday++
   } catch (error) {
-    console.log('::notice::' + new URL(check.url).hostname + ' ' + check.title.slice(0,32).replace(/[%\r\n]/g,'') + ' | ' + String(error.message).split('\n')[0].slice(0,90).replace(/%/g,''))
+    if (!/not readable|not approved|No substantive|No readable/.test(error.message)) console.log('::notice::' + new URL(check.url).hostname + ' ' + check.title.slice(0,32).replace(/[%\r\n]/g,'') + ' | ' + String(error.message).split('\n')[0].slice(0,90).replace(/%/g,''))
     check.status = 'skipped'; check.reason = error.message
     console.log(`Candidate skipped: ${error.message}`)
     await fs.writeFile(reportPath, JSON.stringify(report, null, 2))
