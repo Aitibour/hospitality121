@@ -1,0 +1,210 @@
+{
+  "checkedAt": "2026-12-23T02:19:12.903Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "What is a hotel POS system? (+24 leading providers)",
+      "url": "https://www.cloudbeds.com/articles/spotlight-on-pos-tech",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "From Sustainability to Regeneration: Rethinking Work in Hospitality",
+      "url": "https://www.hospitalitynet.org/opinion/4136089/from-sustainability-to-regeneration-rethinking-work-in-hospitality",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Cross-Cultural Communication in Service Organizations: An Important Balancing Act",
+      "url": "https://www.hospitalitynet.org/opinion/4136199/cross-cultural-communication-in-service-organizations-an-important-balancing-act",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel, Motel & Restaurant Supply Show of the Southeast",
+      "url": "https://www.ahla.com/events/hotel-motel-restaurant-supply-show-southeast",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Brazil Set to Welcome First Hyatt Luxury Hotel with Pulso Hotel Faria Lima as Part of The Unbound Collection by Hyatt",
+      "url": "https://newsroom.hyatt.com/PulsoHotelFariaLima-JoinsTheUnboundCollectionbyHyatt",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Primary event date is missing or not recent"
+    },
+    {
+      "title": "MGallery Collection et LIKA Group AG annoncent la création d’un complexe hôtelier et résidentiel emblématique dans les Alpes, à Davos",
+      "url": "https://press.accor.com/mgallery-collection-et-lika-group-ag-annoncent-la-creation-dun-complexe-hotelier-et-residentiel-emblematique-dans-les-alpes-a-davos",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: Proposed editorial category 'CONFERENCE' is not supported by the source, which d"
+    },
+    {
+      "title": "Inside Jet2 and the New Economics of Package Holidays",
+      "url": "https://skift.com/2026/12/21/inside-jet2-and-the-new-economics-of-package-holidays",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: The source discusses Jet2's business model and a stock market listing, not a new"
+    },
+    {
+      "title": "The arrival is a lens before it is a memory",
+      "url": "https://www.hospitalitynet.org/opinion/4136211/the-arrival-is-a-lens-before-it-is-a-memory",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Crafting a Five-Star Digital Guest Experience at Hotel Camiral",
+      "url": "https://www.hospitalitynet.org/casestudy/4136000/crafting-a-five-star-digital-guest-experience-at-hotel-camiral",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "EBITDAR explained: Driving financial health for hotels",
+      "url": "https://www.cloudbeds.com/articles/ebitdar",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Will 2027 Be the Year Restaurants Let AI Take Action?",
+      "url": "https://www.hospitalitynet.org/opinion/4136188/will-2027-be-the-year-restaurants-let-ai-take-action",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt Vivid Hotels and Resorts to Become First All-Inclusive Brand to Become an AFNA™ Certified Establishment, Celebrating the Craft of Alcohol-Free Beverages",
+      "url": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Fact lacks an exact primary-source anchor"
+    },
+    {
+      "title": "Dazzler Select by Wyndham Expands into Canada,  Targets 20+ Hotels Across North America by Year-End",
+      "url": "https://corporate.wyndhamhotels.com/news-releases/dazzler-select-by-wyndham-expands-into-canada-targets-20-hotels-across-north-america-by-year-end",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "14 best hotel reservation systems for 2027",
+      "url": "https://www.cloudbeds.com/articles/hotel-reservation-system",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Sofitel Legend and Maison Boissier unveil a collector’s coffret of five confectionery boxes, each a sensory tribute to a legendary destination.",
+      "url": "https://press.accor.com/sofitel-legend-and-maison-boissier-unveil-a-collectors-coffret-of-five-confectionery-boxes-each-a-sensory-tribute-to-a-legendary-destination",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-17T09:00:00.000Z",
+        "facts": [
+          {
+            "claim": "Sofitel Legend and Maison Boissier announced a limited‑edition coffret of five confectionery boxes.",
+            "sourceUrl": "https://press.accor.com/sofitel-legend-and-maison-boissier-unveil-a-collectors-coffret-of-five-confectionery-boxes-each-a-sensory-tribute-to-a-legendary-destination",
+            "evidence": "collector's coffret of five"
+          },
+          {
+            "claim": "The coffret will be sold in signature suites at Sofitel Legend The Grand Amsterdam and Sofitel Legend Metropole Hanoi.",
+            "sourceUrl": "https://press.accor.com/sofitel-legend-and-maison-boissier-unveil-a-collectors-coffret-of-five-confectionery-boxes-each-a-sensory-tribute-to-a-legendary-destination",
+            "evidence": "available in signature suites"
+          },
+          {
+            "claim": "Only 305 coffrets will be produced worldwide.",
+            "sourceUrl": "https://press.accor.com/sofitel-legend-and-maison-boissier-unveil-a-collectors-coffret-of-five-confectionery-boxes-each-a-sensory-tribute-to-a-legendary-destination",
+            "evidence": "Limited edition of 305"
+          }
+        ],
+        "reason": "The press release dated 2026‑12‑17 announces a new luxury collaboration product, meeting the required date window and providing clear primary evidence."
+      },
+      "sources": [
+        {
+          "url": "https://press.accor.com/sofitel-legend-and-maison-boissier-unveil-a-collectors-coffret-of-five-confectionery-boxes-each-a-sensory-tribute-to-a-legendary-destination",
+          "sha256": "eb45fc619390d9c083c5431f4b8d4002ff2aae33d5ee340e6d461572a87dfddd"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/luxurious-hotel-room-with-elegant-decor-and-ambiance-34645081/",
+        "photographer": "Moussa Idrissi",
+        "sha256": "73be08e5b384130b4045f45756399a096a48fb05a1f2d7811fc2dcbe559d15bd",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A luxury hotel suite interior featuring a bed with colorful pillows, a red runner rug, warm lighting, and decorative wall art.",
+          "reason": "The image is a real photograph showing the interior of a hotel room or suite with elegant decor, vibrant colors, and warm lighting, which matches the requested setting."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "MGallery Collection and LIKA Group AG Announce Landmark Alpine Resort and Residences in Davos",
+      "url": "https://press.accor.com/mgallery-collection-and-lika-group-ag-announce-landmark-alpine-resort-and-residences-in-davos",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: Proposed category CONFERENCE is not supported by the primary source, which annou"
+    },
+    {
+      "title": "Hotel Security Is No Longer Just About Locks, Cameras and Security Guards",
+      "url": "https://www.hospitalitynet.org/opinion/4136210/hotel-security-is-no-longer-just-about-locks-cameras-and-security-guards",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt House Kumamoto Ozu to Mark Brand’s Debut in Kyushu, Japan",
+      "url": "https://newsroom.hyatt.com/Hyatt_House_Kumamoto_Ozu_to_Mark_Brands_Debut_in_Kyushu_Japan",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Fact lacks an exact primary-source anchor"
+    },
+    {
+      "title": "Where 99% of Direct Bookings Would Come From, Chicago Leads US RevPAR in November, and the Hidden Cost of a Successful Year",
+      "url": "https://www.hospitalitynet.org/editorial/4136213/where-99-of-direct-bookings-would-come-from-chicago-leads-us-revpar-in-november-and-the-hidden-cost-of-a-successful-year",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Congress Moves to End Billion-Dollar Diversion of Airport Security Fees, Delivering Major Win for American Travelers",
+      "url": "https://www.hospitalitynet.org/news/4136204/congress-moves-to-end-billion-dollar-diversion-of-airport-security-fees-delivering-major-win-for-american-travelers",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel SEO guide: how independent hotels win on Google",
+      "url": "https://www.hospitalitynet.org/explainer/4136206/hotel-seo-guide-how-independent-hotels-win-on-google",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "U.S. hotel performance for November 2026",
+      "url": "https://www.hospitalitynet.org/news/4136202/us-hotel-performance-for-november-2026",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Denver Hotel Market Outlook: From Stabilization to Record RevPAR in 2027",
+      "url": "https://www.hospitalitynet.org/report/4136195/denver-hotel-market-outlook-from-stabilization-to-record-revpar-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    }
+  ],
+  "editorialDay": "2026-12-22",
+  "publishedToday": 3,
+  "published": [
+    "sofitel-legend-launches-305-unit-confectionery-coffret"
+  ],
+  "rssCount": 49,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "sofitel-legend-launches-305-unit-confectionery-coffret"
+}
