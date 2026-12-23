@@ -10,6 +10,13 @@ export type Author = {
 
 const AUTHORS: Author[] = [
   {
+    name: 'Dirk Persch',
+    slug: 'dirk-persch',
+    title: 'Founder and Creative Director, PERSANO®',
+    photo: '/images/authors/dirk-persch.png',
+    bio: 'Dirk Persch is a German artist, songwriter and member of GEMA. He is the Founder and Creative Director of PERSANO® and PERSANO® Records. His creative interests include multilingual music, emotional storytelling and the relationship between sound, human experience and hospitality environments.',
+  },
+  {
     name: 'Abdellah Ait Ibour',
     slug: 'abdellah-ait-ibour',
     title: 'Hospitality Technology Leader & PMP-Certified Project Manager',
