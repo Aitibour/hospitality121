@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-12-23T01:00:24.669Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "What is a hotel POS system? (+24 leading providers)",
+      "url": "https://www.cloudbeds.com/articles/spotlight-on-pos-tech",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "From Sustainability to Regeneration: Rethinking Work in Hospitality",
+      "url": "https://www.hospitalitynet.org/opinion/4136089/from-sustainability-to-regeneration-rethinking-work-in-hospitality",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Grand Hyatt Debuts in Los Cabos with a Landmark Luxury All-Inclusive Resort",
+      "url": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-17T17:00:00.000Z",
+        "facts": [
+          {
+            "claim": "Hyatt announced the opening of Grand Hyatt Los Cabos Resort, Golf & Spa.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+            "evidence": "Grand Hyatt Los Cabos Resort"
+          },
+          {
+            "claim": "The resort marks the Grand Hyatt brand’s debut in Los Cabos.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+            "evidence": "brand’s debut in Los Cabos"
+          },
+          {
+            "claim": "The announcement was issued on December 17, 2026 through Hyatt’s official newsroom.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+            "evidence": "December 17, 2026"
+          }
+        ],
+        "reason": "The primary press release dated December 17, 2026 announces a new Grand Hyatt resort, satisfying the recent development criteria and providing verifiable facts."
+      },
+      "sources": [
+        {
+          "url": "https://newsroom.hyatt.com/2026-Dec-17-GrandHyattLosCabos",
+          "sha256": "31d1f2d862a41e372bfe144b5f6ae1a4701274da1f65e058c7f2a36d5f717ed7"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/resort-with-swimming-pool-in-philippines-27429700/",
+        "photographer": "XT7 Core",
+        "sha256": "43c155a7d0fc7aa57b977d26555d5b2ff68fe1aed5751a4756cd39f327ca503a",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "Aerial view of a tropical beach resort featuring thatched-roof villas, a rectangular swimming pool, manicured lawns, and palm trees lining the sandy shore.",
+          "reason": "The image is a real photograph of a tropical beach resort, which matches the requested generic setting. It is not a text graphic, logo, or screenshot."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    }
+  ],
+  "editorialDay": "2026-12-22",
+  "publishedToday": 2,
+  "published": [
+    "grand-hyatt-los-cabos-resort-golf-spa-announced"
+  ],
+  "rssCount": 50,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "grand-hyatt-los-cabos-resort-golf-spa-announced"
+}
