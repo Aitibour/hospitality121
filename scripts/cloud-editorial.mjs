@@ -201,6 +201,9 @@ for (const candidate of candidates) {
       validateEvidence(result, primary, now)
     }, { discovered: { title: candidate.title, date: candidate.pubDate, proposedCategory: candidate.category }, primary })
     validateEvidence(evidence, primary, now)
+    const opening = /\b(?:announces?|announced) the opening of\b/i.test(original.text) &&
+      /\b(?:debuts?|opens?|opening)\b/i.test(candidate.title)
+    if (opening) candidate.category = 'OPENINGS'
     async function writeDraft(input) {
       check.stage = 'metadata'
       const d = await jsonTask('Using the verified evidence only, return {title,description,keywords,photoQuery}. Short factual hotel news title under 70 characters, one sentence summary under 130 characters, array of 4 keywords including hotel, simple two word stock photo query describing a relevant hotel setting. No hype or unsupported numbers.', input)
@@ -223,6 +226,8 @@ for (const candidate of candidates) {
         if (!sentence) throw new Error('Shorten description to 155 characters or fewer, currently ' + result.description.length)
         result.description = sentence[0]
       }
+      if (opening && /\b(?:will open|set to open|scheduled to open|upcoming opening|construction milestones|pre[- ]?opening|opening schedule)\b/i.test([result.title, result.description, result.body].join(' ')))
+        throw new Error('The company announced the opening. Remove future opening and construction language throughout.')
       validateCloudPost(result, evidence, titles)
       if (result.body.trim().split(/\s+/).length < 300 || (result.body.match(/^## [^#\s]/gm) || []).length < 2)
         throw new Error('Write at least 300 words with two descriptive H2 sections')
@@ -230,7 +235,7 @@ for (const candidate of candidates) {
         throw new Error('Supply a photo query and use plain Markdown without links or HTML')
       if (content.some(i => i.slug === result.slug)) throw new Error('Choose a unique slug')
     }
-    const draftInput = { category:candidate.category, evidence }
+    const draftInput = { category:candidate.category, evidence, timing: opening ? 'Opening announced. Cover current operations, never construction or a future opening.' : undefined }
     const post = await validatedEditorialTask(writeDraft, result => validateDraft(result, evidence, content.map(i => i.title)), draftInput)
     const existingTitles = content.map(item => item.title)
     if (isDuplicateTitle(post.title, existingTitles)) {
