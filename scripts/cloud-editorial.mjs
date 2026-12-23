@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
+import { isPublishedContent } from '../lib/editorial-policy.mjs'
 import matter from 'gray-matter'
 import { JSDOM } from 'jsdom'
 import sharp from 'sharp'
@@ -71,6 +72,39 @@ if (batchMode && process.env.MANUAL_EDITORIAL_SOURCES) {
 }
 report.rssCount = articles.length
 const candidates = selectCloudCandidates(articles, content, now)
+// Pick up source-checked RSS drafts before calling the writing service.
+const queue = 'editorial/approved-rss'
+const files = await fs.readdir(queue).catch(error => {
+  if (error.code === 'ENOENT') return []
+  throw error
+})
+for (const file of files.sort()) {
+  if (!/^[a-z0-9-]{8,70}\.mdx$/.test(file)) continue
+  const slug = file.slice(0, -4)
+  const draft = matter(await fs.readFile(path.join(queue, file), 'utf8'))
+  const data = draft.data
+  const url = canonicalUrl(data.sourceUrl)
+  if (!url || !data.aiGenerated || !isPublishedContent(data) || !data.editorialReview ||
+      data.type !== 'news' || !data.rssTitle || !data.sourceSnapshotSha256 ||
+      !PRIMARY_HOSTS.includes(new URL(url).hostname) ||
+      !data.image.startsWith('/images/content/') || draft.content.trim().split(/\s+/).length < 300 ||
+      (draft.content.match(/^## /gm) || []).length < 2) continue
+  const age = +now - Date.parse(data.sourcePublishedAt)
+  if (!(age >= 0 && age <= EDITORIAL_DISCOVERY_HOURS * 3600000)) continue
+  if (content.some(item => item.slug === slug || canonicalUrl(item.sourceUrl) === url) ||
+      isDuplicateTitle(data.title, content.map(item => item.title))) continue
+  await sharp('public' + data.image).metadata()
+  report.slug = slug
+  report.rssSource = url
+  report.feedMatch = articles.some(article => canonicalUrl(article.url) === url)
+  await fs.writeFile('content/news/' + file, matter.stringify(draft.content, {
+    ...data, date, cloudPublishedAt: stamp,
+  }), { flag: 'wx' })
+  await fs.unlink(path.join(queue, file))
+  report.publishedToday++
+  await finish(true, 'reviewed_rss_ready_to_deploy')
+  process.exit(0)
+}
 if (!candidates.length) { await finish(false, 'no_fresh_candidate'); process.exit(0) }
 if (!process.env.GROQ_API_KEY || !process.env.PEXELS_API_KEY) throw new Error('Cloud editorial credentials are missing')
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
