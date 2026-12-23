@@ -1,0 +1,256 @@
+{
+  "checkedAt": "2026-12-23T21:58:07.176Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "You run 2 hotels in the same city. Can AI tell me why I should care?",
+      "url": "https://www.hospitalitynet.org/opinion/4136237/you-run-2-hotels-in-the-same-city-can-ai-tell-me-why-i-should-care",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Inside IHG’s Plum Guide Deal: Investor Markdowns and a Luxury Bet on Chase",
+      "url": "https://skift.com/2026/12/23/inside-ihgs-plum-guide-deal-investor-markdowns-and-a-luxury-bet-on-chase",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-23T18:36:38.000Z",
+        "facts": [
+          {
+            "claim": "IHG announced it has acquired Plum Guide",
+            "sourceUrl": "https://skift.com/2026/12/23/inside-ihgs-plum-guide-deal-investor-markdowns-and-a-luxury-bet-on-chase",
+            "evidence": "IHG bought Plum Guide"
+          },
+          {
+            "claim": "Plum Guide is a luxury vacation‑home booking platform",
+            "sourceUrl": "https://skift.com/2026/12/23/inside-ihgs-plum-guide-deal-investor-markdowns-and-a-luxury-bet-on-chase",
+            "evidence": "booking luxury vacation homes"
+          },
+          {
+            "claim": "IHG aims to capture more spend from its 160 million‑plus loyalty members",
+            "sourceUrl": "https://skift.com/2026/12/23/inside-ihgs-plum-guide-deal-investor-markdowns-and-a-luxury-bet-on-chase",
+            "evidence": "160 million-plus loyalty members"
+          }
+        ],
+        "reason": "The Skift article dated 2026‑12‑23 reports a new acquisition by IHG, directly linking the deal to its loyalty program strategy, satisfying the recent‑development and category criteria."
+      },
+      "sources": [
+        {
+          "url": "https://skift.com/2026/12/23/inside-ihgs-plum-guide-deal-investor-markdowns-and-a-luxury-bet-on-chase",
+          "sha256": "d42ed61e4b5b40531e18e0137b61c1a129cc4e60bc097d2d628864fc11d592b2"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/a-woman-standing-at-the-counter-7820325/",
+        "photographer": "Mikhail Nilov",
+        "sha256": "cfa47ba13df7bd40b50c894bf40ade01540b11736625551fdba1a19d69ea42d0",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A masked woman in a hat and tan coat stands at a hotel reception desk holding a passport, facing a staff member in a red jacket, with pendant lights and a dark countertop visible.",
+          "reason": "The image is a real photograph depicting a hotel lobby reception area, matching the requested setting. It shows a guest interacting with a desk, consistent with a check-in scenario, and contains no text graphics, logos, or misleading product depictions."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "Larry Ellison to Sell Sensei to Montage as the Longevity Brand Shrinks to One Resort",
+      "url": "https://skift.com/2026/12/23/larry-ellison-to-sell-sensei-to-montage-as-the-longevity-brand-shrinks-to-one-resort",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-23T19:11:40.000Z",
+        "facts": [
+          {
+            "claim": "Larry Ellison intends to sell the Sensei wellness brand to Montage",
+            "sourceUrl": "https://skift.com/2026/12/23/larry-ellison-to-sell-sensei-to-montage-as-the-longevity-brand-shrinks-to-one-resort",
+            "evidence": "Larry Ellison plans to sell Sensei"
+          },
+          {
+            "claim": "The deal is expected to close later this month",
+            "sourceUrl": "https://skift.com/2026/12/23/larry-ellison-to-sell-sensei-to-montage-as-the-longevity-brand-shrinks-to-one-resort",
+            "evidence": "expected to close later"
+          },
+          {
+            "claim": "Montage’s website now lists Sensei as one of its brands",
+            "sourceUrl": "https://skift.com/2026/12/23/larry-ellison-to-sell-sensei-to-montage-as-the-longevity-brand-shrinks-to-one-resort",
+            "evidence": "Montage’s website already lists Sensei"
+          }
+        ],
+        "reason": "The Skift article dated 2026-12-23 announces a new acquisition (sale of Sensei to Montage) within the required date window, providing clear primary evidence for an investment development."
+      },
+      "sources": [
+        {
+          "url": "https://skift.com/2026/12/23/larry-ellison-to-sell-sensei-to-montage-as-the-longevity-brand-shrinks-to-one-resort",
+          "sha256": "7850e4ac30cbbaa1dd71c56eaefb051e02fa0b40298311d9f5c9f2779a58b502"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/aerial-view-of-anguilla-s-stunning-coastline-and-resorts-38776858/",
+        "photographer": "Chris  The Island",
+        "sha256": "0dd7fb5850aa8b93926db2a42605b24f4f3ce3877a0e24e59d910ec155250a5f",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "Aerial view of a coastal luxury resort with white villas, palm trees, and turquoise water along a sandy beach.",
+          "reason": "The image is a real photograph depicting a luxury coastal resort setting, which matches the requested generic setting for the hospitality article."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "The Missing 60 Seconds Between Guest Moments",
+      "url": "https://www.hospitalitynet.org/opinion/4136221/the-missing-60-seconds-between-guest-moments",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "EBITDAR explained: Driving financial health for hotels",
+      "url": "https://www.cloudbeds.com/articles/ebitdar",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "12 hotel front desk software systems and how to choose the right one",
+      "url": "https://www.cloudbeds.com/articles/front-desk-software",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "IHG Buys Homestay Platform Plum Guide, Influencers Test the Promise of Privacy, and Why Guests Reach the Front Desk Already Upset",
+      "url": "https://www.hospitalitynet.org/editorial/4136233/ihg-buys-homestay-platform-plum-guide-influencers-test-the-promise-of-privacy-and-why-guests-reach-the-front-desk-already-upset",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt Vivid Hotels and Resorts to Become First All-Inclusive Brand to Become an AFNA™ Certified Establishment, Celebrating the Craft of Alcohol-Free Beverages",
+      "url": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Fact lacks an exact primary-source anchor"
+    },
+    {
+      "title": "A hotel collection that changes from one floor to another",
+      "url": "https://www.hospitalitynet.org/opinion/4136220/a-hotel-collection-that-changes-from-one-floor-to-another",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What is a hotel POS system? (+24 leading providers)",
+      "url": "https://www.cloudbeds.com/articles/spotlight-on-pos-tech",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Who Carries the Cost of AI-Powered Travel Discovery?",
+      "url": "https://www.hospitalitynet.org/opinion/4136234/who-carries-the-cost-of-ai-powered-travel-discovery",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "IHG acquires Plum Guide, expanding guest choice into premium and luxury homestays",
+      "url": "https://www.hospitalitynet.org/news/4136218/ihg-acquires-plum-guide-expanding-guest-choice-into-premium-and-luxury-homestays",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "From Bali to the Dolomites: The Pavilions Expands Revīvō Wellness Brand Internationally",
+      "url": "https://www.hospitalitynet.org/news/4136219/from-bali-to-the-dolomites-the-pavilions-expands-revivo-wellness-brand-internationally",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Best AI Group Sales Software for Large Hotels and Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136236/the-best-ai-group-sales-software-for-large-hotels-and-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Digital Tipping Drives Employee Engagement and Retention for Plamondon Hospitality Partners",
+      "url": "https://www.hospitalitynet.org/casestudy/4136001/digital-tipping-drives-employee-engagement-and-retention-for-plamondon-hospitality-partners",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "14 best hotel reservation systems for 2027",
+      "url": "https://www.cloudbeds.com/articles/hotel-reservation-system",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "How hotel teams can build a winning direct booking strategy",
+      "url": "https://www.hospitalitynet.org/explainer/4136225/how-hotel-teams-can-build-a-winning-direct-booking-strategy",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Best AI Voice Agents for Large Hotels and Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136235/the-best-ai-voice-agents-for-large-hotels-and-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Influencers can fill your rooms. They can also break the promise your guests paid for.",
+      "url": "https://www.hospitalitynet.org/opinion/4136215/influencers-can-fill-your-rooms-they-can-also-break-the-promise-your-guests-paid-for",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Your Hotel is Unique - Just Like Everyone Else's",
+      "url": "https://www.hospitalitynet.org/opinion/4136232/your-hotel-is-unique-just-like-everyone-elses",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The RM Couch Expert: Putting on speedos doesn't make you Michael Phelps",
+      "url": "https://www.hospitalitynet.org/opinion/4136228/the-rm-couch-expert-putting-on-speedos-doesnt-make-you-michael-phelps",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary Technologies and Clock Announce Two-Way PMS Integration for Independent Hotels Across Europe",
+      "url": "https://www.hospitalitynet.org/news/4136224/canary-technologies-and-clock-announce-two-way-pms-integration-for-independent-hotels-across-europe",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "When the Breach Is at Your Provider: What Hotels Should Ask About Hospitality Cybersecurity",
+      "url": "https://www.hospitalitynet.org/opinion/4136222/when-the-breach-is-at-your-provider-what-hotels-should-ask-about-hospitality-cybersecurity",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The AI Conundrum",
+      "url": "https://www.hospitalitynet.org/opinion/4136214/the-ai-conundrum",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    }
+  ],
+  "editorialDay": "2026-12-23",
+  "publishedToday": 2,
+  "published": [
+    "ihg-acquires-plum-guide-to-tap-loyalty-spend",
+    "larry-ellison-to-sell-sensei-wellness-brand-to-montage"
+  ],
+  "rssCount": 41,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "ihg-acquires-plum-guide-to-tap-loyalty-spend larry-ellison-to-sell-sensei-wellness-brand-to-montage"
+}
