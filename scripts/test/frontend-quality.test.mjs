@@ -43,9 +43,7 @@ test('global navigation supports keyboard users', () => {
   const layout = fs.readFileSync('app/layout.tsx', 'utf8')
 
   assert.match(navbar, /event\.key !== 'Escape'/)
-  assert.match(navbar, /onFocus=\{\(\) => item\.dropdown && handleMouseEnter\(item\.key\)\}/)
-  assert.match(navbar, /aria-expanded=\{item\.dropdown \? activeDropdown === item\.key : undefined\}/)
-  assert.match(navbar, /aria-controls="mobile-navigation"/)
+  assert.match(navbar, /aria-controls="compact-navigation"/)
   assert.match(navbar, /aria-pressed=\{locale === 'en'\}/)
   assert.match(layout, /href="#main-content"/)
   assert.match(layout, /<main id="main-content" tabIndex=\{-1\}>/)

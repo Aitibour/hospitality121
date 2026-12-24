@@ -100,8 +100,10 @@ const ORG_SCHEMA = safeJsonLd({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${lato.variable} ${cormorant.variable}`}>
+    <html suppressHydrationWarning lang="en" className={`${lato.variable} ${cormorant.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var t;try{t=localStorage.getItem('h121-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()" }} />
+
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Hospitality121 AI discovery summary" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Hospitality121 full AI discovery index" />
         <link rel="alternate" type="application/json" href="/ai-index.json" title="Hospitality121 structured AI index" />

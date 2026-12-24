@@ -7,6 +7,7 @@ import DailyHero from '@/components/DailyHero'
 import { selectPublishedHeroItems } from '@/scripts/lib/published-hero.mjs'
 import ContentGrid from '@/components/ContentGrid'
 import EditorsPick from '@/components/EditorsPick'
+import PodcastEpisodes from '@/components/PodcastEpisodes'
 import TopContent from '@/components/TopContent'
 import AdSlot from '@/components/AdSlot'
 import DiamondAuthoritySection from '@/components/DiamondAuthoritySection'
@@ -64,6 +65,7 @@ export default async function HomePage() {
         </div>
       </div>
       <AdSlot zone="mid-grid" />
+      <PodcastEpisodes items={podcasts} />
       <EditorsPick items={featuredItems} />
       <TopContent articles={articles} podcasts={podcasts} />
       <AdSlot zone="footer-banner" />
