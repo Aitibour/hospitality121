@@ -1,0 +1,275 @@
+{
+  "checkedAt": "2026-12-24T17:43:55.394Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "Beyond the Glass",
+      "url": "https://www.hospitalitynet.org/opinion/4136238/beyond-the-glass",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "11 Hospitality Technology Trends for 2026 | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hospitality-technology-trends-for-2026",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "What Serena Hotels Reveals About Hospitality as Infrastructure",
+      "url": "https://skift.com/2026/12/24/what-serena-hotels-reveals-about-hospitality-as-infrastructure",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: The supplied Skift article is a commentary on Serena Hotels’ role as infrastruct"
+    },
+    {
+      "title": "EBITDAR explained: Driving financial health for hotels",
+      "url": "https://www.cloudbeds.com/articles/ebitdar",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "The Missing 60 Seconds Between Guest Moments",
+      "url": "https://www.hospitalitynet.org/opinion/4136221/the-missing-60-seconds-between-guest-moments",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What Sustainability Priorities Should Hotels Consider for 2027?",
+      "url": "https://www.hospitalitynet.org/news/4136239/what-sustainability-priorities-should-hotels-consider-for-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Best AI Email Agents for Hotels in 2027: Which Ones Finish the Booking, Not Just the Reply?",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136242/the-best-ai-email-agents-for-hotels-in-2027-which-ones-finish-the-booking-not-just-the-reply",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What is a hotel POS system? (+24 leading providers)",
+      "url": "https://www.cloudbeds.com/articles/spotlight-on-pos-tech",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Hyatt and Martı Hotel Group Announce Plans to Bring Four Resorts in Türkiye into Hyatt’s Expanding Leisure Offerings, Launch Broader Strategic Collaboration Across the Country",
+      "url": "https://newsroom.hyatt.com/2026-december-24-Marti-Turkiye",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-24T16:00:00.000Z",
+        "facts": [
+          {
+            "claim": "Hyatt and Martı Hotel Group will add four resorts in Turkey to Hyatt’s leisure portfolio",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-december-24-Marti-Turkiye",
+            "evidence": "Bring Four Resorts in Türkiye"
+          },
+          {
+            "claim": "The partnership will launch a broader strategic collaboration across the country",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-december-24-Marti-Turkiye",
+            "evidence": "Launch Broader Strategic Collaboration"
+          },
+          {
+            "claim": "A Hyatt affiliate entered into agreements with Martı Hotel Group",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-december-24-Marti-Turkiye",
+            "evidence": "entered into agreements with Martı"
+          }
+        ],
+        "reason": "The Hyatt newsroom announcement dated December 24 2026 falls within the required window and explicitly announces new partnership plans, with each claim supported by an exact 3‑6 word anchor from the primary source."
+      },
+      "sources": [
+        {
+          "url": "https://newsroom.hyatt.com/2026-december-24-Marti-Turkiye",
+          "sha256": "7cd51d91ba236b8da626a421463744a670163e46c2775ac779b1d7d977f6bc1d"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/white-plastic-beach-loungers-near-pool-at-daytime-635126/",
+        "photographer": "Rene Terp",
+        "sha256": "212aceda7111b3fb1145fdf351ed9176bcc3275137d2541c3b044231f5f87355",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A resort poolside area featuring rows of blue and white sun loungers under thatched umbrellas, with a swimming pool and multi-story hotel buildings in the background.",
+          "reason": "The image is a real photograph showing a resort poolside setting with sun loungers, umbrellas, and a pool, which aligns with the requested 'beach resort' setting for a hospitality article. It is not a graphic, logo, or screenshot."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "Which AI Is Best for Hotels in 2027? 27 Questions Owners and GMs Ask Before They Buy, Answered",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136244/which-ai-is-best-for-hotels-in-2027-27-questions-owners-and-gms-ask-before-they-buy-answered",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "IHG Buys Homestay Platform Plum Guide, Influencers Test the Promise of Privacy, and Why Guests Reach the Front Desk Already Upset",
+      "url": "https://www.hospitalitynet.org/editorial/4136233/ihg-buys-homestay-platform-plum-guide-influencers-test-the-promise-of-privacy-and-why-guests-reach-the-front-desk-already-upset",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "12 hotel front desk software systems and how to choose the right one",
+      "url": "https://www.cloudbeds.com/articles/front-desk-software",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "23 Hotel Technology Trends That Have Dominated 2023",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-technology-trends",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "A hotel collection that changes from one floor to another",
+      "url": "https://www.hospitalitynet.org/opinion/4136220/a-hotel-collection-that-changes-from-one-floor-to-another",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "How to Prevent Data Breaches at Hotels",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-data-breach-prevention",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "From Bali to the Dolomites: The Pavilions Expands Revīvō Wellness Brand Internationally",
+      "url": "https://www.hospitalitynet.org/news/4136219/from-bali-to-the-dolomites-the-pavilions-expands-revivo-wellness-brand-internationally",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "You run 2 hotels in the same city. Can AI tell me why I should care?",
+      "url": "https://www.hospitalitynet.org/opinion/4136237/you-run-2-hotels-in-the-same-city-can-ai-tell-me-why-i-should-care",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "14 best hotel reservation systems for 2027",
+      "url": "https://www.cloudbeds.com/articles/hotel-reservation-system",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Digital Tipping Drives Employee Engagement and Retention for Plamondon Hospitality Partners",
+      "url": "https://www.hospitalitynet.org/casestudy/4136001/digital-tipping-drives-employee-engagement-and-retention-for-plamondon-hospitality-partners",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel Front Desk Job Duties Checklist | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-front-desk-checklist",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Best AI Phone Answering for Boutique Hotels in 2027: 7 Picks and 5 Costs to Check First",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136243/the-best-ai-phone-answering-for-boutique-hotels-in-2027-7-picks-and-5-costs-to-check-first",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Self-Check-in Kiosks for Hotels: A Guide | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/self-check-in-kiosks-for-hotels-guide",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Who Carries the Cost of AI-Powered Travel Discovery?",
+      "url": "https://www.hospitalitynet.org/opinion/4136234/who-carries-the-cost-of-ai-powered-travel-discovery",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel Revenue Management: A Comprehensive Guide by Canary",
+      "url": "https://webflow.canarytechnologies.com/post/revenue-management-in-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Your Hotel is Unique - Just Like Everyone Else's",
+      "url": "https://www.hospitalitynet.org/opinion/4136232/your-hotel-is-unique-just-like-everyone-elses",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Digital Concierge 101: Everything You Need to Know | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/digital-concierge",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "How hotel teams can build a winning direct booking strategy",
+      "url": "https://www.hospitalitynet.org/explainer/4136225/how-hotel-teams-can-build-a-winning-direct-booking-strategy",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Most Common Types of Fraud in the Hotel Industry",
+      "url": "https://webflow.canarytechnologies.com/post/types-of-frauds-in-hotel-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Top 5 Use Cases of AI in the Hospitality Industry | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/ai-innovations-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Best AI Guest Experience Platforms for Multi-Property Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136241/the-best-ai-guest-experience-platforms-for-multi-property-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary’s Solutions Now Integrated with Amadeus Delphi",
+      "url": "https://webflow.canarytechnologies.com/post/canarys-1-rated-digital-contracts-payments-solutions-now-integrated-with-amadeus-delphi",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Canary Technologies Delivers Contactless Check-in",
+      "url": "https://webflow.canarytechnologies.com/post/canary-technologies-delivers-contactless-check-in",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "A Complete Guide to Cybersecurity in the Hospitality Industry",
+      "url": "https://webflow.canarytechnologies.com/post/cybersecurity-in-hospitality-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The RM Couch Expert: Putting on speedos doesn't make you Michael Phelps",
+      "url": "https://www.hospitalitynet.org/opinion/4136228/the-rm-couch-expert-putting-on-speedos-doesnt-make-you-michael-phelps",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary Technologies and Clock Announce Two-Way PMS Integration for Independent Hotels Across Europe",
+      "url": "https://www.hospitalitynet.org/news/4136224/canary-technologies-and-clock-announce-two-way-pms-integration-for-independent-hotels-across-europe",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    }
+  ],
+  "editorialDay": "2026-12-24",
+  "publishedToday": 1,
+  "published": [
+    "hyatt-partners-with-mart-to-add-four-turkish-resorts"
+  ],
+  "rssCount": 54,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "hyatt-partners-with-mart-to-add-four-turkish-resorts"
+}
