@@ -1,0 +1,268 @@
+{
+  "checkedAt": "2026-12-24T02:37:19.365Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "You run 2 hotels in the same city. Can AI tell me why I should care?",
+      "url": "https://www.hospitalitynet.org/opinion/4136237/you-run-2-hotels-in-the-same-city-can-ai-tell-me-why-i-should-care",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "11 Hospitality Technology Trends for 2026 | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hospitality-technology-trends-for-2026",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Missing 60 Seconds Between Guest Moments",
+      "url": "https://www.hospitalitynet.org/opinion/4136221/the-missing-60-seconds-between-guest-moments",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "EBITDAR explained: Driving financial health for hotels",
+      "url": "https://www.cloudbeds.com/articles/ebitdar",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Hotel Front Desk Job Duties Checklist | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-front-desk-checklist",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "12 hotel front desk software systems and how to choose the right one",
+      "url": "https://www.cloudbeds.com/articles/front-desk-software",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "IHG Buys Homestay Platform Plum Guide, Influencers Test the Promise of Privacy, and Why Guests Reach the Front Desk Already Upset",
+      "url": "https://www.hospitalitynet.org/editorial/4136233/ihg-buys-homestay-platform-plum-guide-influencers-test-the-promise-of-privacy-and-why-guests-reach-the-front-desk-already-upset",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt Vivid Hotels and Resorts to Become First All-Inclusive Brand to Become an AFNA™ Certified Establishment, Celebrating the Craft of Alcohol-Free Beverages",
+      "url": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-18T15:00:00.000Z",
+        "facts": [
+          {
+            "claim": "Hyatt Vivid Hotels and Resorts will be the first all‑inclusive brand to earn AFNA™ certification.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+            "evidence": "First All-Inclusive Brand"
+          },
+          {
+            "claim": "The initiative highlights the craft of alcohol‑free beverages.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+            "evidence": "Craft of Alcohol-Free Beverages"
+          },
+          {
+            "claim": "Hyatt announced a collaboration with AFicioNAdo™ as part of the program.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+            "evidence": "announced a collaboration"
+          }
+        ],
+        "reason": "The Dec 18 2026 announcement details a new partnership and AFNA™ certification, matching the PARTNERSHIPS category."
+      },
+      "sources": [
+        {
+          "url": "https://newsroom.hyatt.com/2026-Dec-18-AFNA",
+          "sha256": "233a616f73040e46e1c7d4f8a16828010ddc820fd7a783e23ef27fa57e6b5e7d"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/woman-taking-photo-in-tropical-resort-lounge-32699811/",
+        "photographer": "Anderson Wei",
+        "sha256": "a2ab00b1f4e6a9a84a2d440f5dd85eeb9f689a036acf36f91b06161b2b1022eb",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A woman in a yellow shirt and hat stands by a large window in a lounge, photographing palm trees outside, with upholstered seating and small tables in the foreground.",
+          "reason": "The image is a real photograph depicting a hotel lounge setting with a person photographing the view, matching the requested generic setting."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "Digital Concierge 101: Everything You Need to Know | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/digital-concierge",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "A hotel collection that changes from one floor to another",
+      "url": "https://www.hospitalitynet.org/opinion/4136220/a-hotel-collection-that-changes-from-one-floor-to-another",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What is a hotel POS system? (+24 leading providers)",
+      "url": "https://www.cloudbeds.com/articles/spotlight-on-pos-tech",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "How to Prevent Data Breaches at Hotels",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-data-breach-prevention",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "What Sustainability Priorities Should Hotels Consider for 2027?",
+      "url": "https://www.hospitalitynet.org/news/4136239/what-sustainability-priorities-should-hotels-consider-for-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "IHG acquires Plum Guide, expanding guest choice into premium and luxury homestays",
+      "url": "https://www.hospitalitynet.org/news/4136218/ihg-acquires-plum-guide-expanding-guest-choice-into-premium-and-luxury-homestays",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Who Carries the Cost of AI-Powered Travel Discovery?",
+      "url": "https://www.hospitalitynet.org/opinion/4136234/who-carries-the-cost-of-ai-powered-travel-discovery",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "From Bali to the Dolomites: The Pavilions Expands Revīvō Wellness Brand Internationally",
+      "url": "https://www.hospitalitynet.org/news/4136219/from-bali-to-the-dolomites-the-pavilions-expands-revivo-wellness-brand-internationally",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "A Complete Guide to Cybersecurity in the Hospitality Industry",
+      "url": "https://webflow.canarytechnologies.com/post/cybersecurity-in-hospitality-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Digital Tipping Drives Employee Engagement and Retention for Plamondon Hospitality Partners",
+      "url": "https://www.hospitalitynet.org/casestudy/4136001/digital-tipping-drives-employee-engagement-and-retention-for-plamondon-hospitality-partners",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "23 Hotel Technology Trends That Have Dominated 2023",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-technology-trends",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "14 best hotel reservation systems for 2027",
+      "url": "https://www.cloudbeds.com/articles/hotel-reservation-system",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "How hotel teams can build a winning direct booking strategy",
+      "url": "https://www.hospitalitynet.org/explainer/4136225/how-hotel-teams-can-build-a-winning-direct-booking-strategy",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary’s Solutions Now Integrated with Amadeus Delphi",
+      "url": "https://webflow.canarytechnologies.com/post/canarys-1-rated-digital-contracts-payments-solutions-now-integrated-with-amadeus-delphi",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Influencers can fill your rooms. They can also break the promise your guests paid for.",
+      "url": "https://www.hospitalitynet.org/opinion/4136215/influencers-can-fill-your-rooms-they-can-also-break-the-promise-your-guests-paid-for",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Self-Check-in Kiosks for Hotels: A Guide | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/self-check-in-kiosks-for-hotels-guide",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Most Common Types of Fraud in the Hotel Industry",
+      "url": "https://webflow.canarytechnologies.com/post/types-of-frauds-in-hotel-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Canary Technologies Delivers Contactless Check-in",
+      "url": "https://webflow.canarytechnologies.com/post/canary-technologies-delivers-contactless-check-in",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Hotel Revenue Management: A Comprehensive Guide by Canary",
+      "url": "https://webflow.canarytechnologies.com/post/revenue-management-in-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Top 5 Use Cases of AI in the Hospitality Industry | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/ai-innovations-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Best AI Group Sales Software for Large Hotels and Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136236/the-best-ai-group-sales-software-for-large-hotels-and-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Best AI Voice Agents for Large Hotels and Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136235/the-best-ai-voice-agents-for-large-hotels-and-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Your Hotel is Unique - Just Like Everyone Else's",
+      "url": "https://www.hospitalitynet.org/opinion/4136232/your-hotel-is-unique-just-like-everyone-elses",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The RM Couch Expert: Putting on speedos doesn't make you Michael Phelps",
+      "url": "https://www.hospitalitynet.org/opinion/4136228/the-rm-couch-expert-putting-on-speedos-doesnt-make-you-michael-phelps",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary Technologies and Clock Announce Two-Way PMS Integration for Independent Hotels Across Europe",
+      "url": "https://www.hospitalitynet.org/news/4136224/canary-technologies-and-clock-announce-two-way-pms-integration-for-independent-hotels-across-europe",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "When the Breach Is at Your Provider: What Hotels Should Ask About Hospitality Cybersecurity",
+      "url": "https://www.hospitalitynet.org/opinion/4136222/when-the-breach-is-at-your-provider-what-hotels-should-ask-about-hospitality-cybersecurity",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    }
+  ],
+  "editorialDay": "2026-12-23",
+  "publishedToday": 3,
+  "published": [
+    "hyatt-vivid-to-earn-first-afna-certification-for-all-inclusive-hotels"
+  ],
+  "rssCount": 55,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "hyatt-vivid-to-earn-first-afna-certification-for-all-inclusive-hotels"
+}
