@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getGeoPageBySlug(slug)
   if (!page) return {}
   return {
-    title: `${page.title} | Hospitality121`,
+    title: page.title,
     description: page.description,
     keywords: page.keywords,
     alternates: { canonical: page.canonical },

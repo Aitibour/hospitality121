@@ -15,29 +15,32 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const author = getAuthorBySlug(slug)
   if (!author) return {}
+  const title = slug === 'hospitality121' ? 'Editorial Team' : author.name
   return {
-    title: author.name,
+    title,
     description: author.bio?.slice(0, 155),
     alternates: { canonical: `https://hospitality121.com/author/${slug}` },
     openGraph: {
-      title: `${author.name} | Hospitality121`,
+      title: `${title} | Hospitality121`,
       description: author.bio?.slice(0, 155),
       images: [{ url: 'https://hospitality121.com/images/linkedin-banner.jpg', width: 1200, height: 630 }],
     },
   }
 }
 
-function buildPersonJsonLd(author: { name: string; title: string; photo: string; linkedin?: string; x?: string }, slug: string): string {
+function buildAuthorJsonLd(author: { name: string; title: string; photo: string; linkedin?: string; x?: string }, slug: string): string {
   const base = 'https://hospitality121.com'
   const photoUrl = author.photo.startsWith('http') ? author.photo : `${base}${author.photo}`
   return JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Person',
+    '@type': slug === 'hospitality121' ? 'Organization' : 'Person',
     name: author.name,
-    jobTitle: author.title,
     url: `${base}/author/${slug}`,
     image: photoUrl,
-    worksFor: { '@type': 'Organization', name: 'Hospitality121', url: base },
+    ...(slug === 'hospitality121' ? {} : {
+      jobTitle: author.title,
+      worksFor: { '@type': 'Organization', name: 'Hospitality121', url: base },
+    }),
     ...((author.linkedin || author.x) ? { sameAs: [author.linkedin, author.x].filter(Boolean) } : {}),
   }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 }
@@ -54,11 +57,11 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
     return false
   })
 
-  const personJsonLd = buildPersonJsonLd(author, slug)
+  const authorJsonLd = buildAuthorJsonLd(author, slug)
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: authorJsonLd }} />
       <div className="max-w-3xl mx-auto px-4 py-16">
       {/* Author header */}
       <div className="flex items-start gap-6 mb-12">

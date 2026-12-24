@@ -6,7 +6,7 @@ import DiamondPillarPage from '@/components/DiamondPillarPage'
 const pillar = getDiamondPillarBySlug('hospitality-recruitment')!
 
 export const metadata: Metadata = {
-  title: `${pillar.title} | Hospitality121`,
+  title: pillar.title,
   description: pillar.description,
   keywords: pillar.keywords,
   alternates: { canonical: pillar.canonical },

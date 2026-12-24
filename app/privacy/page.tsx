@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { buildStaticMetadata } from '@/lib/seo-metadata'
 
 export const metadata: Metadata = buildStaticMetadata({
-  title: 'Privacy Policy | Hospitality121',
+  title: 'Privacy Policy',
   description: 'How Hospitality121 collects, uses, and protects your personal data.',
   path: '/privacy',
 })
@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1 className="font-serif text-4xl font-bold mb-2">Privacy Policy</h1>
-      <p className="text-muted text-sm mb-12">Last updated: 29 October 2026</p>
+      <p className="text-muted text-sm mb-12">Last updated: 24 December 2026</p>
 
       <div className="flex flex-col gap-10 text-sm text-gray-700 leading-relaxed">
 
@@ -26,12 +26,12 @@ export default function PrivacyPage() {
           <p className="mb-3">We collect personal data in the following ways:</p>
           <ul className="flex flex-col gap-2 pl-4">
             {[
-              'Email address and name when you subscribe to our newsletter',
-              'Email address, name, and message when you submit our contact form',
-              'Email address, name, and company when you download a resource',
+              'Email address, first name and optional company when you subscribe to our newsletter',
+              'Email address, name, enquiry type and message when you submit our contact form',
+              'Email address, name, company, role and requested report when you submit a resource enquiry',
               'Usage data (pages visited, time on site, referring URLs) via Google Analytics, only if you consent to cookies',
               'IP address and browser information collected automatically by our hosting provider (Netlify)',
-              'Article view tracking: a random per-article browser-session identifier prevents refreshes from increasing the count. Our counter stores the article slug and random identifier, without names, email addresses, IP addresses or cross-site tracking. Tracking began on 29 October 2026 and measures sessions, not unique people or confirmed reads. Displayed view numbers temporarily use simulated values between 100 and 4,058; actual session counts remain stored separately.',
+              'Article view tracking: a random per-article browser-session identifier prevents refreshes from increasing the count. Our counter stores the article slug and random identifier, without names, email addresses, IP addresses or cross-site tracking. Tracking began on 29 October 2026 and measures sessions, not unique people or confirmed reads. The counter uses session storage independently of Google Analytics. After five seconds, if the page is visible, we send the identifier and article slug to Netlify Blobs. The displayed total counts recorded sessions.',
             ].map(item => (
               <li key={item} className="flex items-start gap-2">
                 <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             {[
               'To send you the Hospitality121 weekly newsletter (if you subscribed)',
               'To respond to enquiries submitted via our contact form',
-              'To deliver requested resource downloads',
+              'To respond to resource requests',
               'To understand how our site is used and improve it (analytics, with consent only)',
               'To comply with legal obligations',
             ].map(item => (
@@ -63,13 +63,13 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-xl font-bold text-gray-900 mb-3">4. Cookies and analytics</h2>
           <p className="mb-3">We use cookies to improve your experience on our site. Cookies are only placed after you give explicit consent via our cookie banner.</p>
-          <p className="mb-3">We use <strong>Google Analytics 4</strong> to understand site usage. This service collects anonymised data about your visit including pages viewed, session duration, and approximate location. Google Analytics data is processed by Google LLC. For more information, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Google&apos;s Privacy Policy</a>.</p>
-          <p>You can withdraw your cookie consent at any time by clearing your browser&apos;s local storage for this site, or by declining cookies on a new visit.</p>
+          <p className="mb-3">We use <strong>Google Analytics 4</strong> to understand site usage. This service collects data about your visit including pages viewed, session duration, and approximate location. Google Analytics data is processed by Google LLC. For more information, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Google&apos;s Privacy Policy</a>.</p>
+          <p>We save your choice in local storage. To change it, clear site data for hospitality121.com in your browser, reload the page and choose Accept or Decline.</p>
         </section>
 
         <section>
           <h2 className="font-serif text-xl font-bold text-gray-900 mb-3">5. Newsletter and email</h2>
-          <p className="mb-3">If you subscribe to our newsletter, your email address and name are stored and processed by <strong>Beehiiv</strong> (Story Arc Inc.), our newsletter platform. Beehiiv processes data in accordance with its own <a href="https://www.beehiiv.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Privacy Policy</a>.</p>
+          <p className="mb-3">If you subscribe to our newsletter, your email address, name and any company you provide are stored and processed by <strong>Beehiiv</strong> (Story Arc Inc.), our newsletter platform. Beehiiv processes data in accordance with its own <a href="https://www.beehiiv.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Privacy Policy</a>.</p>
           <p>You can unsubscribe from our newsletter at any time by clicking the unsubscribe link in any email we send, or by contacting us directly.</p>
         </section>
 
@@ -105,6 +105,7 @@ export default function PrivacyPage() {
           <ul className="flex flex-col gap-2 pl-4">
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Netlify</strong> — hosting and form processing</li>
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Google Analytics 4</strong> — site analytics (consent required)</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Google AdSense</strong> — advertising when enabled and accepted</li>
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Beehiiv</strong> — newsletter delivery</li>
           </ul>
         </section>
