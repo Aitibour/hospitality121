@@ -49,9 +49,9 @@ test('Buffer accepted request with lost response is recovered from recent posts'
   assert.equal(f.submitted.length, 1)
 })
 
-test('Buffer channel pin rejects IDLogice and unavailable channels', async () => {
+test('Buffer channel pin rejects unrelated accounts and unavailable channels', async () => {
   for (const channel of [
-    { service: 'twitter', name: 'idlogicecanada', serviceId: '1829195467151822848' },
+    { service: 'twitter', name: 'unrelatedaccount', serviceId: '1829195467151822848' },
     { service: 'twitter', name: 'Hospitality_121', serviceId: '2053714931216781312', isDisconnected: true },
   ]) {
     const c = bufferClient({ apiKey: 'test', channelId: 'channel', organizationId: 'org', fetcher: async () => Response.json({ data: { channel } }) })

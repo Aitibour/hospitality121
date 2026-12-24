@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="font-serif text-xl font-bold text-gray-900 mb-3">1. Who we are</h2>
-          <p>Hospitality121 (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a hospitality media publication operated by IDLOGICE. We publish editorial content, newsletters, and podcasts covering the global hospitality industry.</p>
+          <p>Hospitality121 (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a hospitality media publication. We publish editorial content, newsletters, and podcasts covering the global hospitality industry.</p>
           <p className="mt-3">If you have any questions about this policy, contact us at <a href="mailto:privacy@hospitality121.com" className="text-gold hover:underline">privacy@hospitality121.com</a>.</p>
         </section>
 

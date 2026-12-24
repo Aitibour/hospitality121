@@ -1,6 +1,6 @@
 Cloud publishing migration authorised by the owner.
 
-X channel verified through Buffer: @Hospitality_121, service account ID 2053714931216781312. The IDLogice Buffer key only sees IDLogice channels; Hospitality121 uses its own key and channel, provisioned through the owner-supplied ignored local file. No credentials are stored in this report or committed files.
+X channel verified through Buffer: @Hospitality_121, service account ID 2053714931216781312. The unrelated Buffer key only sees unrelated channels; Hospitality121 uses its own key and channel, provisioned through the owner-supplied ignored local file. No credentials are stored in this report or committed files.
 
 Direct X authentication verified account ownership, but the recent-post endpoint returned HTTP 402. The owner selected Buffer instead. The deployed worker only permits Buffer. Existing app credentials are not used by the Buffer publisher.
 
