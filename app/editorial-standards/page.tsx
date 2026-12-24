@@ -69,7 +69,7 @@ We aim to complete fact-checking before publication. Where time-sensitive news r
 
 **Significant errors** (substantive misrepresentation of facts or positions): the article is corrected and a prominent correction notice is added. In cases of serious inaccuracy, we may unpublish the piece pending review.
 
-To request a correction, contact **editorial@hospitality121.com** with the article URL, the specific error, and supporting evidence. We aim to respond within two business days.`,
+To request a correction, contact **contact@hospitality121.com** with the article URL, the specific error, and supporting evidence. We aim to respond within two business days.`,
   },
   {
     id: 'independence',
@@ -99,7 +99,7 @@ AI tools are not treated as primary sources. Readers can contact the editorial t
     heading: 'Editorial Contact',
     body: `For editorial enquiries, pitches, corrections, or complaints:
 
-**Email**: editorial@hospitality121.com
+**Email**: contact@hospitality121.com
 
 For advertising and commercial enquiries: contact@hospitality121.com
 

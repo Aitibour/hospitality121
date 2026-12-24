@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 
 const STORAGE_KEY = 'h1h_newsletter_dismissed'
 
@@ -12,22 +11,21 @@ function isValidEmail(email: string) {
 export default function NewsletterPopup() {
   const [visible, setVisible] = useState(false)
   const [email, setEmail] = useState('')
-  const [name, setName] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
 
   const dismiss = useCallback(() => {
-    localStorage.setItem(STORAGE_KEY, '1')
+    try { localStorage.setItem(STORAGE_KEY, '1') } catch { /* Dismiss even when storage is unavailable. */ }
     setVisible(false)
   }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (!process.env.NEXT_PUBLIC_BEEHIIV_PUBLICATION_ID) return
-    if (localStorage.getItem(STORAGE_KEY)) return
+    try { if (localStorage.getItem(STORAGE_KEY)) return } catch { return }
     if (window.matchMedia('(max-width: 767px)').matches) return
-    const timer = setTimeout(() => setVisible(true), 4000)
+    const timer = setTimeout(() => setVisible(true), 20000)
     return () => clearTimeout(timer)
   }, [])
 
@@ -75,14 +73,12 @@ export default function NewsletterPopup() {
       return
     }
     const cleanEmail = email.trim().slice(0, 254)
-    const cleanName = name.trim().slice(0, 80)
     if (!isValidEmail(cleanEmail)) return
     setStatus('submitting')
     try {
       const pubId = process.env.NEXT_PUBLIC_BEEHIIV_PUBLICATION_ID
       if (!pubId) throw new Error('Newsletter provider is not configured')
       const params = new URLSearchParams({ email: cleanEmail, publication_id: pubId, utm_source: 'website_popup' })
-      if (cleanName) params.set('custom_fields[first_name]', cleanName)
       await fetch('https://embeds.beehiiv.com/v2/subscribe', {
         method: 'POST',
         mode: 'no-cors',
@@ -102,7 +98,7 @@ export default function NewsletterPopup() {
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/65 z-50 backdrop-blur-md"
+        className="fixed inset-0 bg-black/35 z-50 backdrop-blur-sm"
         onClick={dismiss}
         aria-hidden="true"
       />
@@ -114,18 +110,9 @@ export default function NewsletterPopup() {
         aria-modal="true"
         aria-labelledby="newsletter-title"
         aria-describedby="newsletter-description"
-        className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-3xl max-h-[85dvh] overflow-y-auto rounded-2xl border border-gold/25 bg-[#101c2d] text-[#f7f2e8] shadow-2xl md:grid md:grid-cols-[0.9fr_1.1fr]"
+        className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-sm max-h-[85dvh] overflow-y-auto rounded-2xl border border-gold/25 bg-[#101c2d] text-[#f7f2e8] shadow-2xl"
       >
-        <div className="relative hidden min-h-[480px] md:block">
-          <Image src="/images/content/hotel-design-digital-journey-photo.webp" alt="Warm lighting and a gold-accented hotel reception desk" fill sizes="(min-width: 768px) 48vw, 0px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#08111f] via-[#08111f]/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-7">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#dfbf7d] mb-3">Real leaders. Real conversations.</p>
-            <p className="font-serif text-3xl leading-tight text-white">A closer look at<br />hospitality.</p>
-            <p className="mt-5 text-xs text-white/70">Photo: Mikhail Nilov / Pexels</p>
-          </div>
-        </div>
-        <div className="relative px-6 py-8 sm:px-8 md:py-8">
+        <div className="relative px-6 py-6">
           <button
             ref={closeButtonRef}
             onClick={dismiss}
@@ -137,8 +124,8 @@ export default function NewsletterPopup() {
             </svg>
           </button>
 
-          <div className="mb-6 text-center" aria-label="Hospitality One2One">
-            <p className="font-serif text-2xl tracking-wide text-[#dfbf7d]">Hospitality <span className="text-[#f7f2e8]">One2One</span></p>
+          <div className="mb-4 text-left pr-8" aria-label="Hospitality One2One">
+            <p className="font-serif text-xl tracking-wide text-[#dfbf7d]">Hospitality <span className="text-[#f7f2e8]">One2One</span></p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.28em] text-[#c9c6bf]">The hospitality briefing</p>
           </div>
           {status === 'success' ? (
@@ -157,28 +144,17 @@ export default function NewsletterPopup() {
                 <div className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#dfbf7d]">
                   <span className="h-px flex-1 bg-gold/40" />Stay in the know<span className="h-px flex-1 bg-gold/40" />
                 </div>
-                <h2 id="newsletter-title" className="font-serif text-3xl sm:text-4xl leading-[0.98] tracking-tight mt-4 mb-4 text-[#f7f2e8]">
+                <h2 id="newsletter-title" className="font-serif text-3xl leading-[0.98] tracking-tight mt-3 mb-3 text-[#f7f2e8]">
                   Hospitality.<br /><span className="text-[#dfbf7d]">One step ahead.</span>
                 </h2>
-                <p id="newsletter-description" className="text-[#c9c6bf] text-base leading-relaxed">
-                  Hotel technology, leadership, and ideas shaping the guest experience. Get the Hospitality121 briefing in your inbox.
+                <p id="newsletter-description" className="text-[#c9c6bf] text-sm leading-relaxed">
+                  Fresh hospitality insights, delivered weekly.
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <input type="hidden" name="form-name" value="newsletter" />
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                <input
-                  type="text"
-                  name="name"
-                  aria-label="First name"
-                  placeholder="First name (optional)"
-                  maxLength={80}
-                  autoComplete="given-name"
-                  value={name}
-                  onChange={e => setName(e.target.value)}
-                  className="border border-[#e5d7bc] rounded-lg px-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#dfbf7d] placeholder:text-gray-500 bg-[#f7f2e8]"
-                />
                 <input
                   type="email"
                   name="email"

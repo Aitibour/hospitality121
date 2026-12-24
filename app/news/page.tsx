@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getAllContent } from '@/lib/content'
+import HeroCarousel from '@/components/HeroCarousel'
 import ContentGrid from '@/components/ContentGrid'
 import SectionHeader from '@/components/SectionHeader'
 import AdSlot from '@/components/AdSlot'
@@ -25,6 +26,7 @@ export default function NewsPage() {
   const items = getAllContent().filter(item => item.type === 'news')
   return (
     <>
+      <HeroCarousel items={items.slice(0, 5)} />
       <SectionHeader sectionKey="news" count={items.length} />
       <section className="max-w-7xl mx-auto px-4 pt-8">
         <div className="bg-surface rounded-xl p-6">

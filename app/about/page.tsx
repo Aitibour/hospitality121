@@ -110,8 +110,8 @@ export default function AboutPage() {
             <div>
               <dt className="text-xs font-bold tracking-widest text-gold uppercase mb-1">Editorial Email</dt>
               <dd className="text-muted">
-                <a href="mailto:editorial@hospitality121.com" className="hover:text-gold transition-colors">
-                  editorial@hospitality121.com
+                <a href="mailto:contact@hospitality121.com" className="hover:text-gold transition-colors">
+                  contact@hospitality121.com
                 </a>
               </dd>
             </div>

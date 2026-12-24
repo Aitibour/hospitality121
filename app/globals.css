@@ -38,3 +38,12 @@ body {
 .text-white\/90 {
   color: rgba(10, 14, 26, 0.9);
 }
+
+@keyframes hero-slide-in {
+  from { transform: translateX(-100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.hero-slide-in { animation: hero-slide-in 550ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-in { animation: none; }
+}

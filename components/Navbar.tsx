@@ -121,13 +121,13 @@ export default function Navbar() {
   }
 
   return (
-    <nav aria-label="Main" className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+    <nav aria-label="Main" className="bg-[#101c2d] border-b border-white/10 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image src="/images/Logo.png" alt="Hospitality121" width={44} height={44} className="rounded-full" />
           <div className="leading-tight hidden sm:block">
-            <span className="block font-serif font-bold text-sm tracking-wide text-gray-900">HOSPITALITY</span>
+            <span className="block font-serif font-bold text-sm tracking-wide text-gray-100">HOSPITALITY</span>
             <span className="block font-serif font-bold text-xs tracking-widest text-gold">ONE 2 ONE</span>
           </div>
         </Link>
@@ -151,7 +151,7 @@ export default function Navbar() {
                 aria-expanded={item.dropdown ? activeDropdown === item.key : undefined}
                 aria-controls={item.dropdown ? `desktop-${item.key}-menu` : undefined}
                 className={`flex items-center gap-1 px-2.5 py-2 text-sm font-semibold rounded transition-colors ${
-                  activeDropdown === item.key ? 'text-gold' : 'text-gray-700 hover:text-gold'
+                  activeDropdown === item.key ? 'text-gold' : 'text-gray-200 hover:text-gold'
                 }`}
               >
                 {item.label}
@@ -165,7 +165,7 @@ export default function Navbar() {
               {item.dropdown && (
                 <div
                   id={`desktop-${item.key}-menu`}
-                  className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-64 bg-white border border-gray-100 rounded-xl shadow-xl py-2 z-50 transition duration-150 ${
+                  className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-64 bg-[#101c2d] border border-white/10 rounded-xl shadow-xl py-2 z-50 transition duration-150 ${
                     activeDropdown === item.key
                       ? 'visible opacity-100 translate-y-0 pointer-events-auto'
                       : 'invisible opacity-0 -translate-y-1 pointer-events-none'
@@ -178,9 +178,9 @@ export default function Navbar() {
                     <Link
                       key={sub.href + sub.label}
                       href={sub.href}
-                      className="flex flex-col px-4 py-2.5 hover:bg-gray-50 transition-colors group"
+                      className="flex flex-col px-4 py-2.5 hover:bg-white/10 transition-colors group"
                     >
-                      <span className="text-sm font-semibold text-gray-800 group-hover:text-gold transition-colors">{sub.label}</span>
+                      <span className="text-sm font-semibold text-gray-100 group-hover:text-gold transition-colors">{sub.label}</span>
                       {sub.description && <span className="text-xs text-gray-400 mt-0.5">{sub.description}</span>}
                     </Link>
                   ))}
@@ -209,7 +209,7 @@ export default function Navbar() {
           </div>
 
           {/* Divider */}
-          <div className="hidden xl:block w-px h-4 bg-gray-200" />
+          <div className="hidden xl:block w-px h-4 bg-white/20" />
 
           {/* Search */}
           <Link href="/search" aria-label="Search" className="p-1.5 text-gray-400 hover:text-gold transition-colors">
@@ -219,17 +219,17 @@ export default function Navbar() {
           </Link>
 
           {/* EN/FR */}
-          <div className="hidden sm:flex items-center text-xs font-bold tracking-wider border border-gray-200 rounded overflow-hidden">
+          <div className="hidden sm:flex items-center text-xs font-bold tracking-wider border border-white/20 rounded overflow-hidden">
             <button
               onClick={() => setLocale('en')}
               aria-pressed={locale === 'en'}
-              className={`px-2 py-1 transition-colors ${locale === 'en' ? 'bg-gold text-gray-900' : 'text-gray-500 hover:text-gray-800'}`}
+              className={`px-2 py-1 transition-colors ${locale === 'en' ? 'bg-gold text-gray-900' : 'text-gray-300 hover:text-gray-100'}`}
               aria-label="Switch to English"
             >EN</button>
             <button
               onClick={() => setLocale('fr')}
               aria-pressed={locale === 'fr'}
-              className={`px-2 py-1 transition-colors ${locale === 'fr' ? 'bg-gold text-gray-900' : 'text-gray-500 hover:text-gray-800'}`}
+              className={`px-2 py-1 transition-colors ${locale === 'fr' ? 'bg-gold text-gray-900' : 'text-gray-300 hover:text-gray-100'}`}
               aria-label="Passer en français"
             >FR</button>
           </div>
@@ -243,7 +243,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden p-1.5 text-gray-600 hover:text-gold transition-colors"
+            className="lg:hidden p-1.5 text-gray-300 hover:text-gold transition-colors"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -264,14 +264,14 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div id="mobile-navigation" className="lg:hidden bg-white border-t border-gray-100 px-4 py-3 flex flex-col gap-1 max-h-[80vh] overflow-y-auto">
+        <div id="mobile-navigation" className="lg:hidden bg-[#101c2d] border-t border-white/10 px-4 py-3 flex flex-col gap-1 max-h-[80vh] overflow-y-auto">
           {NAV.map(item => (
             <div key={item.key}>
               <div className="flex items-center justify-between">
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex-1 py-2.5 text-sm font-semibold text-gray-800 hover:text-gold transition-colors"
+                  className="flex-1 py-2.5 text-sm font-semibold text-gray-100 hover:text-gold transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -296,7 +296,7 @@ export default function Navbar() {
                       key={sub.href + sub.label}
                       href={sub.href}
                       onClick={() => setOpen(false)}
-                      className="py-2 text-sm text-gray-500 hover:text-gold transition-colors"
+                      className="py-2 text-sm text-gray-300 hover:text-gold transition-colors"
                     >
                       {sub.label}
                     </Link>
@@ -305,10 +305,10 @@ export default function Navbar() {
               )}
             </div>
           ))}
-          <div className="pt-3 border-t border-gray-100 flex items-center justify-between mt-1">
-            <div className="flex items-center text-xs font-bold tracking-wider border border-gray-200 rounded overflow-hidden">
-              <button onClick={() => setLocale('en')} aria-pressed={locale === 'en'} aria-label="Switch to English" className={`px-2 py-1 ${locale === 'en' ? 'bg-gold text-gray-900' : 'text-gray-500'}`}>EN</button>
-              <button onClick={() => setLocale('fr')} aria-pressed={locale === 'fr'} aria-label="Passer en français" className={`px-2 py-1 ${locale === 'fr' ? 'bg-gold text-gray-900' : 'text-gray-500'}`}>FR</button>
+          <div className="pt-3 border-t border-white/10 flex items-center justify-between mt-1">
+            <div className="flex items-center text-xs font-bold tracking-wider border border-white/20 rounded overflow-hidden">
+              <button onClick={() => setLocale('en')} aria-pressed={locale === 'en'} aria-label="Switch to English" className={`px-2 py-1 ${locale === 'en' ? 'bg-gold text-gray-900' : 'text-gray-300'}`}>EN</button>
+              <button onClick={() => setLocale('fr')} aria-pressed={locale === 'fr'} aria-label="Passer en français" className={`px-2 py-1 ${locale === 'fr' ? 'bg-gold text-gray-900' : 'text-gray-300'}`}>FR</button>
             </div>
             <Link href="/subscribe" onClick={() => setOpen(false)} className="bg-gold text-gray-900 text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90">
               Subscribe

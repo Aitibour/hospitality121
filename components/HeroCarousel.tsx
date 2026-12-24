@@ -15,6 +15,7 @@ type Props = { items: HeroItem[] }
 export default function HeroCarousel({ items }: Props) {
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [stopped, setStopped] = useState(false)
 
   useEffect(() => {
     for (const item of items) {
@@ -27,11 +28,11 @@ export default function HeroCarousel({ items }: Props) {
   const prev = useCallback(() => setCurrent(c => (c - 1 + items.length) % items.length), [items.length])
 
   useEffect(() => {
-    if (items.length <= 1 || paused) return
+    if (items.length <= 1 || paused || stopped) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = setInterval(next, 6000)
+    const timer = setInterval(next, 3000)
     return () => clearInterval(timer)
-  }, [items.length, next, paused])
+  }, [items.length, next, paused, stopped])
 
   if (items.length === 0) return null
 
@@ -70,8 +71,9 @@ export default function HeroCarousel({ items }: Props) {
           next()
         }
       }}
-      className="relative w-full h-[72svh] min-h-[420px] max-h-[760px] overflow-hidden md:h-[calc(100vh-64px)] md:min-h-[520px]"
+      className="relative bg-[#101c2d] w-full h-[72svh] min-h-[420px] max-h-[760px] overflow-hidden md:h-[calc(100vh-64px)] md:min-h-[520px]"
     >
+      <div key={item.slug} className="absolute inset-0 hero-slide-in">
       <a href={itemHref} aria-label={`Read ${item.title}`} className="absolute inset-0 z-0">
       <Image
         key={item.slug}
@@ -123,7 +125,9 @@ export default function HeroCarousel({ items }: Props) {
         <div className="pointer-events-auto"><FollowCTA compact /></div>
       </div>
 
+      </div>
       <div className="absolute bottom-3 right-2 z-30 flex items-center gap-1 sm:gap-3 md:bottom-6 md:right-6">
+        <button onClick={() => setStopped(value => !value)} aria-label={stopped ? 'Play slideshow' : 'Pause slideshow'} className="h-10 rounded-full bg-black/60 px-3 text-xs text-gray-100">{stopped ? 'Play' : 'Pause'}</button>
         <button onClick={prev} aria-label="Previous slide" className="hidden sm:grid h-10 w-10 place-items-center rounded-full bg-black/35 text-gray-100 hover:bg-black/60 hover:text-gray-50 text-2xl leading-none">‹</button>
         <div role="tablist" aria-label="Carousel slides">
           <div className="flex gap-1.5">

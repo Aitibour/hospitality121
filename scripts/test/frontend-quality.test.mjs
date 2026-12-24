@@ -7,7 +7,7 @@ test('hero carousel respects interaction and reduced motion', () => {
 
   assert.match(source, /prefers-reduced-motion: reduce/)
   assert.match(source, /items\.length <= 1 \|\| paused/)
-  assert.match(source, /setInterval\(next, 6000\)/)
+  assert.match(source, /setInterval\(next, 3000\)/)
   assert.match(source, /onMouseEnter=\{\(\) => setPaused\(true\)\}/)
   assert.match(source, /event\.key === 'ArrowLeft'/)
   assert.match(source, /event\.key === 'ArrowRight'/)

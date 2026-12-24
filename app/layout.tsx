@@ -94,7 +94,7 @@ const ORG_SCHEMA = safeJsonLd({
   ],
   contactPoint: [
     { '@type': 'ContactPoint', email: 'contact@hospitality121.com', contactType: 'customer support' },
-    { '@type': 'ContactPoint', email: 'editorial@hospitality121.com', contactType: 'editorial' },
+    { '@type': 'ContactPoint', email: 'contact@hospitality121.com', contactType: 'editorial' },
   ],
 })
 
