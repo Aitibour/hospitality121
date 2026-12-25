@@ -1,3 +1,4 @@
+import { episodeMedia } from '@/lib/episode-media'
 import Image from 'next/image'
 import PodcastPlayer from '@/components/PodcastPlayer'
 import Link from 'next/link'
@@ -130,6 +131,7 @@ function buildJsonLd(item: ContentItem, body: string) {
   }
 
   if (item.type === 'podcast') {
+    const media = episodeMedia(item.embedUrl)
     return safeJsonLd({
       '@context': 'https://schema.org',
       '@type': 'PodcastEpisode',
@@ -141,7 +143,7 @@ function buildJsonLd(item: ContentItem, body: string) {
       actor: { '@type': 'Person', name: item.guest },
       publisher: { '@type': 'Organization', name: 'Hospitality121', url: base, logo: { '@type': 'ImageObject', url: `${base}/images/Logo.png` } },
       partOfSeries: { '@type': 'PodcastSeries', name: 'Hospitality121 Podcast', url: `${base}/podcasts` },
-      ...(item.embedUrl ? { audio: { '@type': 'AudioObject', contentUrl: item.embedUrl, encodingFormat: 'audio/mpeg' } } : {}),
+      ...(media ? { [media.kind === 'youtube' ? 'video' : 'audio']: { '@type': media.kind === 'youtube' ? 'VideoObject' : 'AudioObject', name: item.title, embedUrl: media.src } } : {}),
     })
   }
 

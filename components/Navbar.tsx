@@ -115,15 +115,18 @@ export default function Navbar() {
   ]
   return (
     <nav aria-label="Main" className="compact-nav sticky top-0 z-50 border-b shadow-sm">
-      <div className="relative mx-auto grid h-[72px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4">
-        <button ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="compact-navigation" className="flex min-h-11 items-center gap-3 justify-self-start font-semibold hover:text-gold" aria-label="Explore menu">
+      <div className="relative mx-auto flex h-[80px] max-w-7xl items-center justify-between gap-3 px-4">
+        <button ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="compact-navigation" className="flex min-h-11 items-center gap-2 font-semibold hover:text-gold xl:order-3" aria-label="Explore menu">
           <span aria-hidden="true" className="text-2xl">{open ? '×' : '☰'}</span><span className="hidden sm:inline">Explore</span>
         </button>
-        <Link href="/" aria-label="Hospitality121 home" className="flex items-center gap-2">
+        <Link href="/" aria-label="Hospitality121 home" className="flex items-center gap-2 xl:order-1">
           <Image src="/images/Logo.png" alt="" width={40} height={40} className="rounded-full" />
-          <span className="font-serif text-lg font-bold sm:text-3xl">Hospitality<span className="text-gold">121</span></span>
+          <span className="font-serif text-lg font-bold sm:text-3xl xl:text-2xl">Hospitality<span className="text-gold">121</span></span>
         </Link>
-        <div className="flex items-center justify-end gap-2 sm:gap-4">
+        <div className="hidden xl:flex xl:order-2 items-center gap-5 text-sm font-semibold">
+          {[["Home", "/"], ["Insights", "/insights"], ["Technology", "/technology"], ["Podcasts", "/podcasts"], ["Events", "/events"], ["About", "/about"]].map(([label, href]) => <Link key={href} href={href} className="py-3 hover:text-gold">{label}</Link>)}
+        </div>
+        <div className="flex items-center justify-end gap-2 sm:gap-3 xl:order-4">
           <ThemeToggle />
           <Link href="/search" aria-label="Search" className="hidden sm:grid h-10 w-10 place-items-center">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -131,7 +134,7 @@ export default function Navbar() {
           <Link href="/subscribe" className="hidden md:block rounded-md bg-gold px-5 py-2 text-sm font-bold text-gray-900">Subscribe</Link>
         </div>
       </div>
-      <div className="topic-strip border-t overflow-x-auto">
+      <div className="topic-strip border-t border-gold/50 overflow-x-auto">
         <div className="mx-auto flex w-max min-w-full justify-center gap-6 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest sm:gap-8">
           {topics.map(([label, href]) => <Link key={href} href={href} className="whitespace-nowrap hover:text-gold">{label}</Link>)}
         </div>
