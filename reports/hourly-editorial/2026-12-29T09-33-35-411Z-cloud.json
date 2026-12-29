@@ -1,0 +1,252 @@
+{
+  "checkedAt": "2026-12-29T09:33:35.411Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "Leadership Decision-Making: A Hospitality Framework",
+      "url": "https://www.hospitalitynet.org/opinion/4136200/leadership-decision-making-a-hospitality-framework",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "11 Hospitality Technology Trends for 2026 | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hospitality-technology-trends-for-2026",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Sleep Lab at Equinox Hotel New York as a Decade-Long Pursuit of Better Sleep",
+      "url": "https://www.hospitalitynet.org/opinion/4135639/the-sleep-lab-at-equinox-hotel-new-york-as-a-decade-long-pursuit-of-better-sleep",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "“Just a Glimpse of AI”: Why Hospitality Technology Is Reliving the Dot-Com Bubble",
+      "url": "https://www.hospitalitynet.org/opinion/4136158/just-a-glimpse-of-ai-why-hospitality-technology-is-reliving-the-dot-com-bubble",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What Serena Hotels Reveals About Hospitality as Infrastructure",
+      "url": "https://skift.com/2026/12/24/what-serena-hotels-reveals-about-hospitality-as-infrastructure",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: The source is an opinion piece discussing Serena Hotels' role as infrastructure,"
+    },
+    {
+      "title": "5 Dilemmas Facing Luxury Hotel Companies in 2027",
+      "url": "https://skift.com/2026/12/26/5-dilemmas-facing-luxury-hotel-companies-in-2027",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: The source is an analytical article discussing industry dilemmas, not a specific"
+    },
+    {
+      "title": "Digital Concierge 101: Everything You Need to Know | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/digital-concierge",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "How to Choose the Best AI Platform for Hotel Reservations in 2027: PMS Integration, Setup Time and Cost Compared",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136247/how-to-choose-the-best-ai-platform-for-hotel-reservations-in-2027-pms-integration-setup-time-and-cost-compared",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "HVS 2026 Canadian Hotel Development Cost Survey",
+      "url": "https://www.hospitalitynet.org/report/4136249/hvs-2026-canadian-hotel-development-cost-survey",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Best AI Housekeeping and Maintenance Software for Hotels and Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136253/the-best-ai-housekeeping-and-maintenance-software-for-hotels-and-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "12 hotel front desk software systems and how to choose the right one",
+      "url": "https://www.cloudbeds.com/articles/front-desk-software",
+      "status": "skipped",
+      "reason": "No substantive article found"
+    },
+    {
+      "title": "Stop Calling Your Spa an Amenity",
+      "url": "https://www.hospitalitynet.org/opinion/4136231/stop-calling-your-spa-an-amenity",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hyatt Regency Penang Opens In The Northern Peninsular Of Malaysia",
+      "url": "https://newsroom.hyatt.com/2026_12_29_Hyatt_Regency_Penang_Opens_In_Northern_Peninsular_Of_Malaysia",
+      "officialFeed": "https://newsroom.hyatt.com/news-releases?pagetemplate=rss",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-29T00:00:00.000Z",
+        "facts": [
+          {
+            "claim": "Hyatt Hotels Corporation announced the opening of Hyatt Regency Penang.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026_12_29_Hyatt_Regency_Penang_Opens_In_Northern_Peninsular_Of_Malaysia",
+            "evidence": "today announced the opening"
+          },
+          {
+            "claim": "The hotel marks the Hyatt Regency brand's debut in Northern Peninsular Malaysia.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026_12_29_Hyatt_Regency_Penang_Opens_In_Northern_Peninsular_Of_Malaysia",
+            "evidence": "marking the Hyatt Regency brand's debut"
+          },
+          {
+            "claim": "The announcement was made on December 29, 2026.",
+            "sourceUrl": "https://newsroom.hyatt.com/2026_12_29_Hyatt_Regency_Penang_Opens_In_Northern_Peninsular_Of_Malaysia",
+            "evidence": "December 29, 2026"
+          }
+        ],
+        "reason": "Primary press release dated Dec 29 2026 announces a new Hyatt Regency opening, satisfying the recent‑development requirement."
+      },
+      "sources": [
+        {
+          "url": "https://newsroom.hyatt.com/2026_12_29_Hyatt_Regency_Penang_Opens_In_Northern_Peninsular_Of_Malaysia",
+          "sha256": "646ab161d48ffdb074672b00fc0df36eeaf624c6c62baa73b117ea15713cfdcb"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/woman-in-red-blazer-holding-white-paper-7820379/",
+        "photographer": "Mikhail Nilov",
+        "sha256": "8d2e0e432f1f9c274dcc7890abe216596d01a5f1b766137b62e78632c53830cb",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A woman in a red blazer and face mask stands at a hotel reception desk holding a paper folder, with a 'RECEPTION' sign on the wall behind her.",
+          "reason": "The image is a real photograph depicting a hotel lobby setting with a reception desk and staff, which matches the requested setting for the article."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "The Best AI Marketing Platforms for Driving Direct Hotel Bookings in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136246/the-best-ai-marketing-platforms-for-driving-direct-hotel-bookings-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "How to Prevent Data Breaches at Hotels",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-data-breach-prevention",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Hotel Market Segmentation: Definition, Types & Strategies",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-market-segmentation",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Self-Check-in Kiosks for Hotels: A Guide | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/self-check-in-kiosks-for-hotels-guide",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Hotel Front Desk Job Duties Checklist | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-front-desk-checklist",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Hospitality Net World Panel in 2026",
+      "url": "https://www.hospitalitynet.org/editorial/4136103/the-hospitality-net-world-panel-in-2026",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "How to Choose the Best AI Tools for Campgrounds and RV Parks in 2027: Missed Calls, Reservations and Guest Messages",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136248/how-to-choose-the-best-ai-tools-for-campgrounds-and-rv-parks-in-2027-missed-calls-reservations-and-guest-messages",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "23 Hotel Technology Trends That Have Dominated 2023",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-technology-trends",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "AI Brings Modern Guest Communication to a Historic Resort",
+      "url": "https://www.hospitalitynet.org/casestudy/4136003/ai-brings-modern-guest-communication-to-a-historic-resort",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel Revenue Management: A Comprehensive Guide by Canary",
+      "url": "https://webflow.canarytechnologies.com/post/revenue-management-in-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "2027, the year of meaningful friction",
+      "url": "https://www.hospitalitynet.org/opinion/4136029/2027-the-year-of-meaningful-friction",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Most Common Types of Fraud in the Hotel Industry",
+      "url": "https://webflow.canarytechnologies.com/post/types-of-frauds-in-hotel-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Hotel pricing software: what small hotels should look for",
+      "url": "https://www.hospitalitynet.org/explainer/4136226/hotel-pricing-software-what-small-hotels-should-look-for",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Lifestyle hotels are so back",
+      "url": "https://www.hospitalitynet.org/opinion/4136028/lifestyle-hotels-are-so-back",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary Technologies Delivers Contactless Check-in",
+      "url": "https://webflow.canarytechnologies.com/post/canary-technologies-delivers-contactless-check-in",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "A Complete Guide to Cybersecurity in the Hospitality Industry",
+      "url": "https://webflow.canarytechnologies.com/post/cybersecurity-in-hospitality-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Canary’s Solutions Now Integrated with Amadeus Delphi",
+      "url": "https://webflow.canarytechnologies.com/post/canarys-1-rated-digital-contracts-payments-solutions-now-integrated-with-amadeus-delphi",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Top 5 Use Cases of AI in the Hospitality Industry | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/ai-innovations-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    }
+  ],
+  "editorialDay": "2026-12-29",
+  "publishedToday": 1,
+  "published": [
+    "hyatt-regency-penang-opens-in-northern-peninsular-malaysia"
+  ],
+  "rssCount": 50,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "hyatt-regency-penang-opens-in-northern-peninsular-malaysia"
+}
