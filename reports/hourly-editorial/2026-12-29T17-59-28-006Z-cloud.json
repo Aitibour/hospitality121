@@ -1,0 +1,252 @@
+{
+  "checkedAt": "2026-12-29T17:59:28.006Z",
+  "status": "ready_to_deploy",
+  "candidates": [
+    {
+      "title": "Leadership Decision-Making: A Hospitality Framework",
+      "url": "https://www.hospitalitynet.org/opinion/4136200/leadership-decision-making-a-hospitality-framework",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "11 Hospitality Technology Trends for 2026 | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hospitality-technology-trends-for-2026",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Inside Ted Turner Reserves’ Unprecedented Bet on Conservation Hospitality",
+      "url": "https://skift.com/2026/12/29/inside-ted-turner-reserves-unprecedented-bet-on-conservation-hospitality",
+      "stage": "photo",
+      "sourceComparison": {
+        "approved": true,
+        "unsupportedClaims": [],
+        "sourceAccurate": true,
+        "analysisClearlyLabelled": true
+      },
+      "status": "published_locally",
+      "evidence": {
+        "publishable": true,
+        "eventDate": "2026-12-29T14:00:00.000Z",
+        "facts": [
+          {
+            "claim": "New Mexico is moving to acquire the 330,000‑acre Armendaris Ranch for public conservation",
+            "sourceUrl": "https://skift.com/2026/12/29/inside-ted-turner-reserves-unprecedented-bet-on-conservation-hospitality",
+            "evidence": "New Mexico moves to acquire"
+          },
+          {
+            "claim": "The acquisition will be paired with a high‑margin luxury hospitality engine at Vermejo",
+            "sourceUrl": "https://skift.com/2026/12/29/inside-ted-turner-reserves-unprecedented-bet-on-conservation-hospitality",
+            "evidence": "luxury hospitality engine at Vermejo"
+          }
+        ],
+        "reason": "The Skift article dated 2026‑12‑29 announces a new conservation‑hospitality development, meeting the required timeframe and providing clear primary evidence."
+      },
+      "sources": [
+        {
+          "url": "https://skift.com/2026/12/29/inside-ted-turner-reserves-unprecedented-bet-on-conservation-hospitality",
+          "sha256": "bec292e512ce062fb94fccb57e93692983e9cd333c19c09b966540c4fa7ab602"
+        }
+      ],
+      "photograph": {
+        "page": "https://www.pexels.com/photo/brown-concrete-building-near-mountain-14339517/",
+        "photographer": "Maël  BALLAND",
+        "sha256": "b9bf8011d5265fe8eeda647366288c4f7c56ac44b82cdab157433baa02e3531a",
+        "inspection": {
+          "relevant": true,
+          "realPhotograph": true,
+          "alt": "A stone and stucco mountain lodge with red shutters sits on a rocky ridge, surrounded by steep alpine terrain and distant peaks under a clear sky.",
+          "reason": "The image is a real photograph showing a building that fits the requested 'mountain lodge' setting. It depicts a remote structure in a rocky landscape, matching the generic visual requirements for the article without being a graphic, logo, or screenshot."
+        },
+        "license": "https://www.pexels.com/license/"
+      }
+    },
+    {
+      "title": "“Just a Glimpse of AI”: Why Hospitality Technology Is Reliving the Dot-Com Bubble",
+      "url": "https://www.hospitalitynet.org/opinion/4136158/just-a-glimpse-of-ai-why-hospitality-technology-is-reliving-the-dot-com-bubble",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "What Serena Hotels Reveals About Hospitality as Infrastructure",
+      "url": "https://skift.com/2026/12/24/what-serena-hotels-reveals-about-hospitality-as-infrastructure",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: The article is an opinion piece describing Serena Hotels' role as infrastructure"
+    },
+    {
+      "title": "5 Dilemmas Facing Luxury Hotel Companies in 2027",
+      "url": "https://skift.com/2026/12/26/5-dilemmas-facing-luxury-hotel-companies-in-2027",
+      "stage": "evidence",
+      "status": "skipped",
+      "reason": "Rejected evidence: The source is an opinion/analysis article discussing industry dilemmas, not a sp"
+    },
+    {
+      "title": "Digital Concierge 101: Everything You Need to Know | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/digital-concierge",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Review Fraud on Booking.com: What Rules Apply to Hotels and When Does Account Closure Become a Risk?",
+      "url": "https://www.hospitalitynet.org/opinion/4136252/review-fraud-on-bookingcom-what-rules-apply-to-hotels-and-when-does-account-closure-become-a-risk",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "HVS 2026 Canadian Hotel Development Cost Survey",
+      "url": "https://www.hospitalitynet.org/report/4136249/hvs-2026-canadian-hotel-development-cost-survey",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Best AI Housekeeping and Maintenance Software for Hotels and Hotel Groups in 2027",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136253/the-best-ai-housekeeping-and-maintenance-software-for-hotels-and-hotel-groups-in-2027",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Next Test for Hotel AI Is Delivering on Its Promise",
+      "url": "https://www.hospitalitynet.org/opinion/4136189/the-next-test-for-hotel-ai-is-delivering-on-its-promise",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Stop Calling Your Spa an Amenity",
+      "url": "https://www.hospitalitynet.org/opinion/4136231/stop-calling-your-spa-an-amenity",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Sleep Lab at Equinox Hotel New York as a Decade-Long Pursuit of Better Sleep",
+      "url": "https://www.hospitalitynet.org/opinion/4135639/the-sleep-lab-at-equinox-hotel-new-york-as-a-decade-long-pursuit-of-better-sleep",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "How to Prevent Data Breaches at Hotels",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-data-breach-prevention",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "How Gaiarooms went from one pilot to more than 80 properties on Pricepoint",
+      "url": "https://www.hospitalitynet.org/casestudy/4136255/how-gaiarooms-went-from-one-pilot-to-more-than-80-properties-on-pricepoint",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Self-Check-in Kiosks for Hotels: A Guide | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/self-check-in-kiosks-for-hotels-guide",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Hotel Front Desk Job Duties Checklist | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-front-desk-checklist",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Hotel Industry Does Not Need Another AI Revolution. It Needs a Revolution in Thinking.",
+      "url": "https://www.hospitalitynet.org/opinion/4136254/the-hotel-industry-does-not-need-another-ai-revolution-it-needs-a-revolution-in-thinking",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel Market Segmentation: Definition, Types & Strategies",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-market-segmentation",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "23 Hotel Technology Trends That Have Dominated 2023",
+      "url": "https://webflow.canarytechnologies.com/post/hotel-technology-trends",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "The Hospitality Net World Panel in 2026",
+      "url": "https://www.hospitalitynet.org/editorial/4136103/the-hospitality-net-world-panel-in-2026",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "How to Choose the Best AI Tools for Campgrounds and RV Parks in 2027: Missed Calls, Reservations and Guest Messages",
+      "url": "https://www.hospitalitynet.org/whitepaper/4136248/how-to-choose-the-best-ai-tools-for-campgrounds-and-rv-parks-in-2027-missed-calls-reservations-and-guest-messages",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "AI Brings Modern Guest Communication to a Historic Resort",
+      "url": "https://www.hospitalitynet.org/casestudy/4136003/ai-brings-modern-guest-communication-to-a-historic-resort",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Hotel Revenue Management: A Comprehensive Guide by Canary",
+      "url": "https://webflow.canarytechnologies.com/post/revenue-management-in-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "2027, the year of meaningful friction",
+      "url": "https://www.hospitalitynet.org/opinion/4136029/2027-the-year-of-meaningful-friction",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "The Most Common Types of Fraud in the Hotel Industry",
+      "url": "https://webflow.canarytechnologies.com/post/types-of-frauds-in-hotel-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Hotel pricing software: what small hotels should look for",
+      "url": "https://www.hospitalitynet.org/explainer/4136226/hotel-pricing-software-what-small-hotels-should-look-for",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Lifestyle hotels are so back",
+      "url": "https://www.hospitalitynet.org/opinion/4136028/lifestyle-hotels-are-so-back",
+      "status": "skipped",
+      "reason": "Source article not readable (HTTP 403)"
+    },
+    {
+      "title": "Canary Technologies Delivers Contactless Check-in",
+      "url": "https://webflow.canarytechnologies.com/post/canary-technologies-delivers-contactless-check-in",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "A Complete Guide to Cybersecurity in the Hospitality Industry",
+      "url": "https://webflow.canarytechnologies.com/post/cybersecurity-in-hospitality-industry",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Canary’s Solutions Now Integrated with Amadeus Delphi",
+      "url": "https://webflow.canarytechnologies.com/post/canarys-1-rated-digital-contracts-payments-solutions-now-integrated-with-amadeus-delphi",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    },
+    {
+      "title": "Top 5 Use Cases of AI in the Hospitality Industry | Canary",
+      "url": "https://webflow.canarytechnologies.com/post/ai-innovations-hotels",
+      "status": "skipped",
+      "reason": "Source host is not approved"
+    }
+  ],
+  "editorialDay": "2026-12-29",
+  "publishedToday": 2,
+  "published": [
+    "new-mexico-to-acquire-armendaris-ranch-add-luxury-hotel-at-vermejo"
+  ],
+  "rssCount": 49,
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b"
+  },
+  "slug": "new-mexico-to-acquire-armendaris-ranch-add-luxury-hotel-at-vermejo"
+}
