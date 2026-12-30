@@ -10,6 +10,14 @@ export type Author = {
 
 const AUTHORS: Author[] = [
   {
+    name: 'Kyle Campos',
+    slug: 'kyle-campos',
+    title: 'Guest Contributor, ZoeyAI',
+    photo: '/images/authors/kyle-campos.svg',
+    bio: 'Kyle Campos is part of the team at ZoeyAI, an Australian software company building AI website assistants for small and mid-sized businesses. He writes practical guides on customer enquiries, website conversion and balancing automation with human service.',
+  },
+
+  {
     name: 'Dirk Persch',
     slug: 'dirk-persch',
     title: 'Founder and Creative Director, PERSANO®',
