@@ -10,6 +10,13 @@ export type Author = {
 
 const AUTHORS: Author[] = [
   {
+    name: 'Viorel Ciprian Brisc',
+    slug: 'viorel-ciprian-brisc',
+    title: 'Founder and CEO, LiMiT',
+    photo: '/images/authors/viorel-ciprian-brisc.svg',
+    bio: 'Viorel Ciprian Brisc is the founder and CEO of LiMiT in Oradea, Romania. His work includes Daoox, a commercial equipment store. He writes about the practical details of using digital systems in day-to-day operations.',
+  },
+  {
     name: 'Kyle Campos',
     slug: 'kyle-campos',
     title: 'Guest Contributor, ZoeyAI',
