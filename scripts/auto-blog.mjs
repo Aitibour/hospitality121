@@ -70,11 +70,12 @@ async function main() {
   const targetFormat = EDITORIAL_FORMATS[(new Date().getHours() + countGeneratedToday('blog')) % EDITORIAL_FORMATS.length]
   let post
   let article
+  let topic
 
   const shuffled = unseen.sort(() => Math.random() - 0.5)
   for (const candidate of shuffled.slice(0, 8)) {
     console.log(`Evaluating: "${candidate.title}" from ${candidate.source}`)
-    const topic = classifyEditorialTopic(candidate)
+    topic = classifyEditorialTopic(candidate)
     console.log(`Topic lane: ${topic.label} (${topic.path})`)
 
     let feedback = ''
@@ -212,4 +213,5 @@ main().catch(err => {
   console.error('Fatal error:', err)
   process.exit(1)
 })
+
 
