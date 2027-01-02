@@ -32,6 +32,7 @@ for(const name of ['article-view-sessions','news-briefs','hospitality121-x']){
    if(!/^[a-f0-9]{16}$/.test(slug))continue
    const r=await serveBrief(new Request('https://hospitality121.com/news-brief/'+slug),{params:{slug}},()=>store)
    if(!r.ok)throw Error('Brief unavailable')
+   console.log('Rendered brief',slug)
    await fs.writeFile('snapshot/news-brief/'+slug+'.html',await r.text())
   }
  }else{
@@ -40,9 +41,3 @@ for(const name of ['article-view-sessions','news-briefs','hospitality121-x']){
   await save('x-history',records)
  }
 }
-try{
- const env=await api('accounts/'+site.account_id+'/env/SOCIAL_AUTOMATION_SECRET?site_id='+siteID)
- const secret=env.values.find(x=>['production','all'].includes(x.context))?.value
- if(secret && !secret.includes('***'))await save('auth',hash(secret))
- else console.log('::warning::Social endpoint credential unavailable')
-}catch{console.log('::warning::Social endpoint credential unavailable')}

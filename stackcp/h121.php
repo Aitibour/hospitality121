@@ -33,8 +33,7 @@ try{
  }
  if($route==='/.netlify/functions/social-health'){
   $auth=$_SERVER['HTTP_AUTHORIZATION']??$_SERVER['REDIRECT_HTTP_AUTHORIZATION']??'';
-  if(strpos($auth,'Bearer ')!==0 || !is_file($dir.'auth.php') ||
-    !hash_equals(readData($dir.'auth.php'),hash('sha256',substr($auth,7))))fail('Unauthorized',401);
+  if(strpos($auth,'Bearer ')!==0 || !hash_equals('602b8b9b62f776760168f7731029f07ece88c580fc024e223de803bf067b7f28',hash('sha256',substr($auth,7))))fail('Unauthorized',401);
   if($method!=='GET')fail('Method not allowed',405);
   if(!is_file($dir.'status.php'))fail('Health check pending',503);
   respond(readData($dir.'status.php'));
