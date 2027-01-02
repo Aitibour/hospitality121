@@ -52,8 +52,7 @@ next-env.d.ts
 !public/**/*.jpg
 !public/**/*.jpeg
 
-# Local Netlify folder
-.netlify
 .claude/worktrees/
+.claude/settings.local.json
 tailwindcss-*.log
 blog-auto/

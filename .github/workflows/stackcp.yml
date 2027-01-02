@@ -59,7 +59,6 @@ jobs:
           RewriteRule ^\.h121(?:/|$) - [F,END,NC]
           RewriteRule ^h121-form/?$ h121.php [END]
           RewriteRule ^h121-api/(article-views|daily-hero|social-health)$ h121.php [END]
-          RewriteRule ^\.netlify/functions/ - [R=404,END]
           RewriteCond %{REQUEST_FILENAME} !-f
           RewriteCond %{DOCUMENT_ROOT}/$1.html -f
           RewriteRule ^(.+?)/?$ $1.html [END]

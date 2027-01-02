@@ -1,5 +1,5 @@
-import {bufferClient} from '../netlify/lib/buffer-client.mjs'
-import {runBufferSlot} from '../netlify/lib/buffer-publisher.mjs'
+import {bufferClient} from './lib/buffer-client.mjs'
+import {runBufferSlot} from './lib/buffer-publisher.mjs'
 import {githubSocialStore} from './lib/github-social-store.mjs'
 import fs from 'node:fs/promises'
 const enabled=process.env.ENABLE_X==='true' && process.env.GITHUB_EVENT_NAME==='schedule'

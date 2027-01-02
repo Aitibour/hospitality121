@@ -1,19 +1,17 @@
-# Hospitality One 2 One
+# Hospitality121
 
-> Real Leaders. Real Conversations. Real Impact.
+Hospitality media site built with Next.js and Tailwind CSS. GitHub Actions exports the static site and deploys it over SSH to the dedicated `hospitality121` directory on StackCP. The StackCP PHP handler in `stackcp/h121.php` serves the live article endpoints and contact and resource forms.
 
-Hospitality media site — podcasts, insights, and interviews shaping the future of hospitality.
+## Local checks
 
-Built with Next.js and Tailwind CSS, deployed on Netlify.
+Run `npm ci`, then `npm run verify`. The PHP integration test runs in the StackCP deployment workflow with `bash stackcp/test.sh`.
 
-For a new Netlify account, follow [the One Dream deployment guide](docs/deploy-one-dream.md). It covers repository import, build settings, functions, environment variables, the custom domain, and switching the cloud publisher to the new Project ID.
+## Contact and resource enquiries
 
-The homepage hero refreshes recent RSS headlines from hospitality trade publications and official hotel-brand feeds through the Netlify Function (`/.netlify/functions/daily-hero`). RSS results are checked hourly, limited to the past seven days, deduplicated, and selected across distinct categories. Published local stories fill category gaps, so the carousel targets eight stories even when upstream feeds are sparse or unavailable. RSS cards link to the original report; local cards link to their full Hospitality121 article. The homepage retains its local article selection if the feed endpoint is unavailable.
+Both forms POST to `/h121-form`. The PHP handler validates the submission and saves it as a private file in `.h121/enquiries` on StackCP before attempting an email notification to `contact@hospitality121.com`. The deployment's Apache rules block public access to `.h121`. A successful response confirms server storage; it does not prove that the notification reached the mailbox. Review saved enquiries over SSH or StackCP's file manager, and delete them within the stated retention period.
 
-RSS cards link to the original reporting, display the actual publication date and source summary, and use publisher images or topical editorial illustrations with visible illustration labels. Complete headlines wrap on smaller screens. Article pages and the hero include follow links; LinkedIn was matched to the publication, while X ownership still requires confirmation.
+## Publishing
 
-For local testing of the live RSS endpoint, use Netlify Dev; `npm run dev` renders a build-time RSS snapshot but does not serve Netlify Functions. Deploy both `out/` and `netlify/functions/` after `npm run verify`.
+The article generation workflows commit published content to the repository. Each push to `main` triggers a new StackCP deployment. The homepage hero reads `/h121-api/daily-hero`; article views use `/h121-api/article-views`.
 
-The separate article-generation workflows require `GROQ_API_KEY` and `UNSPLASH_ACCESS_KEY` in GitHub Actions secrets. They create review drafts on isolated Git branches, with source excerpt/date snapshots. They do not publish to main, index drafts or post them to social media. New AI-generated articles require recorded human fact, image-rights and SEO approval before the public content loader includes them. Image fetching rejects duplicates and fails if a unique candidate cannot be obtained; this does not establish relevance or licensing. Daily RSS headline updates are independent of those credentials.
-
-See [the editorial workflow](docs/editorial-workflow.md) and [the audit report](reports/editorial-audit/README.md). Run `npm run editorial:inventory` to regenerate the complete archive inventory and risk queue, and `npm run content:validate` for structural publication checks. Neither command certifies factual accuracy. Production deployment and real social posts require separate explicit authorisation.
+The separate editorial draft workflows require `GROQ_API_KEY` and `UNSPLASH_ACCESS_KEY` in GitHub Actions secrets. New AI generated articles require human fact, image rights, and SEO review before publication.

@@ -1,8 +1,8 @@
 // Use historical DST fixtures: BC stopped falling back in 2026; older ICU data varies.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { bufferClient } from '../../netlify/lib/buffer-client.mjs'
-import { runBufferSlot } from '../../netlify/lib/buffer-publisher.mjs'
+import { bufferClient } from '../lib/buffer-client.mjs'
+import { runBufferSlot } from '../lib/buffer-publisher.mjs'
 
 function fixture() {
   const records = new Map(), submitted = [], posts = []

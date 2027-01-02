@@ -17,7 +17,6 @@
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.7",
     "@tailwindcss/typography": "^0.5.19",
     "@types/marked": "^5.0.2",
     "fuse.js": "^7.3.0",
@@ -30,7 +29,6 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@netlify/plugin-nextjs": "^5.15.11",
     "@tailwindcss/postcss": "^4",
     "@types/dompurify": "^3.0.5",
     "@types/node": "^20",

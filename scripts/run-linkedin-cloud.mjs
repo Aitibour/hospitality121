@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
-import { runBufferSlot } from '../netlify/lib/buffer-publisher.mjs'
-import { bufferClient } from '../netlify/lib/buffer-client.mjs'
+import { runBufferSlot } from './lib/buffer-publisher.mjs'
+import { bufferClient } from './lib/buffer-client.mjs'
 import { githubSocialStore } from './lib/github-social-store.mjs'
 
 const now = new Date()

@@ -53,8 +53,20 @@ try{
    $body="Hospitality121 resource enquiry\n\nName: $name\nEmail: $email\nCompany: $company\nRole: $role\nReport: $report";
   }
   $subject=$kind==='contact'?'Hospitality121 contact enquiry':'Hospitality121 resource enquiry';
-  if(getenv('H121_FORM_TEST')==='1')respond(['ok'=>true]);
-  if(!mail('contact@hospitality121.com',$subject,$body,"From: noreply@hospitality121.com\r\nReply-To: $email"))fail('Could not send enquiry',503);
+  // Keep the submission on this host even when the mail transport is unavailable.
+  $folder=$dir.'enquiries/';
+  if(!is_dir($folder) && !mkdir($folder,0700,true) && !is_dir($folder))throw new RuntimeException();
+  $id=bin2hex(random_bytes(16));
+  $record=['id'=>$id,'receivedAt'=>gmdate('c'),'kind'=>$kind,'name'=>$name,'email'=>$email,'body'=>$body];
+  $bytes="<?php exit; ?>\n".json_encode($record,JSON_THROW_ON_ERROR);
+  $path=$folder.$id.'.php';
+  $file=fopen($path,'x');
+  if(!$file)throw new RuntimeException();
+  chmod($path,0600);
+  $written=fwrite($file,$bytes);
+  $closed=fclose($file);
+  if($written!==strlen($bytes)||!$closed){unlink($path);throw new RuntimeException();}
+  if(getenv('H121_FORM_TEST')!=='1' && !mail('contact@hospitality121.com',$subject,$body,"From: noreply@hospitality121.com\r\nReply-To: $email"))error_log('Hospitality121 form notification failed for '.$id);
   respond(['ok'=>true]);
  }
  if($route==='/h121-api/daily-hero'){

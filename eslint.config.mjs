@@ -11,7 +11,6 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
-    ".netlify/**",
     ".claude/**",
     ".remember/**",
     "blog-auto/**",

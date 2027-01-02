@@ -1,7 +1,7 @@
 // Use historical DST fixtures: BC stopped falling back in 2026; older ICU data varies.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { vancouverSlot, postText } from '../../netlify/lib/x-publisher.mjs'
+import { vancouverSlot, postText } from '../lib/x-publisher.mjs'
 
 test('cloud X schedule follows historical Vancouver DST and skips other hours', () => {
   assert.equal(vancouverSlot(new Date('2025-10-31T16:00:00Z')).kind, 'news')
