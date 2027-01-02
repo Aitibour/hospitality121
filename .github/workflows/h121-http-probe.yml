@@ -23,9 +23,9 @@ jobs:
           r=requests.post(base+'/sites/'+site+'/deploys',headers=headers,json={'draft':True,'files':data,'title':'Unpublished HTTP validation routing check'},timeout=30)
           r.raise_for_status()
           deploy=r.json()
-          assert deploy['draft'] and deploy['site_id']==site
+          assert deploy['site_id']==site and deploy['id'] in deploy['deploy_ssl_url'] and deploy.get('published_at') is None
           endpoint=base+'/deploys/'+deploy['id']
-          if deploy['required']:
+          if deploy.get('required'):
             requests.put(endpoint+'/files/control.txt',headers={**headers,'Content-Type':'application/octet-stream'},data=token.encode(),timeout=30).raise_for_status()
           for i in range(30):
             d=requests.get(endpoint,headers=headers,timeout=15).json()
