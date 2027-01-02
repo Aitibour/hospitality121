@@ -33,32 +33,32 @@ jobs:
           retention-days: 2
   deploy:
     needs: build
-    if: vars.H121_DEPLOY == 'enabled'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: static-export
           path: out
-      - name: Upload to verified Hospitality121 directory
-        env:
-          HOST: ${{ secrets.H121_HOST }}
-          LOGIN: ${{ secrets.H121_USER }}
-          TARGET: ${{ secrets.H121_PATH }}
-          KEY: ${{ secrets.H121_KEY }}
-          KNOWN: ${{ secrets.H121_KNOWN_HOSTS }}
+      - name: Publish only to Hospitality121 and verify homepage
         shell: bash
+        env:
+          DEPLOY_KEY: ${{ secrets.H121_SSH_KEY_B64 }}
         run: |
           set -euo pipefail
-          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
-          [[ "$LOGIN" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
-          [[ "$TARGET" =~ ^/home/sites/[a-zA-Z0-9._/-]+$ && "$TARGET" != *..* ]]
+          test -s out/index.html
+          test ! -e out/.h121-deploy-target
+          test -z "$(find out -type l -print -quit)"
           umask 077
           d=$(mktemp -d)
           trap 'rm -rf "$d"' EXIT
-          printf '%s\n' "$KEY" > "$d/key"
-          printf '%s\n' "$KNOWN" > "$d/hosts"
-          transport="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$d/hosts -i $d/key"
-          remote="$LOGIN@$HOST"
-          $transport "$remote" "cd '$TARGET' && grep -Fxq hospitality121.com .h121-deploy-target"
-          rsync -rtz --delay-updates --omit-dir-times -e "$transport" out/ "$remote:$TARGET/"
+          printf %s "$DEPLOY_KEY" | base64 -d > "$d/key"
+          unset DEPLOY_KEY
+          echo 'ssh.gb.stackcp.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD9Kh9Z6nNayDTbhodFXARVMq0nFClVcf36Q8Xz5fE6' > "$d/hosts"
+          transport="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$d/hosts -o ConnectTimeout=20 -i $d/key"
+          remote=hospitality121.com@ssh.gb.stackcp.com
+          guard='cd /home/sites/2b/e/e148f69ade/hospitality121 && test "$(pwd -P)" = /home/sites/2b/e/e148f69ade/hospitality121 && test ! -L .h121-deploy-target && grep -Fxq hospitality121.com .h121-deploy-target && test -z "$(find . -type l -print -quit)"'
+          $transport "$remote" "$guard && pwd -P"
+          rsync -rtz --chmod=D755,F644 --delay-updates --omit-dir-times --stats -e "$transport" --rsync-path="$guard && exec rsync" out/ "$remote:./"
+          sha=$(sha256sum out/index.html | cut -d' ' -f1)
+          $transport "$remote" "$guard && echo '$sha  index.html' | sha256sum -c -"
