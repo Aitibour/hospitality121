@@ -1,0 +1,64 @@
+name: Hospitality121 StackCP
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hospitality121-stackcp
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          test -s out/index.html
+          test -d out/_next/static
+          rm -f out/_headers out/_redirects
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-export
+          path: out/
+          retention-days: 2
+  deploy:
+    needs: build
+    if: vars.H121_DEPLOY == 'enabled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-export
+          path: out
+      - name: Upload to verified Hospitality121 directory
+        env:
+          HOST: ${{ secrets.H121_HOST }}
+          LOGIN: ${{ secrets.H121_USER }}
+          TARGET: ${{ secrets.H121_PATH }}
+          KEY: ${{ secrets.H121_KEY }}
+          KNOWN: ${{ secrets.H121_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$LOGIN" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+          [[ "$TARGET" =~ ^/home/sites/[a-zA-Z0-9._/-]+$ && "$TARGET" != *..* ]]
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          printf '%s\n' "$KEY" > "$d/key"
+          printf '%s\n' "$KNOWN" > "$d/hosts"
+          transport="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$d/hosts -i $d/key"
+          remote="$LOGIN@$HOST"
+          $transport "$remote" "cd '$TARGET' && grep -Fxq hospitality121.com .h121-deploy-target"
+          rsync -rtz --delay-updates --omit-dir-times -e "$transport" out/ "$remote:$TARGET/"
