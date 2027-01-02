@@ -49,6 +49,14 @@ jobs:
           test -s out/index.html
           test ! -e out/.h121-deploy-target
           test -z "$(find out -type l -print -quit)"
+          # Resolve Next.js exports even when a section also has a directory.
+          cat > out/.htaccess <<'APACHE'
+          RewriteEngine On
+          RewriteCond %{REQUEST_FILENAME} !-f
+          RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+          RewriteRule ^(.+?)/?$ $1.html [END]
+          ErrorDocument 404 /404.html
+          APACHE
           umask 077
           d=$(mktemp -d)
           trap 'rm -rf "$d"' EXIT
