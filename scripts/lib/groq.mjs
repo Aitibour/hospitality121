@@ -39,6 +39,9 @@ ${(context.existingKeywordSets || []).slice(0, 80).map(set => `- ${set}`).join('
 Target editorial format for this run:
 ${context.targetFormat || 'articles-and-editorials'}
 
+Correction from the previous draft, if any:
+${context.feedback || 'None'}
+
 Write an original hospitality article inspired by this source. It must target a primary hospitality keyword and use related terms naturally. Make the angle distinct from existing coverage. Do not copy the source. Do not repeat existing title patterns, introductions, image concepts, CTAs, or article structures.
 
 Choose a source-supported angle that fits the topic lane below. Topics can include hotel operations, leadership, recruitment, guest experience, luxury hospitality, sustainability, travel and market trends, AI, PMS/POS, cybersecurity, smart hotels, and other hospitality technology. Do not force a technology angle onto a source about another subject. Include one natural internal link to the supplied Hospitality121 section in the English and French article body. Never manufacture an interview or podcast from an RSS excerpt.
@@ -54,7 +57,7 @@ Return ONLY a JSON object with exactly these keys:
   "excerptEn": "One sentence English summary, max 155 chars",
   "excerptFr": "Resume en une phrase en francais, max 155 chars",
   "category": "exactly one of: TECHNOLOGY, TRENDS, OPERATIONS, LUXURY, SUSTAINABILITY, WELLNESS, F&B",
-  "primaryKeyword": "one natural hospitality keyword",
+  "primaryKeyword": "a natural phrase containing hotel, hospitality, guest, resort, travel, restaurant, or lodging as a whole word",
   "keywords": ["4 to 7 semantically related hospitality keywords"],
   "imageConcept": "Specific realistic premium editorial photo concept, 25-45 words, no generic stock wording",
   "editorialFormat": "use the target editorial format exactly unless the source absolutely requires another Hospitality121 navigation section",
@@ -77,6 +80,9 @@ Return ONLY a JSON object with exactly these keys:
   })
 
   const parsed = JSON.parse(response.choices[0].message.content)
+  for (const field of ['bodyEn', 'bodyFr']) {
+    if (typeof parsed[field] === 'string') parsed[field] = parsed[field].replace(/[\u2013\u2014]|--/g, ', ')
+  }
   if (parsed.titleEn?.length > 90 || parsed.titleFr?.length > 90) throw new Error('Headline exceeds 90 characters')
 
   const required = ['slug', 'titleEn', 'titleFr', 'excerptEn', 'excerptFr', 'category', 'primaryKeyword', 'bodyEn', 'bodyFr', 'keywords', 'imageConcept', 'editorialFormat', 'linkedinCaption', 'facebookCaption', 'xCaption', 'newsletterTeaser']

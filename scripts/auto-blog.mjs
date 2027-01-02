@@ -77,9 +77,10 @@ async function main() {
     const topic = classifyEditorialTopic(candidate)
     console.log(`Topic lane: ${topic.label} (${topic.path})`)
 
+    let feedback = ''
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        post = await generatePost(candidate, { existingTitles, existingKeywordSets, targetFormat, topic })
+        post = await generatePost(candidate, { existingTitles, existingKeywordSets, targetFormat, topic, feedback })
         const issues = validateHumanizedPost(post, existingTitles, existingKeywordSets)
         if (issues.length > 0) {
           throw new Error(`quality gate failed: ${issues.join('; ')}`)
@@ -91,6 +92,7 @@ async function main() {
       } catch (err) {
         if (isEditorialServiceFailure(err) || /No approved .* model is available/.test(err.message)) throw err
         console.error(`Groq attempt ${attempt} failed: ${err.message}`)
+        feedback = err.message
         if (attempt === 2) seen.push(candidate.url)
       }
     }
