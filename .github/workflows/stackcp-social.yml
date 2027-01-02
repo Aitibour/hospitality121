@@ -1,0 +1,48 @@
+name: Hospitality121 X scheduler and health
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/stackcp-social.mjs','.github/workflows/stackcp-social.yml']
+  schedule:
+    - cron: '0,30 * * * *'
+permissions:
+  contents: read
+concurrency: h121-social
+jobs:
+  worker:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.H121_X_ACTIVE == 'true')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Buffer identity and run only on enabled schedules
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ENABLE_X: ${{ vars.H121_X_ACTIVE }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/stackcp-social.mjs
+      - name: Update protected status
+        if: always() && hashFiles('status.php') != ''
+        env:
+          DEPLOY_KEY: ${{ secrets.H121_SSH_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          printf %s "$DEPLOY_KEY" | base64 -d > "$d/key"
+          unset DEPLOY_KEY
+          echo 'ssh.gb.stackcp.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD9Kh9Z6nNayDTbhodFXARVMq0nFClVcf36Q8Xz5fE6' > "$d/hosts"
+          transport="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$d/hosts -o ConnectTimeout=20 -i $d/key"
+          remote=hospitality121.com@ssh.gb.stackcp.com
+          guard='cd /home/sites/2b/e/e148f69ade/hospitality121 && test "$(pwd -P)" = /home/sites/2b/e/e148f69ade/hospitality121 && test ! -L .h121-deploy-target && grep -Fxq hospitality121.com .h121-deploy-target && test -z "$(find . -type l -print -quit)"'
+          $transport "$remote" "$guard && pwd -P"
+          rsync -rt --chmod=F644 -e "$transport" --rsync-path="$guard && test -d .h121 && exec rsync" status.php "$remote:./.h121/"

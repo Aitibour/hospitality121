@@ -1,8 +1,7 @@
 // Durable publication records are written before and after Buffer submissions,
 // rather than relying on ephemeral runner files or expiring workflow artifacts.
-export function githubSocialStore({ token, repository = 'Aitibour/hospitality121', fetcher = fetch }) {
+export function githubSocialStore({ token, repository = 'Aitibour/hospitality121', filename = 'reports/social-publications/cloud-linkedin-state.json', fetcher = fetch }) {
   if (!token) throw new Error('GitHub state token required')
-  const filename = 'reports/social-publications/cloud-linkedin-state.json'
   const endpoint = `https://api.github.com/repos/${repository}/contents/${filename}`
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }
   async function read() {
