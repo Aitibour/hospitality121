@@ -38,18 +38,6 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hidden Netlify forms */}
-      <form name="newsletter" data-netlify="true" hidden>
-        <input type="email" name="email" />
-      </form>
-      <form name="resource-download" data-netlify="true" hidden>
-        <input type="text" name="name" />
-        <input type="email" name="email" />
-        <input type="text" name="company" />
-        <input type="text" name="role" />
-        <input type="text" name="report" />
-      </form>
-
       <h1 className="sr-only">Hospitality Technology News & Insights</h1>
       <DailyHero initialFeed={initialFeed} fallbackItems={heroItems} />
       <AdSlot zone="hero-banner" />

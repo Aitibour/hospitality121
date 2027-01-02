@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1 className="font-serif text-4xl font-bold mb-2">Privacy Policy</h1>
-      <p className="text-muted text-sm mb-12">Last updated: 24 December 2026</p>
+      <p className="text-muted text-sm mb-12">Last updated: 2 January 2027</p>
 
       <div className="flex flex-col gap-10 text-sm text-gray-700 leading-relaxed">
 
@@ -30,8 +30,8 @@ export default function PrivacyPage() {
               'Email address, name, enquiry type and message when you submit our contact form',
               'Email address, name, company, role and requested report when you submit a resource enquiry',
               'Usage data (pages visited, time on site, referring URLs) via Google Analytics, only if you consent to cookies',
-              'IP address and browser information collected automatically by our hosting provider (Netlify)',
-              'Article view tracking: a random per-article browser-session identifier prevents refreshes from increasing the count. Our counter stores the article slug and random identifier, without names, email addresses, IP addresses or cross-site tracking. Tracking began on 29 October 2026 and measures sessions, not unique people or confirmed reads. The counter uses session storage independently of Google Analytics. After five seconds, if the page is visible, we send the identifier and article slug to Netlify Blobs. The displayed total counts recorded sessions.',
+              'IP address and browser information collected automatically by our hosting provider (StackCP)',
+              'Article view tracking: a random per-article browser-session identifier prevents refreshes from increasing the count. Our counter stores the article slug and a hash of the random identifier on our hosting server, without names, email addresses or cross-site tracking. Tracking began on 29 October 2026 and measures sessions, not unique people or confirmed reads. The counter uses session storage independently of Google Analytics.',
             ].map(item => (
               <li key={item} className="flex items-start gap-2">
                 <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
           <h2 className="font-serif text-xl font-bold text-gray-900 mb-3">8. Third-party services</h2>
           <p className="mb-2">Our site uses the following third-party services which may process personal data:</p>
           <ul className="flex flex-col gap-2 pl-4">
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Netlify</strong> — hosting and form processing</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>StackCP</strong> — website hosting and article view storage</li>
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Google Analytics 4</strong> — site analytics (consent required)</li>
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Google AdSense</strong> — advertising when enabled and accepted</li>
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" /><strong>Beehiiv</strong> — newsletter delivery</li>

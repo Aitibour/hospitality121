@@ -9,7 +9,7 @@ function validCount(value: unknown): number | null {
 const requests = new Map<string, Promise<number | null>>()
 function readCount(slug: string) {
   if (!requests.has(slug)) {
-    requests.set(slug, fetch(`/.netlify/functions/article-views?slugs=${encodeURIComponent(slug)}`)
+    requests.set(slug, fetch(`/h121-api/article-views?slugs=${encodeURIComponent(slug)}`)
       .then(async response => response.ok ? validCount((await response.json()).counts?.[slug]) : null)
       .catch(() => null))
   }
@@ -31,7 +31,7 @@ export default function ArticleViews({ slug, record = false }: { slug: string; r
         sessionStorage.setItem(key, session)
       } catch { return }
       try {
-        const response = await fetch('/.netlify/functions/article-views', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, session }) })
+        const response = await fetch('/h121-api/article-views', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, session }) })
         if (!response.ok) return
         const count = validCount((await response.json()).counts?.[slug])
         if (count === null) return

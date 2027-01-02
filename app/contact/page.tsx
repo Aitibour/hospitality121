@@ -40,7 +40,7 @@ export default function ContactPage() {
       if (typeof value === 'string') params.append(key, value)
     })
     try {
-      const res = await fetch('/', {
+      const res = await fetch('/h121-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString(),
@@ -78,8 +78,6 @@ export default function ContactPage() {
       <form
         name="contact"
         method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="flex flex-col gap-5"
       >

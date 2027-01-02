@@ -12,7 +12,7 @@ export default function DailyHero({ initialFeed, fallbackItems }: { initialFeed:
     let refreshTimer: ReturnType<typeof setTimeout>
     async function refresh() {
       try {
-        const response = await fetch('/.netlify/functions/daily-hero', { signal: controller.signal, cache: 'no-cache' })
+        const response = await fetch('/h121-api/daily-hero', { signal: controller.signal, cache: 'no-cache' })
         if (!response.ok) throw new Error('Feed unavailable')
         const next: Feed = await response.json()
         if (Array.isArray(next.items) && next.items.length > 0 && Number.isFinite(Date.parse(next.updatedAt))) {

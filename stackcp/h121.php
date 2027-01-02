@@ -23,7 +23,41 @@ try{
  $method=$_SERVER['REQUEST_METHOD'];
  $route=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
  $dir=__DIR__.'/.h121/';
- if($route==='/.netlify/functions/daily-hero'){
+ if($route==='/h121-form'){
+  if($method!=='POST')fail('Method not allowed',405);
+  if(strpos($_SERVER['CONTENT_TYPE']??'','application/x-www-form-urlencoded')!==0)fail('Form encoding required',415);
+  if((int)($_SERVER['CONTENT_LENGTH']??0)>8192)fail('Request too large',413);
+  $origin=$_SERVER['HTTP_ORIGIN']??'';
+  if($origin!=='' && $origin!=='https://'.strtolower($_SERVER['HTTP_HOST']))fail('Same-origin request required',403);
+  $kind=$_POST['form-name']??'';
+  if(!in_array($kind,['contact','resource-download'],true))fail('Unknown form',400);
+  if(!empty($_POST['bot-field']))respond(['ok'=>true]);
+  $get=function($key,$max){
+   $value=$_POST[$key]??'';
+   if(!is_string($value)||strlen($value)>$max)return null;
+   return trim($value);
+  };
+  $name=$get('name',120);
+  $email=$get('email',254);
+  if(!$name||strlen($name)<2||!$email||!filter_var($email,FILTER_VALIDATE_EMAIL))fail('Invalid form',400);
+  if($kind==='contact'){
+   $enquiry=$get('enquiry',80);
+   $message=$get('message',2000);
+   if(!$enquiry||!$message||strlen($message)<10)fail('Invalid form',400);
+   $body="Hospitality121 contact enquiry\n\nName: $name\nEmail: $email\nType: $enquiry\n\n$message";
+  }else{
+   $company=$get('company',160);
+   $role=$get('role',120);
+   $report=$get('report',120);
+   if(!$company||!$role||!$report)fail('Invalid form',400);
+   $body="Hospitality121 resource enquiry\n\nName: $name\nEmail: $email\nCompany: $company\nRole: $role\nReport: $report";
+  }
+  $subject=$kind==='contact'?'Hospitality121 contact enquiry':'Hospitality121 resource enquiry';
+  if(getenv('H121_FORM_TEST')==='1')respond(['ok'=>true]);
+  if(!mail('contact@hospitality121.com',$subject,$body,"From: noreply@hospitality121.com\r\nReply-To: $email"))fail('Could not send enquiry',503);
+  respond(['ok'=>true]);
+ }
+ if($route==='/h121-api/daily-hero'){
   if($method!=='GET')fail('Method not allowed',405);
   $feed=readData(__DIR__.'/hero-feed.json');
   $items=array_values(array_filter($feed['items'],function($v){
@@ -31,14 +65,14 @@ try{
   }));
   respond(['updatedAt'=>gmdate('c'),'items'=>array_slice($items,0,8)],$items?200:503);
  }
- if($route==='/.netlify/functions/social-health'){
+ if($route==='/h121-api/social-health'){
   $auth=$_SERVER['HTTP_AUTHORIZATION']??$_SERVER['REDIRECT_HTTP_AUTHORIZATION']??'';
   if(strpos($auth,'Bearer ')!==0 || !hash_equals('602b8b9b62f776760168f7731029f07ece88c580fc024e223de803bf067b7f28',hash('sha256',substr($auth,7))))fail('Unauthorized',401);
   if($method!=='GET')fail('Method not allowed',405);
   if(!is_file($dir.'status.php'))fail('Health check pending',503);
   respond(readData($dir.'status.php'));
  }
- if($route!=='/.netlify/functions/article-views')fail('Not found',404);
+ if($route!=='/h121-api/article-views')fail('Not found',404);
  if(!in_array($method,['GET','POST'],true))fail('Method not allowed',405);
  $valid=[];
  foreach(readData(__DIR__.'/search-index.json') as $i)

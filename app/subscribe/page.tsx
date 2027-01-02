@@ -90,8 +90,6 @@ export default function SubscribePage() {
       <form
         name="newsletter"
         method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="flex flex-col gap-5"
       >
