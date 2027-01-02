@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: write
+      actions: write
     outputs:
       published: ${{ steps.generate.outputs.published }}
       slug: ${{ steps.generate.outputs.slug }}
@@ -33,22 +34,17 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           SITE_URL: https://hospitality121.com
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_ORG_URN: ${{ secrets.LINKEDIN_ORG_URN }}
-      - name: Install Netlify CLI
+      - name: Deploy committed article to StackCP
         if: steps.generate.outputs.published == 'true'
-        run: |
-          npm install --global netlify-cli@26.0.2
-          echo "NETLIFY_CLI_ROOT=$(npm root --global)/netlify-cli" >> "$GITHUB_ENV"
-      - name: Deploy to production and verify the published article
-        if: steps.generate.outputs.published == 'true'
+        run: bash scripts/dispatch-stackcp.sh
         env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify the published article on StackCP
+        if: steps.generate.outputs.published == 'true'
         run: |
-          netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
           node scripts/verify-blog-live.mjs "${{ steps.generate.outputs.slug }}"
+

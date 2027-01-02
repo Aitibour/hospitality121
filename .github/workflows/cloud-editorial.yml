@@ -14,18 +14,17 @@ on:
           - '4'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: hospitality121-cloud-publication
   cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: e1191728-f1f5-4bde-815d-565f0ec02d59
       MANUAL_BATCH_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.batch_size || '4' }}
     steps:
       - uses: actions/checkout@v4
@@ -53,15 +52,15 @@ jobs:
             git commit -m 'Publish source-checked hospitality coverage'
             git push origin HEAD:main
           fi
-      - name: Install the deployment tool
+      - name: Deploy committed article to StackCP
         if: steps.editorial.outputs.changed == 'true'
         run: |
-          npm install -g netlify-cli@26.0.2
-          echo "NETLIFY_CLI_ROOT=$(npm root -g)/netlify-cli" >> "$GITHUB_ENV"
-      - name: Deploy to production and verify the published article
+          bash scripts/dispatch-stackcp.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify the published article on StackCP
         if: steps.editorial.outputs.changed == 'true'
         run: |
-          netlify deploy --dir=out --functions=netlify/functions --prod --site="$NETLIFY_SITE_ID" --json
           for slug in ${{ steps.editorial.outputs.slug }}; do
             node scripts/verify-cloud-live.mjs "$slug"
           done
@@ -85,3 +84,4 @@ jobs:
           if [[ "$hour" -ge 20 && "$published" -lt 4 ]]; then
             echo '::warning::Below four verified stories today. See the editorial receipts for skipped sources.'
           fi
+

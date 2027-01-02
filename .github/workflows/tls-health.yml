@@ -1,0 +1,29 @@
+name: Hospitality121 TLS expiry check
+on:
+  schedule:
+    - cron: '13 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check apex and www certificate validity for 45 days
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in hospitality121.com www.hospitality121.com; do
+            cert="$(mktemp)"
+            trap 'rm -f "$cert"' EXIT
+            echo | openssl s_client -connect "$host:443" -servername "$host" -verify_return_error 2>/dev/null | openssl x509 -out "$cert"
+            openssl x509 -in "$cert" -noout -dates -subject
+            openssl x509 -in "$cert" -noout -checkhost "$host"
+            if ! openssl x509 -in "$cert" -noout -checkend 3888000; then
+              echo "::error::TLS certificate for $host expires within 45 days. Renew and install the external certificate in StackCP."
+              exit 1
+            fi
+            rm -f "$cert"
+          done
+

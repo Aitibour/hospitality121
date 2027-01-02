@@ -117,10 +117,6 @@ async function main() {
   // 5. Download hero image.
   const image = await fetchImage([post.imageConcept, post.primaryKeyword, ...post.keywords], slug, { withAttribution: true })
 
-  if (process.env.GITHUB_ACTIONS === 'true' && (!process.env.NETLIFY_AUTH_TOKEN || !process.env.NETLIFY_SITE_ID)) {
-    throw new Error('NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID are required before publishing the generated article to main.')
-  }
-
   // 6. Render and write MDX file.
   const mdxContent = renderMdx({
     titleEn: post.titleEn,
@@ -212,3 +208,4 @@ main().catch(err => {
   console.error('Fatal error:', err)
   process.exit(1)
 })
+
