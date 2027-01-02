@@ -26,6 +26,8 @@ jobs:
           test -s out/index.html
           test -d out/_next/static
           rm -f out/_headers out/_redirects
+          php -l stackcp/h121.php
+          cp stackcp/h121.php out/h121.php
       - uses: actions/upload-artifact@v4
         with:
           name: static-export
@@ -52,6 +54,9 @@ jobs:
           # Resolve Next.js exports even when a section also has a directory.
           cat > out/.htaccess <<'APACHE'
           RewriteEngine On
+          RewriteRule ^\.h121(?:/|$) - [F,END,NC]
+          RewriteRule ^\.netlify/functions/(article-views|daily-hero|social-health)$ h121.php [END,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+          RewriteRule ^\.netlify/functions/ - [R=404,END]
           RewriteCond %{REQUEST_FILENAME} !-f
           RewriteCond %{DOCUMENT_ROOT}/$1.html -f
           RewriteRule ^(.+?)/?$ $1.html [END]
