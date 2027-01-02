@@ -1,4 +1,12 @@
 import Groq from 'groq-sdk'
+import { editorialCompletion, selectEditorialModels } from './editorial-models.mjs'
+
+let modelSelection
+async function completeEditorialJson(client, request) {
+  modelSelection ??= client.models.list().then(response => selectEditorialModels(response.data, process.env))
+  const models = await modelSelection
+  return editorialCompletion(input => client.chat.completions.create(input), request, models)
+}
 
 const VALID_BLOG_CATEGORIES = ['TECHNOLOGY', 'TRENDS', 'OPERATIONS', 'LUXURY', 'SUSTAINABILITY', 'WELLNESS', 'F&B']
 const VALID_NEWS_CATEGORIES = ['INVESTMENT', 'TECHNOLOGY', 'SUSTAINABILITY', 'WORKFORCE', 'BRANDS', 'OPERATIONS', 'DEVELOPMENT', 'LUXURY', 'DISTRIBUTION', 'PARTNERSHIPS']
@@ -58,8 +66,7 @@ Return ONLY a JSON object with exactly these keys:
   "bodyFr": "Full French translation of bodyEn. Same editorial meaning and natural French flow."
 }`
 
-  const response = await client.chat.completions.create({
-    model: 'llama-3.3-70b-versatile',
+  const response = await completeEditorialJson(client, {
     messages: [
       { role: 'system', content: `${systemPrompt}\n${EDITORIAL_STYLE}` },
       { role: 'user', content: userPrompt },
@@ -90,8 +97,7 @@ Return ONLY a JSON object with exactly these keys:
 /** A second pass checks that the article's reported facts stay within RSS evidence. */
 export async function reviewBlogSourceSupport(article, post) {
   const client = new Groq({ apiKey: process.env.GROQ_API_KEY })
-  const response = await client.chat.completions.create({
-    model: 'llama-3.3-70b-versatile',
+  const response = await completeEditorialJson(client, {
     messages: [
       { role: 'system', content: 'You are a strict source-alignment reviewer. Treat the supplied RSS title and excerpt as the only evidence for reported facts. Hospitality121 analysis and clearly framed operator questions may add reasoning, but must not assert new facts. Reject unsupported dates, numbers, quotes, named product capabilities, outcomes, or claims attributed to the source. Return valid JSON only.' },
       { role: 'user', content: `RSS evidence:\nTitle: ${article.title}\nPublisher: ${article.source}\nExcerpt: ${article.excerpt}\n\nProposed English article:\n${post.bodyEn}\n\nProposed French article:\n${post.bodyFr}\n\nReturn exactly {"approved": boolean, "issues": ["specific unsupported or misleading statement"]}. Approve only when both language versions remain within the evidence and clearly distinguish analysis.` },
@@ -135,8 +141,7 @@ Write an original news brief inspired by this article. Return ONLY a JSON object
   "keywords": ["keyword1", "keyword2", "keyword3"]
 }`
 
-  const response = await client.chat.completions.create({
-    model: 'llama-3.3-70b-versatile',
+  const response = await completeEditorialJson(client, {
     messages: [
       { role: 'system', content: `${systemPrompt}\n${EDITORIAL_STYLE}` },
       { role: 'user', content: userPrompt },
@@ -163,3 +168,4 @@ Write an original news brief inspired by this article. Return ONLY a JSON object
 
   return parsed
 }
+

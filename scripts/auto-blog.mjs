@@ -12,6 +12,7 @@ import { buildSeoLinks } from './lib/seo-links.mjs'
 import { collectExistingKeywordSets, collectExistingSourceUrls, collectExistingTitles, countGeneratedToday, loadSeen, saveSeen, todayIso } from './lib/content-history.mjs'
 import { isHospitalitySource, validateHumanizedPost } from './lib/content-quality.mjs'
 import { classifyEditorialTopic } from './lib/editorial-topics.mjs'
+import { isEditorialServiceFailure } from './lib/editorial-models.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const TRACKER_PATH = path.join(__dirname, 'seen-articles.json')
@@ -88,6 +89,7 @@ async function main() {
         console.log(`Groq generated: "${post.titleEn}"`)
         break
       } catch (err) {
+        if (isEditorialServiceFailure(err) || /No approved .* model is available/.test(err.message)) throw err
         console.error(`Groq attempt ${attempt} failed: ${err.message}`)
         if (attempt === 2) seen.push(candidate.url)
       }
